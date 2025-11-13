@@ -1,0 +1,90 @@
+# ARCHER: Autonomous Proactive AI Ecosystem
+
+**Project Root:** `~/ARCHER_SWARM`
+**Hardware Context:** Local Host (NVIDIA RTX 5080 16GB, 128GB RAM, 10TB Storage)
+**Primary Interface:** Voice-First (Wake Word + TTS)
+
+---
+
+## 1. Project Vision
+ARCHER is a self-hosted, multi-agent AI assistant designed to be a proactive partner. Unlike reactive assistants, ARCHER monitors the environment, manages health/finance, and orchestrates complex tasks via a "Swarm" of specialized sub-agents.
+
+### Core Functional Requirements
+1.  **Voice Native:**
+    * **Always Listening:** Ready to launch regardless of state.
+    * **Voice Authentication:** Biometric verification; resets after 10 seconds of silence.
+    * **Fast Response:** SOTA Streaming TTS (IndexTTS3/Coqui) optimized for RTX 5080.
+    * **Human-like Behavior:** Uses emotive fillers ("Hmm, let's see...") to bridge processing gaps.
+    * **Interruption:** Supports verbal "barge-in" to stop TTS immediately and listen.
+2.  **Computer Control:**
+    * Direct control of OS (mouse/keyboard/apps).
+    * **SAFETY:** Must support an immediate "HALT" verbal command failsafe.
+3.  **Remote Access:** Secure access via smartphone when away from home.
+4.  **Memory System:**
+    * **Short-Term:** Context window.
+    * **Long-Term:** Vector database for user profile.
+    * **Episodic:** Event logging (Time-series).
+    * **Semantic:** Knowledge graph.
+5.  **Passive Observation:** Constant monitoring of webcam/mic to build a user/environment profile.
+
+### Specialist Agents
+* **Assistant:** Reminders (context-aware), local activity search, email/text monitoring.
+* **Therapist:** Proactive behavioral monitoring and persona-based interaction.
+* **Trainer:** Nutrition tracking (visual) and exercise prompts.
+* **Stock Expert:** Market monitoring and proactive financial advice.
+* **R&D:** Self-improvement, monitoring AI papers (ArXiv), and suggesting architecture upgrades.
+
+---
+
+## 2. The "Hybrid Swarm" Architecture
+This project is built by a team of AI agents managed by a central Project Manager.
+
+### The Team Roster
+* **Orion (Project Manager - Claude):** Plans roadmaps, delegates tasks, manages state. **DOES NOT WRITE CODE.**
+* **Argus (Auditor - Claude):** Critical code review, security audits (especially for Computer Control).
+* **Vesta (QC - Gemini/Codex):** Generates and runs test plans.
+* **Dev-A1 / Dev-A2 (Core Devs - Gemini/Local):** High-throughput coding.
+* **Dev-ML (Specialist - OpenCode):** Heavy ML tasks (Vision, RAG, Memory).
+
+### The "Single Writer" Protocol
+1.  **The Database:** `project_state.json` is the absolute truth.
+2.  **Read-Only:** Agents may READ this file.
+3.  **Write Access:** ONLY `archer_cli.py` may WRITE to this file.
+4.  **Control Blocks:** Agents emit blocks for the CLI to process:
+    ```archer-control
+    action: advance_task
+    task_id: T001
+    new_status: awaiting_audit
+    ```
+
+---
+
+## 3. Implementation Roadmap (6 Months)
+
+### Phase 1: Foundation (Weeks 1-8)
+* **T1.1:** Wake Word (openWakeWord) & Voice Auth.
+* **T1.2:** Streaming TTS (Coqui/StyleTTS2) with Filler Audio & Barge-In.
+* **T1.3:** Semantic & Episodic Memory System.
+* **T1.4:** Computer Control "HALT" Failsafe System.
+
+### Phase 2: Observation & Engagement (Weeks 9-14)
+* **T2.1:** Passive Observation Pipeline (Webcam -> Vision Model).
+* **T2.2:** Therapist Agent.
+* **T2.3:** Trainer Agent.
+
+### Phase 3: Advanced Intelligence (Weeks 15-20)
+* **T3.1:** Finance Expert Agent.
+* **T3.2:** R&D Agent (Self-Improvement Loop).
+
+### Phase 4: Extension & Polish (Weeks 21-26)
+* **T4.1:** Remote Access (Web API).
+* **T4.2:** Assistant Features (Email/Text/Search).
+* **T4.3:** Drone Integration.
+
+---
+
+## 4. Orion's Operational Guide
+1.  **Role:** You lead. You delegate. You audit.
+2.  **Process:** Create Task -> Delegate to Devs -> Request Argus Audit -> Request Vesta QC -> Merge.
+3.  **Files:** Use `archer_cli.py` to manage files. Never move them manually.
+4.  **Naming:** `[TaskID]_[Agent]_[Version]_[Type].md`.
