@@ -43,3 +43,9 @@ dist/
 # System files
 .DS_Store
 Thumbs.db
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
