@@ -1,0 +1,115 @@
+Collecting protobuf==4.25.3
+  Downloading protobuf-4.25.3-cp37-abi3-manylinux2014_x86_64.whl.metadata (541 bytes)
+Collecting numpy==1.26.4
+  Using cached numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting openwakeword
+  Using cached openwakeword-0.6.0-py3-none-any.whl.metadata (29 kB)
+Collecting onnxruntime<2,>=1.10.0 (from openwakeword)
+  Using cached onnxruntime-1.23.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting tqdm<5.0,>=4.0 (from openwakeword)
+  Using cached tqdm-4.67.1-py3-none-any.whl.metadata (57 kB)
+Collecting scipy<2,>=1.3 (from openwakeword)
+  Using cached scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (62 kB)
+Collecting scikit-learn<2,>=1 (from openwakeword)
+  Using cached scikit_learn-1.7.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Collecting requests<3,>=2.0 (from openwakeword)
+  Using cached requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+INFO: pip is looking at multiple versions of openwakeword to determine which version is compatible with other requirements. This could take a while.
+Collecting openwakeword
+  Using cached openwakeword-0.5.1-py3-none-any.whl.metadata (25 kB)
+  Using cached openwakeword-0.5.0-py3-none-any.whl.metadata (25 kB)
+  Using cached openwakeword-0.4.0-py3-none-any.whl.metadata (21 kB)
+Collecting coloredlogs (from onnxruntime<2,>=1.10.0->openwakeword)
+  Using cached coloredlogs-15.0.1-py2.py3-none-any.whl.metadata (12 kB)
+Collecting flatbuffers (from onnxruntime<2,>=1.10.0->openwakeword)
+  Using cached flatbuffers-25.9.23-py2.py3-none-any.whl.metadata (875 bytes)
+Collecting packaging (from onnxruntime<2,>=1.10.0->openwakeword)
+  Using cached packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy (from onnxruntime<2,>=1.10.0->openwakeword)
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting joblib>=1.2.0 (from scikit-learn<2,>=1->openwakeword)
+  Using cached joblib-1.5.2-py3-none-any.whl.metadata (5.6 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn<2,>=1->openwakeword)
+  Using cached threadpoolctl-3.6.0-py3-none-any.whl.metadata (13 kB)
+Collecting humanfriendly>=9.1 (from coloredlogs->onnxruntime<2,>=1.10.0->openwakeword)
+  Using cached humanfriendly-10.0-py2.py3-none-any.whl.metadata (9.2 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy->onnxruntime<2,>=1.10.0->openwakeword)
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Downloading protobuf-4.25.3-cp37-abi3-manylinux2014_x86_64.whl (294 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 294.6/294.6 kB 7.7 MB/s eta 0:00:00
+Using cached numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+Using cached openwakeword-0.4.0-py3-none-any.whl (9.3 MB)
+Using cached onnxruntime-1.23.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (17.4 MB)
+Using cached scikit_learn-1.7.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.5 MB)
+Using cached scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (35.7 MB)
+Using cached tqdm-4.67.1-py3-none-any.whl (78 kB)
+Using cached joblib-1.5.2-py3-none-any.whl (308 kB)
+Using cached threadpoolctl-3.6.0-py3-none-any.whl (18 kB)
+Using cached coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+Using cached flatbuffers-25.9.23-py2.py3-none-any.whl (30 kB)
+Using cached packaging-25.0-py3-none-any.whl (66 kB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached humanfriendly-10.0-py2.py3-none-any.whl (86 kB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Installing collected packages: mpmath, flatbuffers, tqdm, threadpoolctl, sympy, protobuf, packaging, numpy, joblib, humanfriendly, scipy, coloredlogs, scikit-learn, onnxruntime, openwakeword
+  Attempting uninstall: mpmath
+    Found existing installation: mpmath 1.3.0
+    Uninstalling mpmath-1.3.0:
+      Successfully uninstalled mpmath-1.3.0
+  Attempting uninstall: flatbuffers
+    Found existing installation: flatbuffers 25.9.23
+    Uninstalling flatbuffers-25.9.23:
+      Successfully uninstalled flatbuffers-25.9.23
+  Attempting uninstall: tqdm
+    Found existing installation: tqdm 4.67.1
+    Uninstalling tqdm-4.67.1:
+      Successfully uninstalled tqdm-4.67.1
+  Attempting uninstall: threadpoolctl
+    Found existing installation: threadpoolctl 3.6.0
+    Uninstalling threadpoolctl-3.6.0:
+      Successfully uninstalled threadpoolctl-3.6.0
+  Attempting uninstall: sympy
+    Found existing installation: sympy 1.14.0
+    Uninstalling sympy-1.14.0:
+      Successfully uninstalled sympy-1.14.0
+  Attempting uninstall: protobuf
+    Found existing installation: protobuf 6.33.1
+    Uninstalling protobuf-6.33.1:
+      Successfully uninstalled protobuf-6.33.1
+  Attempting uninstall: packaging
+    Found existing installation: packaging 25.0
+    Uninstalling packaging-25.0:
+      Successfully uninstalled packaging-25.0
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.3.4
+    Uninstalling numpy-2.3.4:
+      Successfully uninstalled numpy-2.3.4
+  Attempting uninstall: joblib
+    Found existing installation: joblib 1.5.2
+    Uninstalling joblib-1.5.2:
+      Successfully uninstalled joblib-1.5.2
+  Attempting uninstall: humanfriendly
+    Found existing installation: humanfriendly 10.0
+    Uninstalling humanfriendly-10.0:
+      Successfully uninstalled humanfriendly-10.0
+  Attempting uninstall: scipy
+    Found existing installation: scipy 1.16.3
+    Uninstalling scipy-1.16.3:
+      Successfully uninstalled scipy-1.16.3
+  Attempting uninstall: coloredlogs
+    Found existing installation: coloredlogs 15.0.1
+    Uninstalling coloredlogs-15.0.1:
+      Successfully uninstalled coloredlogs-15.0.1
+  Attempting uninstall: scikit-learn
+    Found existing installation: scikit-learn 1.7.2
+    Uninstalling scikit-learn-1.7.2:
+      Successfully uninstalled scikit-learn-1.7.2
+  Attempting uninstall: onnxruntime
+    Found existing installation: onnxruntime 1.23.2
+    Uninstalling onnxruntime-1.23.2:
+      Successfully uninstalled onnxruntime-1.23.2
+  Attempting uninstall: openwakeword
+    Found existing installation: openwakeword 0.4.0
+    Uninstalling openwakeword-0.4.0:
+      Successfully uninstalled openwakeword-0.4.0
+Successfully installed coloredlogs-15.0.1 flatbuffers-25.9.23 humanfriendly-10.0 joblib-1.5.2 mpmath-1.3.0 numpy-1.26.4 onnxruntime-1.23.2 openwakeword-0.4.0 packaging-25.0 protobuf-4.25.3 scikit-learn-1.7.2 scipy-1.16.3 sympy-1.14.0 threadpoolctl-3.6.0 tqdm-4.67.1

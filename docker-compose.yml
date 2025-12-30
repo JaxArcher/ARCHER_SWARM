@@ -1,0 +1,119 @@
+version: '3.8'
+
+# ARCHER Multi-Container Application
+# Production-ready deployment with GPU acceleration
+
+services:
+  # ARCHER Core Application
+  archer-core:
+    build:
+      context: .
+      dockerfile: docker/core/Dockerfile
+    container_name: archer-core
+    environment:
+      - ENABLE_GUI=true
+      - ENABLE_VISION=false
+      - CUDA_VISIBLE_DEVICES=0
+      - INDEXTTS_URL=http://indextts:7861
+      - LM_STUDIO_BASE_URL=http://lm-studio:1234/v1
+      - ASSISTANT_MODEL=lm_studio:qwen
+      - FAST_WHISPER_MODEL=medium.en
+      - FAST_WHISPER_DEVICE=cuda
+      - FAST_WHISPER_COMPUTE_TYPE=float16
+      - VOICE_AUTH_REQUIRED=false
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./models:/app/models
+    ports:
+      - "8000:8000"  # Main application
+      - "5001:5001"  # Health check
+    depends_on:
+      indextts:
+        condition: service_healthy
+      lm-studio:
+        condition: service_started
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # IndexTTS Service (State-of-the-Art TTS)
+  indextts:
+    build:
+      context: .
+      dockerfile: docker/indextts/Dockerfile
+    container_name: archer-indextts
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    ports:
+      - "7861:7861"
+    volumes:
+      - ./models/indextts:/app/checkpoints
+      - ./index-tts/examples:/app/examples
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7861/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # LM Studio with Qwen LLM
+  lm-studio:
+    image: ghcr.io/lmstudio-ai/lmstudio:latest
+    container_name: archer-lm-studio
+    environment:
+      - LMSTUDIO_MODELS_DIR=/models
+      - LMSTUDIO_API_KEY=lm-studio
+    ports:
+      - "1234:1234"
+    volumes:
+      - ./models/lmstudio:/models
+    command: [
+      "--model", "qwen2.5-7b-instruct",
+      "--api", "true",
+      "--port", "1234"
+    ]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # Redis for session caching
+  redis:
+    image: redis:7-alpine
+    container_name: archer-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+
+networks:
+  default:
+    name: archer-network
+    driver: bridge

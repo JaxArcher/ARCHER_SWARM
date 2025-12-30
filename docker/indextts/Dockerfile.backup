@@ -1,0 +1,56 @@
+# IndexTTS Service Dockerfile
+# GPU-optimized container for state-of-the-art TTS
+
+FROM nvidia/cuda:11.8.0-base-ubuntu22.04
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    python3.10 \
+    python3-pip \
+    python3.10-venv \
+    build-essential \
+    libsndfile1 \
+    ffmpeg \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set Python 3.10 as default
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 1
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.10 1
+
+# Set working directory
+WORKDIR /app
+
+# Clone and install IndexTTS
+RUN git clone https://github.com/IndexTTS/IndexTTS.git . && \
+    git submodule update --init --recursive
+
+# Install IndexTTS with GPU support
+RUN pip install --no-cache-dir torch==2.8.1+cu121 torchaudio==2.8.1+cu121 --extra-index-url https://download.pytorch.org/whl/cu121
+RUN pip install --no-cache-dir -e .
+
+# Install additional dependencies
+RUN pip install --no-cache-dir fastapi uvicorn
+
+# Create directories
+RUN mkdir -p checkpoints examples
+
+# Copy API service
+COPY docker/indextts/indextts_api.py .
+
+# Set environment variables
+ENV PYTHONPATH=/app
+ENV CUDA_VISIBLE_DEVICES=0
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Expose API port
+EXPOSE 7861
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD curl -f http://localhost:7861/health || exit 1
+
+# Launch IndexTTS API service
+CMD ["python", "indextts_api.py", "--device", "cuda:0", "--port", "7861"]

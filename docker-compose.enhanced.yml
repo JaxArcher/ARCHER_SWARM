@@ -1,0 +1,179 @@
+version: '3.8'
+
+# Enhanced ARCHER Swarm with GPU Support and All Services
+x-profiles:
+  minimal: [archer-core]  # Core system only
+  full: [archer-core, ollama, indextts, coqui-tts, bark-tts, webcam]  # All services
+  development: [archer-dev]  # Development with hot reload
+
+services:
+  # Enhanced ARCHER Core with GPU Support
+  archer-core:
+    build:
+      context: .
+      dockerfile: Dockerfile.enhanced
+    ports:
+      - "8000:8000"
+      - "7861:7861"  # IndexTTS
+      - "5002:5002"  # Coqui TTS
+      - "5003:5003"  # Bark TTS
+      - "8554:8554"  # Webcam RTSP
+    volumes:
+      - ./logs:/app/logs
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./assets:/app/assets
+      - ./.env:/app/.env:ro
+    environment:
+      - PYTHONPATH=/app
+      - CUDA_VISIBLE_DEVICES=0
+      - ENABLE_VISION=true
+      - ENABLE_GUI=true
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    networks:
+      - archer-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles: [minimal, full]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import src.main; print('OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Development version with hot reload
+  archer-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.enhanced
+    ports:
+      - "8000:8000"
+      - "7861:7861"
+      - "5002:5002"
+      - "5003:5003"
+      - "8554:8554"
+    volumes:
+      - .:/app
+      - /app/__pycache__
+    environment:
+      - PYTHONPATH=/app
+      - CUDA_VISIBLE_DEVICES=0
+      - ENABLE_VISION=true
+      - ENABLE_GUI=true
+    networks:
+      - archer-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles: [development]
+    command: ["python3", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+  # Ollama LLM Server
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - archer-network
+    profiles: [full]
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          memory: 4G
+
+  # IndexTTS GPU Container
+  indextts:
+    build:
+      context: ./index-tts
+      dockerfile: Dockerfile
+    ports:
+      - "7861:7861"
+    volumes:
+      - ./index-tts/checkpoints:/app/checkpoints:ro
+      - ./index-tts/examples:/app/examples:ro
+      - indextts_output:/app/output
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+    networks:
+      - archer-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles: [full]
+
+  # Coqui TTS Container
+  coqui-tts:
+    build:
+      context: .
+      dockerfile: Dockerfile.coqui
+    ports:
+      - "5002:5002"
+    volumes:
+      - coqui_models:/app/models
+    networks:
+      - archer-network
+    profiles: [full]
+
+  # Bark TTS Container
+  bark-tts:
+    build:
+      context: .
+      dockerfile: Dockerfile.bark
+    ports:
+      - "5003:5003"
+    volumes:
+      - bark_models:/app/models
+    networks:
+      - archer-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles: [full]
+
+  # Webcam RTSP Server
+  webcam:
+    image: bluenviron/mediamtx:latest
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "8889:8889"
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    networks:
+      - archer-network
+    profiles: [full]
+
+volumes:
+  ollama_data:
+  indextts_output:
+  coqui_models:
+  bark_models:
+
+networks:
+  archer-network:
+    driver: bridge

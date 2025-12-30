@@ -1,0 +1,27 @@
+# .env.example
+
+# --- Audio Configuration ---
+AUDIO_DEVICE_INDEX=null # null for default device, or an integer e.g., 1
+SAMPLE_RATE=16000
+# Chunk duration must be 10, 20, or 30ms for webrtcvad
+CHUNK_DURATION_MS=30
+
+# --- Wake Word (openWakeWord) ---
+# Download pre-trained models from https://github.com/dscripka/openWakeWord#pre-trained-models
+# Provide comma-separated paths and corresponding names
+WAKE_WORD_MODEL_PATHS="path/to/your/archer.onnx,path/to/your/archer_halt.onnx"
+WAKE_WORD_NAMES="ARCHER,ARCHER_HALT"
+WAKE_WORD_THRESHOLD=0.5
+
+# --- Voice Authentication (SpeechBrain) ---
+VOICE_AUTH_MODEL="speechbrain/spkrec-ecapa-voxceleb"
+VOICE_PROFILE_PATH="./data/voice_profiles/col_profile.pkl"
+VOICE_AUTH_THRESHOLD=0.6 # Cosine similarity threshold; tune this after enrollment
+VOICE_AUTH_REQUIRED=true
+
+# --- Pipeline Configuration ---
+VERIFICATION_WINDOW_S=2.5 # Seconds of audio to capture for voice auth after wake word
+SESSION_TIMEOUT_S=10.0 # Seconds of silence to reset auth session
+
+# --- Logging ---
+LOG_FILE="logs/voice_pipeline.log"

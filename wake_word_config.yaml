@@ -1,0 +1,10 @@
+# Mock wake word configuration for testing
+# In production, replace with actual model paths
+
+wake_words:
+  - name: "archer"
+    model_path: "mock_model.onnx"  # Replace with actual model
+    threshold: 0.5
+
+# Note: Actual wake word models need to be downloaded separately
+# Recommended: Use openWakeWord models from HuggingFace

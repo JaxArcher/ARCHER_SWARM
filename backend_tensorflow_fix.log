@@ -1,0 +1,32 @@
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+2025-12-27 18:51:43.663256: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:src.llm.router:External access DISABLED - local models only
+WARNING:speechbrain.utils.torch_audio_backend:SpeechBrain could not find any working torchaudio backend. Audio files may fail to load. Follow this link for instructions and troubleshooting: https://speechbrain.readthedocs.io/en/latest/audioloading.html
+DEBUG:speechbrain.utils.checkpoints:Registered checkpoint save hook for _speechbrain_save
+DEBUG:speechbrain.utils.checkpoints:Registered checkpoint load hook for _speechbrain_load
+DEBUG:speechbrain.utils.checkpoints:Registered checkpoint save hook for save
+DEBUG:speechbrain.utils.checkpoints:Registered checkpoint load hook for load
+DEBUG:speechbrain.utils.checkpoints:Registered checkpoint save hook for _save
+DEBUG:speechbrain.utils.checkpoints:Registered checkpoint load hook for _recover
+ * Serving Flask app 'src.health_check'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://172.27.213.145:5001
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+WARNING:src.agents.stock_expert:yfinance test failed: Impersonating chrome142 is not supported
+WARNING:WakeWord:Standard init failed (AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'), trying positional only...
+WARNING:src.voice.voice_pipeline:Voice Auth disabled temporarily to bypass TensorFlow/Protobuf issues
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+X Error of failed request:  BadWindow (invalid Window parameter)
+  Major opcode of failed request:  12 (X_ConfigureWindow)
+  Resource id in failed request:  0x43b35cb0
+  Serial number of failed request:  7
+  Current serial number in output stream:  8
+QThreadStorage: entry 1 destroyed before end of thread 0x42a523c0
+QThreadStorage: entry 0 destroyed before end of thread 0x42a523c0
