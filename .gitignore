@@ -49,3 +49,11 @@ Thumbs.db
 *.key
 *.pem
 
+
+# Model artifacts
+models/
+*.ckpt
+*.pt
+*.bin
+*.onnx
+
