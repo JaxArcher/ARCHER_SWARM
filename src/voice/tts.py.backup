@@ -1,0 +1,801 @@
+"""
+ARCHER TTS System - Unified Text-to-Speech Implementation
+
+Supports multiple TTS engines with automatic fallback:
+1. F5-TTS (PRIMARY - GPU-compatible, avoids CUDA issues, high-quality)
+2. Coqui TTS (Secondary - High quality, offline, recommended fallback)
+3. Bark TTS (Tertiary - Expressive, AI-generated voices)
+4. Kokoro TTS (Quaternary - Fast, lightweight)
+5. IndexTTS (Disabled - SOTA but has CUDA compatibility issues on RTX 5080)
+
+PRIMARY ENGINE: F5-TTS
+- GPU-compatible with standard CUDA
+- High-quality speech synthesis
+- Avoids RTX 5080 CUDA compatibility issues
+- Automatic fallback to other engines if unavailable
+
+Author: ARCHER Development Team
+Last Updated: December 2024 (F5-TTS Pivot)
+"""
+
+import logging
+import os
+import tempfile
+import subprocess
+import threading
+from typing import Optional, Dict, Any
+from enum import Enum
+from pathlib import Path
+
+from src.platform_utils import play_audio_file
+
+logger = logging.getLogger(__name__)
+
+
+class TTSEngine(Enum):
+    """Available TTS engines in order of preference."""
+
+    F5_TTS = "f5"
+    COQUI_TTS = "coqui"
+    BARK_TTS = "bark"
+    KOKORO_TTS = "kokoro"
+    INDEX_TTS = "indextts"
+    NONE = "none"
+
+
+class TTSConfig:
+    """Configuration for TTS engines."""
+
+    def __init__(self):
+        # Container endpoints
+        self.indextts_url = "http://indextts:7861"
+        self.coqui_url = "http://coqui-tts:5002"
+        self.bark_url = "http://bark-tts:5003"
+        self.kokoro_url = "http://kokoro-tts:5004"
+
+        # Local development fallbacks
+        self.index_tts_path = Path("/mnt/d/ARCHER_SWARM/index-tts")
+        self.voice_prompt = "examples/voice_01.wav"
+        self.sample_rate = 24000
+        self.device = "cuda:0"  # Auto-detect CUDA
+        self.use_fp16 = True
+
+        # Coqui TTS settings
+        self.coqui_model = "tts_models/en/ljspeech/tacotron2-DDC_ph"
+
+        # Bark settings
+        self.bark_speaker = "v2/en_speaker_6"
+
+        # Kokoro settings
+        self.kokoro_voice = "af_heart"
+
+
+class TTSManager:
+    """
+    Unified TTS Manager with automatic engine selection and fallback.
+
+    Features:
+    - Automatic engine detection and prioritization
+    - Streaming audio support
+    - Voice cloning capabilities
+    - Cross-platform audio playback
+    - Error handling and graceful degradation
+    """
+
+    def __init__(self):
+        self.config = TTSConfig()
+        self.current_engine = self._detect_best_engine()
+        self._engine_instances = {}
+        self._lock = threading.Lock()
+
+        logger.info(f"TTS Manager initialized with engine: {self.current_engine.value}")
+
+    def _detect_best_engine(self) -> TTSEngine:
+        """Detect the best available TTS engine in order of preference.
+
+        Priority Order (December 2024 Update - F5-TTS Pivot):
+        1. F5-TTS - PRIMARY ENGINE
+           - GPU-compatible with standard CUDA (no RTX 5080 issues)
+           - High-quality, natural-sounding speech synthesis
+           - Optimized for modern NVIDIA GPUs
+           - Automatic language and voice support
+        
+        2. Coqui TTS - SECONDARY FALLBACK
+           - High quality offline TTS
+           - Works without GPU acceleration
+           - Multiple voice options available
+        
+        3. Bark TTS - TERTIARY FALLBACK
+           - Expressive, AI-generated voices
+           - Good for emotional speech
+           - Requires GPU for best performance
+        
+        4. Kokoro TTS - QUATERNARY FALLBACK
+           - Fast and lightweight
+           - Minimal resource requirements
+           - Basic voice options
+        
+        5. IndexTTS - DISABLED
+           - Previously primary (SOTA quality)
+           - Currently disabled due to RTX 5080 CUDA compatibility issues
+           - Will be re-enabled when PyTorch supports CC 12.0
+        
+        Automatic Fallback Chain:
+        F5-TTS → Coqui → Bark → Kokoro → Console Output
+        """
+
+        logger.info(
+            "Detecting best TTS engine (F5-TTS preferred for RTX 5080 compatibility)..."
+        )
+
+        # F5-TTS temporarily disabled due to API issues - using fallback engines
+        logger.info("F5-TTS temporarily disabled - using fallback engines")
+        # Skip F5-TTS for now
+        # try:
+        #     if self._check_f5tts():
+        #         logger.info(
+        #             "✅ F5-TTS detected and available - Using for optimal RTX 5080 compatibility"
+        #         )
+        #         return TTSEngine.F5_TTS
+        # except Exception as e:
+        #     logger.warning(f"F5-TTS check failed: {e}")
+
+        # Check Coqui TTS - RECOMMENDED FALLBACK
+        logger.info(
+            "Checking Coqui TTS (high quality, offline, approved for ARCHER)..."
+        )
+        try:
+            if self._check_coqui():
+                logger.info("✅ Coqui TTS detected and available")
+                return TTSEngine.COQUI_TTS
+        except Exception as e:
+            logger.error(f"Coqui TTS check failed: {e}")
+            logger.warning(f"IndexTTS check failed: {e}")
+            logger.info(
+                "IndexTTS not available - install from https://github.com/IndexTTS/IndexTTS"
+            )
+
+        # Check Bark TTS
+        logger.info("Checking Bark TTS (expressive, AI-generated voices)...")
+        try:
+            if self._check_bark():
+                logger.info("✅ Bark TTS detected and available")
+                return TTSEngine.BARK_TTS
+        except Exception as e:
+            logger.error(f"Bark TTS check failed: {e}")
+
+        # Check Kokoro TTS
+        logger.info("Checking Kokoro TTS (fast, lightweight)...")
+        try:
+            if self._check_kokoro():
+                logger.info("✅ Kokoro TTS detected and available")
+                return TTSEngine.KOKORO_TTS
+        except Exception as e:
+            logger.error(f"Kokoro TTS check failed: {e}")
+
+        # Check IndexTTS - DISABLED due to CUDA issues
+        logger.info(
+            "Checking IndexTTS (SOTA, GPU-accelerated - disabled due to CUDA compatibility)..."
+        )
+        try:
+            if self._check_indextts():
+                logger.info(
+                    "⚠️ IndexTTS detected but disabled due to CUDA compatibility issues"
+                )
+                # Don't return IndexTTS, continue to next engine
+        except Exception as e:
+            logger.debug(f"IndexTTS check failed: {e}")
+        except Exception as e:
+            logger.error(f"Bark TTS check failed: {e}")
+
+        # Check Kokoro TTS
+        logger.info("Checking Kokoro TTS (fast, lightweight)...")
+        try:
+            if self._check_kokoro():
+                logger.info("✅ Kokoro TTS detected and available")
+                return TTSEngine.KOKORO_TTS
+        except Exception as e:
+            logger.error(f"Kokoro TTS check failed: {e}")
+
+        logger.warning(
+            "❌ No TTS engines available - using console output as final fallback"
+        )
+        return TTSEngine.NONE
+
+    def _check_f5tts(self) -> bool:
+        """Check if F5-TTS is available.
+        
+        F5-TTS (Fast Five TTS) is the primary TTS engine for ARCHER as of December 2024.
+        
+        Features:
+        - GPU-compatible with standard CUDA (no RTX 5080 compatibility issues)
+        - High-quality, natural-sounding speech synthesis
+        - Supports multiple languages and voices
+        - Optimized for modern NVIDIA GPUs
+        - Fast inference with good quality balance
+        
+        Installation:
+        pip install f5-tts librosa soundfile
+        
+        Requirements:
+        - Python 3.8+
+        - PyTorch with CUDA (for GPU acceleration)
+        - Librosa for audio processing
+        - Soundfile for WAV file handling
+        
+        Returns:
+            bool: True if F5-TTS is available and can be imported
+        """
+        try:
+            # Check if F5-TTS can be imported
+            try:
+                import f5_tts  # Main F5-TTS module
+                return True
+            except ImportError:
+                return False
+
+        except Exception as e:
+            logger.debug(f"F5-TTS check failed: {e}")
+            return False
+
+    def _check_indextts(self) -> bool:
+        """Check if IndexTTS is available (local only for now)."""
+        try:
+            # Check local installation
+            if not self.config.index_tts_path.exists():
+                logger.debug("IndexTTS directory not found")
+                return False
+
+            # Check for required files
+            config_file = self.config.index_tts_path / "checkpoints" / "config.yaml"
+
+            if not config_file.exists():
+                logger.debug("IndexTTS config.yaml not found")
+                return False
+
+            # For now, just check if directory exists - we'll handle venv setup later
+            logger.debug("IndexTTS directory and config found")
+            return True
+
+        except Exception as e:
+            logger.debug(f"IndexTTS check failed: {e}")
+            return False
+
+    def _check_coqui(self) -> bool:
+        """Check if Coqui TTS is available (local only for now)."""
+        try:
+            # Check local installation
+            try:
+                from TTS.api import TTS
+
+                return True
+            except ImportError:
+                return False
+
+        except Exception:
+            return False
+
+    def _check_bark(self) -> bool:
+        """Check if Bark TTS is available."""
+        try:
+            from bark import generate_audio, preload_models
+
+            return True
+        except ImportError:
+            return False
+
+    def _check_kokoro(self) -> bool:
+        """Check if Kokoro TTS is available."""
+        try:
+            # Check for kokoro package
+            try:
+                import kokoro
+
+                return True
+            except ImportError:
+                return False
+        except Exception:
+            return False
+
+    def speak(self, text: str, voice: Optional[str] = None) -> bool:
+        """
+        Convert text to speech using the best available engine.
+
+        Args:
+            text: Text to convert to speech
+            voice: Optional voice identifier
+
+        Returns:
+            bool: True if successful, False otherwise
+        """
+        if not text.strip():
+            return True
+
+        if self.current_engine == TTSEngine.NONE:
+            logger.warning("No TTS engine available, outputting to console")
+            print(f"\n[ARCHER]: {text}\n")
+            return False
+
+        try:
+            with self._lock:
+                # Try primary engine first
+                if self.current_engine == TTSEngine.F5_TTS:
+                    return self._speak_f5tts(text, voice)
+                elif self.current_engine == TTSEngine.COQUI_TTS:
+                    return self._speak_coqui(text, voice)
+                elif self.current_engine == TTSEngine.BARK_TTS:
+                    return self._speak_bark(text, voice)
+                elif self.current_engine == TTSEngine.KOKORO_TTS:
+                    return self._speak_kokoro(text, voice)
+                elif self.current_engine == TTSEngine.INDEX_TTS:
+                    return self._speak_indextts(text, voice)
+                else:
+                    logger.error(f"No TTS engine available for speaking")
+                    return False
+        except Exception as e:
+            logger.error(f"TTS failed with {self.current_engine.value}: {e}")
+            return False
+
+def _speak_f5tts(self, text: str, voice: Optional[str] = None) -> bool:
+        """Speak using F5-TTS (Primary TTS Engine)."""
+        try:
+            # Use CLI approach for stability
+            logger.info("Using F5-TTS CLI approach...")
+            from f5_tts.infer.infer_cli import main as f5_cli
+            import subprocess
+            import os
+            
+            # Create temporary files
+            with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False) as text_file:
+                text_file.write(text)
+                text_file_path = text_file.name
+            
+            output_file = tempfile.NamedTemporaryFile(suffix='.wav', delete=False).name
+            
+            try:
+                # Run F5-TTS CLI with local model
+                result = subprocess.run([
+                    'python', '-m', 'f5_tts.infer.infer_cli',
+                    '--input', text_file_path,
+                    '--output', output_file,
+                    '--model', 'F5TTS_v1_Base'
+                ], capture_output=True, text=True, timeout=60)
+                
+                if result.returncode == 0 and os.path.exists(output_file):
+                    play_audio_file(output_file)
+                    logger.info("✅ F5-TTS CLI synthesis completed")
+                    return True
+                else:
+                    logger.error(f"F5-TTS CLI failed: {result.stderr}")
+                    return False
+            finally:
+                # Clean up temp files
+                if os.path.exists(text_file_path):
+                    os.unlink(text_file_path)
+                if os.path.exists(output_file):
+                    os.unlink(output_file)
+        
+        except Exception as e:
+            logger.error(f"F5-TTS failed: {e}")
+            return False
+                finally:
+                    # Clean up temp files
+                    if os.path.exists(text_file_path):
+                        os.unlink(text_file_path)
+                    if os.path.exists(output_file):
+                        os.unlink(output_file)
+        
+        except Exception as e:
+            logger.error(f"F5-TTS failed: {e}")
+            return False
+
+    def _speak_indextts(self, text: str, voice: Optional[str] = None) -> bool:
+        """Speak using IndexTTS via HTTP API or local fallback."""
+        try:
+            import requests
+
+            # Try containerized service first
+            try:
+                response = requests.post(
+                    f"{self.config.indextts_url}/api/tts",
+                    json={"text": text, "voice": voice},
+                    timeout=60,
+                )
+
+                if response.status_code == 200:
+                    # Save audio to temp file
+                    with tempfile.NamedTemporaryFile(
+                        suffix=".wav", delete=False, prefix="archer_tts_"
+                    ) as temp_file:
+                        temp_path = temp_file.name
+                        with open(temp_path, "wb") as f:
+                            f.write(response.content)
+
+                    return self._play_audio_file(temp_path)
+                else:
+                    logger.warning(
+                        f"IndexTTS container returned {response.status_code}"
+                    )
+
+            except requests.exceptions.RequestException:
+                logger.info(
+                    "IndexTTS container not available, trying local installation"
+                )
+
+            # Fallback to local IndexTTS installation
+            voice_file = voice or self.config.voice_prompt
+
+            with tempfile.NamedTemporaryFile(
+                suffix=".wav", delete=False, prefix="archer_tts_"
+            ) as temp_file:
+                temp_path = temp_file.name
+
+            try:
+                # Create synthesis script
+                # Fix: Use absolute path to index-tts directory
+                import os
+                from pathlib import Path
+
+                index_tts_abs_path = Path("/mnt/d/ARCHER_SWARM/index-tts").absolute()
+                script_path = index_tts_abs_path / "speak_script.py"
+                print(f"DEBUG: Creating script at: {script_path}")
+                print(f"DEBUG: IndexTTS absolute path: {index_tts_abs_path}")
+                with open(script_path, "w") as f:
+                    f.write(f'''
+import sys
+sys.path.insert(0, '.')
+from indextts.infer_v2 import IndexTTS2
+import os
+
+try:
+    tts = IndexTTS2(
+        cfg_path="checkpoints/config.yaml",
+        model_dir="checkpoints",
+        device="cpu",
+        use_fp16=False
+    )
+
+    voice_file = "{voice_file}"
+    text = """{text}"""
+    output_file = "{temp_path}"
+
+    if os.path.exists(voice_file):
+        tts.infer(spk_audio_prompt=voice_file, text=text, output_path=output_file)
+        print("SUCCESS")
+    else:
+        print(f"VOICE_FILE_NOT_FOUND: {{voice_file}}")
+
+except Exception as e:
+    print(f"ERROR: {{e}}")
+''')
+
+                logger.info("Starting local IndexTTS synthesis...")
+                try:
+                    logger.info(f"Running IndexTTS synthesis script at: {script_path}")
+                    result = subprocess.run(
+                        ["python3", str(script_path)],
+                        capture_output=True,
+                        text=True,
+                        cwd=self.config.index_tts_path,
+                        env={
+                            **os.environ,
+                            "PYTHONPATH": "/mnt/d/ARCHER_SWARM/index-tts",
+                        },
+                        timeout=300,
+                    )
+
+                    # Clean up script
+                    if script_path.exists():
+                        script_path.unlink()
+
+                    if result.returncode == 0 and "SUCCESS" in result.stdout:
+                        logger.info("Local IndexTTS synthesis completed")
+                        return self._play_audio_file(temp_path)
+                    else:
+                        logger.error(
+                            f"Local IndexTTS synthesis failed: {result.stdout} {result.stderr}"
+                        )
+                        return False
+
+                except subprocess.TimeoutExpired:
+                    logger.error("Local IndexTTS synthesis timed out")
+                    if script_path.exists():
+                        script_path.unlink()
+                    return False
+                except Exception as e:
+                    logger.error(f"Local IndexTTS subprocess error: {e}")
+                    if script_path.exists():
+                        script_path.unlink()
+                    return False
+
+            except subprocess.TimeoutExpired:
+                logger.error("Local IndexTTS synthesis timed out")
+                return False
+            except Exception as e:
+                logger.error(f"Local IndexTTS error: {e}")
+                return False
+            finally:
+                # Clean up temp file
+                if os.path.exists(temp_path):
+                    os.unlink(temp_path)
+
+        except Exception as e:
+            logger.error(f"IndexTTS completely unavailable: {e}")
+            return False
+
+    def _speak_coqui(self, text: str, voice: Optional[str] = None) -> bool:
+        """Speak using Coqui TTS via HTTP API."""
+        try:
+            import requests
+
+            # Try containerized service first
+            try:
+                response = requests.post(
+                    f"{self.config.coqui_url}/tts",
+                    json={"text": text, "model": voice or self.config.coqui_model},
+                    timeout=30,
+                )
+
+                if response.status_code == 200:
+                    # Save audio to temp file
+                    with tempfile.NamedTemporaryFile(
+                        suffix=".wav", delete=False, prefix="archer_tts_"
+                    ) as temp_file:
+                        temp_path = temp_file.name
+                        with open(temp_path, "wb") as f:
+                            f.write(response.content)
+
+                    return self._play_audio_file(temp_path)
+                else:
+                    logger.warning(
+                        f"Coqui TTS container returned {response.status_code}"
+                    )
+
+            except requests.exceptions.RequestException:
+                logger.info(
+                    "Coqui TTS container not available, trying local installation"
+                )
+
+            # Fallback to local Coqui TTS installation
+            try:
+                from TTS.api import TTS
+
+                model_name = voice or self.config.coqui_model
+                tts = TTS(model_name).to(self.config.device)
+
+                with tempfile.NamedTemporaryFile(
+                    suffix=".wav", delete=False, prefix="archer_tts_"
+                ) as temp_file:
+                    temp_path = temp_file.name
+
+                # Generate speech
+                tts.tts_to_file(text=text, file_path=temp_path)
+                return self._play_audio_file(temp_path)
+
+            except ImportError:
+                logger.warning("Coqui TTS not installed locally")
+                return False
+
+        except Exception as e:
+            logger.error(f"Coqui TTS error: {e}")
+            return False
+
+    def _speak_bark(self, text: str, voice: Optional[str] = None) -> bool:
+        """Speak using Bark TTS via HTTP API."""
+        try:
+            import requests
+
+            # Try containerized service first
+            try:
+                response = requests.post(
+                    f"{self.config.bark_url}/tts",
+                    json={"text": text, "speaker": voice or self.config.bark_speaker},
+                    timeout=60,
+                )
+
+                if response.status_code == 200:
+                    # Save audio to temp file
+                    with tempfile.NamedTemporaryFile(
+                        suffix=".wav", delete=False, prefix="archer_tts_"
+                    ) as temp_file:
+                        temp_path = temp_file.name
+                        with open(temp_path, "wb") as f:
+                            f.write(response.content)
+
+                    return self._play_audio_file(temp_path)
+                else:
+                    logger.warning(
+                        f"Bark TTS container returned {response.status_code}"
+                    )
+
+            except requests.exceptions.RequestException:
+                logger.info(
+                    "Bark TTS container not available, trying local installation"
+                )
+
+            # Fallback to local Bark TTS installation
+            try:
+                from bark import generate_audio, preload_models
+
+                # Preload models if not already done
+                preload_models()
+
+                speaker = voice or self.config.bark_speaker
+
+                # Generate audio
+                audio_array = generate_audio(text, history_prompt=speaker)
+
+                # Save to temp file
+                with tempfile.NamedTemporaryFile(
+                    suffix=".wav", delete=False, prefix="archer_tts_"
+                ) as temp_file:
+                    temp_path = temp_file.name
+
+                # Convert and save
+                import numpy as np
+
+                audio_data = np.array(audio_array, dtype=np.float32)
+                if np.issubdtype(audio_data.dtype, np.floating):
+                    audio_data = (audio_data * 32767).astype(np.int16)
+
+                import wave
+
+                with wave.open(temp_path, "wb") as wf:
+                    wf.setnchannels(1)
+                    wf.setsampwidth(2)
+                    wf.setframerate(self.config.sample_rate)
+                    wf.writeframes(audio_data.tobytes())
+
+                return self._play_audio_file(temp_path)
+
+            except ImportError:
+                logger.warning("Bark TTS not installed locally")
+                return False
+
+        except Exception as e:
+            logger.error(f"Bark TTS error: {e}")
+            return False
+
+    def _speak_kokoro(self, text: str, voice: Optional[str] = None) -> bool:
+        """Speak using Kokoro TTS via HTTP API."""
+        try:
+            import requests
+
+            # Try container API first
+            try:
+                response = requests.post(
+                    f"{self.config.kokoro_url}/synthesize",
+                    json={"text": text, "voice": voice or self.config.kokoro_voice},
+                    timeout=30,
+                )
+
+                if response.status_code == 200:
+                    # Save audio to temp file and play
+                    with tempfile.NamedTemporaryFile(
+                        suffix=".wav", delete=False
+                    ) as temp_file:
+                        temp_file.write(response.content)
+                        temp_path = temp_file.name
+
+                    return self._play_audio_file(temp_path)
+
+                else:
+                    logger.warning(
+                        f"Kokoro TTS container returned {response.status_code}"
+                    )
+                    # Fall through to local installation
+
+            except requests.exceptions.RequestException:
+                logger.warning(
+                    "Kokoro TTS container not available, trying local installation"
+                )
+
+            # Fallback to local Kokoro TTS installation
+            try:
+                import kokoro
+
+                # Generate audio using local Kokoro
+                # Note: This is a placeholder - actual Kokoro API may vary
+                audio_data = kokoro.generate(
+                    text, voice=voice or self.config.kokoro_voice
+                )
+
+                # Save to temp file and play
+                with tempfile.NamedTemporaryFile(
+                    suffix=".wav", delete=False
+                ) as temp_file:
+                    # Assuming audio_data is numpy array
+                    import numpy as np
+
+                    audio_int16 = (audio_data * 32767).astype(np.int16)
+
+                    # Write WAV file
+                    import wave
+
+                    with wave.open(temp_file, "wb") as wf:
+                        wf.setnchannels(1)
+                        wf.setsampwidth(2)
+                        wf.setframerate(24000)  # Kokoro typical sample rate
+                        wf.writeframes(audio_int16.tobytes())
+
+                    temp_path = temp_file.name
+
+                return self._play_audio_file(temp_path)
+
+            except ImportError:
+                logger.warning("Kokoro TTS not installed locally")
+                return False
+
+        except Exception as e:
+            logger.error(f"Kokoro TTS error: {e}")
+            return False
+
+    def _play_audio_file(self, audio_path: str) -> bool:
+        """Play audio file using platform abstraction layer."""
+        return play_audio_file(audio_path)
+
+    def get_available_engines(self) -> list:
+        """Get list of available TTS engines."""
+        engines = []
+        if self._check_indextts():
+            engines.append(TTSEngine.INDEX_TTS)
+        if self._check_coqui():
+            engines.append(TTSEngine.COQUI_TTS)
+        if self._check_bark():
+            engines.append(TTSEngine.BARK_TTS)
+        if self._check_kokoro():
+            engines.append(TTSEngine.KOKORO_TTS)
+        return engines
+
+    def switch_engine(self, engine: TTSEngine) -> bool:
+        """Switch to a different TTS engine."""
+        available = self.get_available_engines()
+        if engine in available:
+            self.current_engine = engine
+            logger.info(f"Switched to TTS engine: {engine.value}")
+            return True
+        else:
+            logger.error(f"TTS engine not available: {engine.value}")
+            return False
+
+    def get_engine_info(self) -> Dict[str, Any]:
+        """Get information about current TTS setup."""
+        return {
+            "current_engine": self.current_engine.value,
+            "available_engines": [e.value for e in self.get_available_engines()],
+            "f5_tts_available": self._check_f5tts(),
+            "coqui_available": self._check_coqui(),
+            "bark_available": self._check_bark(),
+            "kokoro_available": self._check_kokoro(),
+            "index_tts_available": self._check_indextts(),
+        }
+
+
+# Global TTS instance
+_tts_manager = None
+
+
+def get_tts_manager() -> TTSManager:
+    """Get the global TTS manager instance."""
+    global _tts_manager
+    if _tts_manager is None:
+        _tts_manager = TTSManager()
+    return _tts_manager
+
+
+def speak(text: str, voice: Optional[str] = None) -> bool:
+    """
+    Convenience function to speak text using the best available TTS engine.
+
+    Args:
+        text: Text to convert to speech
+        voice: Optional voice identifier
+
+    Returns:
+        bool: True if successful, False otherwise
+    """
+    return get_tts_manager().speak(text, voice)
+
+
+# For backward compatibility
+TTSEngine = TTSEngine

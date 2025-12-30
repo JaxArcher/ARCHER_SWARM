@@ -1,0 +1,53 @@
+2025-11-12 23:28:13,445 - [CRITICAL] - (MainThread) - Failed to initialize a critical component: WAKE_WORD_MODEL_PATHS and WAKE_WORD_NAMES must be set in the .env file.
+2025-11-12 23:28:13,446 - [CRITICAL] - (MainThread) - Pipeline cannot start. Please check configuration and dependencies.
+2025-11-12 23:40:18,614 - [CRITICAL] - (MainThread) - Failed to initialize a critical component: Wake word model not found at: alexa
+2025-11-12 23:40:18,615 - [CRITICAL] - (MainThread) - Pipeline cannot start. Please check configuration and dependencies.
+2025-11-13 00:01:22,916 - [INFO] - (MainThread) - Configuration validated successfully.
+2025-11-13 00:01:22,917 - [INFO] - (MainThread) - Loading wake word models...
+2025-11-13 00:01:23,097 - [ERROR] - (MainThread) - Failed to initialize openWakeWord: AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/voice/wake_word.py", line 20, in _load_models
+    self.oww = openwakeword.Model(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/openwakeword/model.py", line 139, in __init__
+    self.preprocessor = AudioFeatures(**kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'
+2025-11-13 00:01:23,106 - [CRITICAL] - (MainThread) - Failed to initialize a critical component: Could not load wake word models.
+2025-11-13 00:01:23,107 - [CRITICAL] - (MainThread) - Pipeline cannot start. Please check configuration and dependencies.
+2025-11-13 00:04:05,495 - [INFO] - (MainThread) - Configuration validated successfully.
+2025-11-13 00:04:05,496 - [CRITICAL] - (MainThread) - An unhandled exception occurred: WakeWordDetector.__init__() missing 1 required positional argument: 'config'
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/main.py", line 20, in <module>
+    pipeline = VoicePipeline()
+               ^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/src/voice/voice_pipeline.py", line 31, in __init__
+    self.wake_word_detector = WakeWordDetector()
+                              ^^^^^^^^^^^^^^^^^^
+TypeError: WakeWordDetector.__init__() missing 1 required positional argument: 'config'
+2025-11-13 00:16:01,641 - [INFO] - (MainThread) - Loading wake word models...
+2025-11-13 00:16:01,816 - [ERROR] - (MainThread) - Failed to initialize openWakeWord: AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'
+2025-11-13 00:16:01,816 - [CRITICAL] - (MainThread) - An unhandled exception occurred: Could not load wake word models.
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/voice/wake_word.py", line 27, in _load_models
+    self.oww = openwakeword.Model(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/openwakeword/model.py", line 139, in __init__
+    self.preprocessor = AudioFeatures(**kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/main.py", line 20, in <module>
+    pipeline = VoicePipeline()
+               ^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/src/voice/voice_pipeline.py", line 17, in __init__
+    self.wake_word_detector = WakeWordDetector(self.config)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/src/voice/wake_word.py", line 14, in __init__
+    self._load_models()
+  File "/mnt/d/ARCHER_SWARM/src/voice/wake_word.py", line 35, in _load_models
+    raise RuntimeError("Could not load wake word models.") from e
+RuntimeError: Could not load wake word models.

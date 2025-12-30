@@ -1,0 +1,76 @@
+# ARCHER Configuration
+# Environment variables and application settings
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: archer-config
+  labels:
+    app: archer
+    tier: backend
+    component: config
+data:
+  # General Configuration
+  ARCHER_MODE: "production"
+  LOG_LEVEL: "INFO"
+  ENABLE_REMOTE_ACCESS: "true"
+  
+  # Performance Settings
+  MAX_CONCURRENT_REQUESTS: "50"
+  REQUEST_TIMEOUT: "300"
+  CACHE_TTL: "3600"
+  
+  # Voice Pipeline
+  FAST_WHISPER_MODEL: "base.en"
+  FAST_WHISPER_DEVICE: "cuda"
+  FAST_WHISPER_COMPUTE_TYPE: "float16"
+  
+  # Memory Settings
+  MEMORY_CACHE_SIZE: "10000"
+  VECTOR_DB_BATCH_SIZE: "100"
+  
+  # Security Settings
+  JWT_EXPIRATION: "3600"
+  SESSION_TIMEOUT: "1800"
+  RATE_LIMIT: "100"
+  
+  # Monitoring
+  PROMETHEUS_ENABLED: "true"
+  PROMETHEUS_PORT: "5003"
+  
+  # Agent Settings
+  AGENT_TIMEOUT: "60"
+  MAX_AGENT_RETRIES: "3"
+  
+  # Nginx Configuration
+  nginx.conf: |
+    server {
+        listen 80;
+        server_name localhost;
+        
+        location / {
+            proxy_pass http://archer-core:8000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+    }
+
+---
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: archer-secrets
+  labels:
+    app: archer
+    tier: backend
+    component: secrets
+type: Opaque
+data:
+  # Base64 encoded secrets - replace with actual values
+  jwt-secret: "YOUR_BASE64_ENCODED_JWT_SECRET"
+  api-key: "YOUR_BASE64_ENCODED_API_KEY"
+  database-password: "YOUR_BASE64_ENCODED_DB_PASSWORD"
+  backup-encryption-key: "YOUR_BASE64_ENCODED_BACKUP_KEY"

@@ -1,0 +1,1885 @@
+2025-11-13 16:07:24,483 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-13 16:07:24,484 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-13 16:07:24,484 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 16:07:24,485 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-13 16:07:25,395 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-11-13 16:07:25,396 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-13 16:07:25,445 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 16:07:25,446 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-13 16:07:28,001 - WakeWord - INFO - Loading wake word models...
+2025-11-13 16:07:28,152 - WakeWord - WARNING - Standard init failed (AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'), trying positional only...
+2025-11-13 16:09:30,456 - voice.voice_auth - INFO - Auto-selected device: cuda
+2025-11-13 16:09:30,458 - voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models/speechbrain_spkrec-ecapa-voxceleb' onto device 'cuda'...
+2025-11-13 16:09:30,465 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 16:09:31,153 - speechbrain.utils.fetching - DEBUG - Fetch: Local file found, creating symlink '/home/cjax1215/.cache/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/hyperparams.yaml' -> '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/hyperparams.yaml'
+2025-11-13 16:09:31,163 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 16:09:31,584 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 16:09:31,585 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _load
+2025-11-13 16:09:31,586 - speechbrain.utils.checkpoints - DEBUG - Registered parameter transfer hook for _load
+2025-11-13 16:09:31,844 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 16:09:31,844 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-11-13 16:09:31,858 - speechbrain.utils.parameter_transfer - DEBUG - Collecting files (or symlinks) for pretraining in models/speechbrain_spkrec-ecapa-voxceleb.
+2025-11-13 16:09:31,867 - speechbrain.utils.fetching - INFO - Fetch embedding_model.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 16:09:31,964 - speechbrain.utils.fetching - DEBUG - Fetch: Local file found, creating symlink '/home/cjax1215/.cache/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/embedding_model.ckpt' -> '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt'
+2025-11-13 16:09:31,969 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["embedding_model"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-13 16:09:31,981 - speechbrain.utils.fetching - INFO - Fetch mean_var_norm_emb.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 16:09:32,079 - speechbrain.utils.fetching - DEBUG - Fetch: Local file found, creating symlink '/home/cjax1215/.cache/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/mean_var_norm_emb.ckpt' -> '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt'
+2025-11-13 16:09:32,084 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["mean_var_norm_emb"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-13 16:09:32,088 - speechbrain.utils.fetching - INFO - Fetch classifier.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 16:09:32,197 - speechbrain.utils.fetching - DEBUG - Fetch: Local file found, creating symlink '/home/cjax1215/.cache/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/classifier.ckpt' -> '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt'
+2025-11-13 16:09:32,206 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["classifier"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-13 16:09:32,220 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 16:09:32,323 - speechbrain.utils.fetching - DEBUG - Fetch: Local file found, creating symlink '/home/cjax1215/.cache/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/label_encoder.txt' -> '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt'
+2025-11-13 16:09:32,333 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 16:09:32,334 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+2025-11-13 16:09:32,334 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): embedding_model -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-13 16:09:32,335 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): mean_var_norm_emb -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-13 16:09:32,335 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): classifier -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-13 16:09:32,336 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 16:09:32,528 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 16:09:32,633 - voice.voice_auth - INFO - Model loaded successfully.
+2025-11-13 16:09:32,638 - VoicePipeline - INFO - Starting Voice Pipeline...
+2025-11-13 16:54:57,311 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-13 16:54:57,311 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-13 16:54:57,312 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 16:54:57,312 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-13 16:54:58,114 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-11-13 16:54:58,114 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-13 16:54:58,115 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 16:54:58,115 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-13 16:55:00,683 - WakeWord - INFO - Loading wake word models...
+2025-11-13 16:55:00,747 - WakeWord - WARNING - Standard init failed (AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'), trying positional only...
+2025-11-13 16:55:08,402 - voice.voice_auth - INFO - Auto-selected device: cuda
+2025-11-13 16:55:08,403 - voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models/speechbrain_spkrec-ecapa-voxceleb' onto device 'cuda'...
+2025-11-13 16:55:08,407 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/hyperparams.yaml'
+2025-11-13 16:55:08,410 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 16:55:09,023 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 16:55:09,023 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _load
+2025-11-13 16:55:09,023 - speechbrain.utils.checkpoints - DEBUG - Registered parameter transfer hook for _load
+2025-11-13 16:55:09,225 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 16:55:09,225 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-11-13 16:55:09,232 - speechbrain.utils.parameter_transfer - DEBUG - Collecting files (or symlinks) for pretraining in models/speechbrain_spkrec-ecapa-voxceleb.
+2025-11-13 16:55:09,240 - speechbrain.utils.fetching - INFO - Fetch embedding_model.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt'
+2025-11-13 16:55:09,241 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["embedding_model"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-13 16:55:09,246 - speechbrain.utils.fetching - INFO - Fetch mean_var_norm_emb.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt'
+2025-11-13 16:55:09,246 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["mean_var_norm_emb"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-13 16:55:09,251 - speechbrain.utils.fetching - INFO - Fetch classifier.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt'
+2025-11-13 16:55:09,251 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["classifier"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-13 16:55:09,255 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt'
+2025-11-13 16:55:09,255 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 16:55:09,256 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+2025-11-13 16:55:09,256 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): embedding_model -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-13 16:55:09,256 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): mean_var_norm_emb -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-13 16:55:09,256 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): classifier -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-13 16:55:09,257 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 16:55:09,440 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 16:55:09,513 - voice.voice_auth - INFO - Model loaded successfully.
+2025-11-13 16:55:09,515 - VoicePipeline - INFO - Starting Voice Pipeline...
+2025-11-13 16:55:09,515 - VoicePipeline - CRITICAL - Audio stream crashed: Error querying device -1
+2025-11-13 16:55:09,515 - root - CRITICAL - An unhandled exception occurred: Error querying device -1
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/main.py", line 21, in <module>
+    pipeline.start()
+  File "/mnt/d/ARCHER_SWARM/src/voice/voice_pipeline.py", line 32, in start
+    with sd.InputStream(
+         ^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 1452, in __init__
+    _StreamBase.__init__(self, kind='input', wrap_callback='array',
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 828, in __init__
+    _get_stream_parameters(kind, device, channels, dtype, latency,
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 2735, in _get_stream_parameters
+    info = query_devices(device)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 572, in query_devices
+    raise PortAudioError(f'Error querying device {device}')
+sounddevice.PortAudioError: Error querying device -1
+2025-11-13 22:28:37,133 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-13 22:28:37,134 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-13 22:28:37,135 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 22:28:37,135 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-13 22:28:37,912 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-11-13 22:28:37,913 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-13 22:28:37,915 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 22:28:37,916 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-13 22:28:41,856 - src.voice.tts - CRITICAL - Neither IndexTTS nor Coqui TTS are installed. TTS functionality is disabled.
+2025-11-13 22:28:41,884 - src.events.bus - INFO - EventBus singleton instance created.
+2025-11-13 22:40:43,564 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-13 22:40:43,565 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-13 22:40:43,565 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 22:40:43,566 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-13 22:40:44,206 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-11-13 22:40:44,207 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-13 22:40:44,208 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 22:40:44,209 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-13 22:40:47,189 - src.voice.stt - ERROR - faster-whisper not installed. Install with: pip install faster-whisper
+2025-11-13 22:40:47,226 - src.voice.tts - CRITICAL - Neither IndexTTS nor Coqui TTS are installed. TTS functionality is disabled.
+2025-11-13 22:40:47,264 - src.events.bus - INFO - EventBus singleton instance created.
+2025-11-13 22:40:49,620 - matplotlib.font_manager - INFO - generated new fontManager
+2025-11-13 22:41:49,273 - __main__ - INFO - ======================================================================
+2025-11-13 22:41:49,273 - __main__ - INFO - ARCHER: Advanced Responsive Computing Helper & Executive Resource
+2025-11-13 22:41:49,274 - __main__ - INFO - ======================================================================
+2025-11-13 22:41:49,274 - __main__ - INFO - Initializing ARCHER systems...
+2025-11-13 22:41:49,276 - src.memory.semantic_memory - INFO - Creating new semantic memory
+2025-11-13 22:41:49,276 - src.memory.semantic_memory - INFO - Semantic memory initialized: data/semantic_profile.json
+2025-11-13 22:41:49,277 - __main__ - INFO - ✓ Semantic memory loaded
+2025-11-13 22:41:49,277 - src.llm.router - INFO - LLM Router Configuration:
+2025-11-13 22:41:49,277 - src.llm.router - INFO -   Assistant: gemini-2.0-flash-exp
+2025-11-13 22:41:49,277 - src.llm.router - INFO -   Verification: claude-3-5-sonnet-20241022
+2025-11-13 22:41:49,278 - src.llm.router - INFO -   Triage: gemini-2.0-flash-exp
+2025-11-13 22:41:49,278 - src.llm.router - INFO -   Proactive: gemini-2.0-flash-exp
+2025-11-13 22:41:54,368 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-11-13 22:41:59,010 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:41:59,083 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-11-13 22:41:59,088 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:41:59,149 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-11-13 22:41:59,152 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:41:59,214 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-11-13 22:41:59,218 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:41:59,219 - src.llm.router - WARNING - External access DISABLED - local models only
+2025-11-13 22:41:59,219 - __main__ - INFO - ✓ LLM router initialized
+2025-11-13 22:41:59,220 - src.agents.profile_learner - INFO - ProfileLearner initialized
+2025-11-13 22:41:59,221 - src.agents.therapist - INFO - Therapist agent initialized
+2025-11-13 22:41:59,221 - src.agents.trainer - INFO - Trainer agent initialized
+2025-11-13 22:41:59,222 - __main__ - INFO - ✓ Agents initialized
+2025-11-13 22:41:59,222 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.emotion.detected'
+2025-11-13 22:41:59,223 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-11-13 22:41:59,223 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-11-13 22:41:59,224 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.user.arrived'
+2025-11-13 22:41:59,224 - __main__ - INFO - ✓ Event subscriptions configured
+2025-11-13 22:41:59,225 - __main__ - INFO - Vision Observer disabled (set ENABLE_VISION=true to enable)
+2025-11-13 22:41:59,241 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-13 22:41:59,242 - src.voice.voice_pipeline - INFO - ARCHER VOICE PIPELINE - INITIALIZING
+2025-11-13 22:41:59,242 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-13 22:41:59,242 - src.voice.voice_pipeline - INFO - Loading Wake Word Detector...
+2025-11-13 22:41:59,243 - WakeWord - INFO - Loading wake word models...
+2025-11-13 22:41:59,409 - WakeWord - WARNING - Standard init failed (AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'), trying positional only...
+2025-11-13 22:41:59,765 - src.voice.voice_pipeline - INFO - Loading VAD...
+2025-11-13 22:41:59,766 - src.voice.voice_pipeline - INFO - Loading Voice Auth...
+2025-11-13 22:41:59,767 - src.voice.voice_auth - INFO - Auto-selected device: cuda
+2025-11-13 22:41:59,768 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models/speechbrain_spkrec-ecapa-voxceleb' onto device 'cuda'...
+2025-11-13 22:41:59,783 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/hyperparams.yaml'
+2025-11-13 22:41:59,789 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 22:42:00,912 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 22:42:00,913 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _load
+2025-11-13 22:42:00,913 - speechbrain.utils.checkpoints - DEBUG - Registered parameter transfer hook for _load
+2025-11-13 22:42:01,247 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 22:42:01,247 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-11-13 22:42:01,265 - speechbrain.utils.parameter_transfer - DEBUG - Collecting files (or symlinks) for pretraining in models/speechbrain_spkrec-ecapa-voxceleb.
+2025-11-13 22:42:01,274 - speechbrain.utils.fetching - INFO - Fetch embedding_model.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt'
+2025-11-13 22:42:01,275 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["embedding_model"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-13 22:42:01,279 - speechbrain.utils.fetching - INFO - Fetch mean_var_norm_emb.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt'
+2025-11-13 22:42:01,280 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["mean_var_norm_emb"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-13 22:42:01,287 - speechbrain.utils.fetching - INFO - Fetch classifier.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt'
+2025-11-13 22:42:01,288 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["classifier"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-13 22:42:01,295 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt'
+2025-11-13 22:42:01,295 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 22:42:01,296 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+2025-11-13 22:42:01,296 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): embedding_model -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-13 22:42:01,297 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): mean_var_norm_emb -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-13 22:42:01,297 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): classifier -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-13 22:42:01,297 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 22:42:01,562 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 22:42:01,904 - src.voice.voice_auth - INFO - Model loaded successfully.
+2025-11-13 22:42:01,908 - src.voice.voice_pipeline - INFO - Loading Speech-to-Text...
+2025-11-13 22:42:01,909 - src.voice.voice_pipeline - ERROR - Failed to initialize pipeline components: faster-whisper is not installed
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/voice/voice_pipeline.py", line 73, in __init__
+    self.stt = SpeechToText()
+               ^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/src/voice/stt.py", line 45, in __init__
+    raise ImportError("faster-whisper is not installed")
+ImportError: faster-whisper is not installed
+2025-11-13 22:42:01,917 - __main__ - CRITICAL - Fatal error: faster-whisper is not installed
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/main.py", line 83, in <module>
+    pipeline = VoicePipeline()
+               ^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/src/voice/voice_pipeline.py", line 73, in __init__
+    self.stt = SpeechToText()
+               ^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/src/voice/stt.py", line 45, in __init__
+    raise ImportError("faster-whisper is not installed")
+ImportError: faster-whisper is not installed
+2025-11-13 22:45:35,838 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-13 22:45:35,838 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-13 22:45:35,839 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 22:45:35,839 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-13 22:45:36,587 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-11-13 22:45:36,588 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-13 22:45:36,590 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 22:45:36,590 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-13 22:45:39,945 - src.voice.stt - ERROR - faster-whisper not installed. Install with: pip install faster-whisper
+2025-11-13 22:45:39,990 - src.voice.tts - CRITICAL - Neither IndexTTS nor Coqui TTS are installed. TTS functionality is disabled.
+2025-11-13 22:45:40,026 - src.events.bus - INFO - EventBus singleton instance created.
+2025-11-13 22:46:30,886 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-13 22:46:30,887 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-13 22:46:30,887 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 22:46:30,888 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-13 22:46:31,568 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-11-13 22:46:31,569 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-13 22:46:31,570 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 22:46:31,571 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-13 22:46:32,183 - src.voice.stt - ERROR - faster-whisper not installed. Install with: pip install faster-whisper
+2025-11-13 22:46:32,242 - src.voice.tts - CRITICAL - Neither IndexTTS nor Coqui TTS are installed. TTS functionality is disabled.
+2025-11-13 22:47:37,904 - src.events.bus - INFO - EventBus singleton instance created.
+2025-11-13 22:47:37,995 - src.memory.semantic_memory - INFO - Creating new semantic memory
+2025-11-13 22:47:37,995 - src.memory.semantic_memory - INFO - Semantic memory initialized: data/semantic_profile.json
+2025-11-13 22:47:37,995 - src.llm.router - INFO - LLM Router Configuration:
+2025-11-13 22:47:37,996 - src.llm.router - INFO -   Assistant: gemini-2.0-flash-exp
+2025-11-13 22:47:37,996 - src.llm.router - INFO -   Verification: claude-3-5-sonnet-20241022
+2025-11-13 22:47:37,997 - src.llm.router - INFO -   Triage: gemini-2.0-flash-exp
+2025-11-13 22:47:37,997 - src.llm.router - INFO -   Proactive: gemini-2.0-flash-exp
+2025-11-13 22:47:43,191 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-11-13 22:47:45,736 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:47:45,806 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-11-13 22:47:45,811 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:47:45,884 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-11-13 22:47:45,888 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:47:45,952 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-11-13 22:47:45,956 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:47:45,957 - src.llm.router - WARNING - External access DISABLED - local models only
+2025-11-13 22:47:45,958 - src.agents.profile_learner - INFO - ProfileLearner initialized
+2025-11-13 22:47:45,959 - src.agents.therapist - INFO - Therapist agent initialized
+2025-11-13 22:47:45,959 - src.agents.trainer - INFO - Trainer agent initialized
+2025-11-13 22:47:45,971 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-13 22:47:45,971 - src.voice.voice_pipeline - INFO - ARCHER VOICE PIPELINE - INITIALIZING
+2025-11-13 22:47:45,972 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-13 22:47:45,972 - src.voice.voice_pipeline - INFO - Loading Wake Word Detector...
+2025-11-13 22:47:45,972 - WakeWord - INFO - Loading wake word models...
+2025-11-13 22:47:46,110 - WakeWord - WARNING - Standard init failed (AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'), trying positional only...
+2025-11-13 22:47:46,517 - src.voice.voice_pipeline - INFO - Loading VAD...
+2025-11-13 22:47:46,518 - src.voice.voice_pipeline - INFO - Loading Voice Auth...
+2025-11-13 22:47:46,519 - src.voice.voice_auth - INFO - Auto-selected device: cuda
+2025-11-13 22:47:46,520 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models/speechbrain_spkrec-ecapa-voxceleb' onto device 'cuda'...
+2025-11-13 22:47:46,541 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/hyperparams.yaml'
+2025-11-13 22:47:46,554 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 22:47:47,176 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 22:47:47,176 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _load
+2025-11-13 22:47:47,176 - speechbrain.utils.checkpoints - DEBUG - Registered parameter transfer hook for _load
+2025-11-13 22:47:47,409 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 22:47:47,409 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-11-13 22:47:47,419 - speechbrain.utils.parameter_transfer - DEBUG - Collecting files (or symlinks) for pretraining in models/speechbrain_spkrec-ecapa-voxceleb.
+2025-11-13 22:47:47,431 - speechbrain.utils.fetching - INFO - Fetch embedding_model.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt'
+2025-11-13 22:47:47,432 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["embedding_model"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-13 22:47:47,438 - speechbrain.utils.fetching - INFO - Fetch mean_var_norm_emb.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt'
+2025-11-13 22:47:47,438 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["mean_var_norm_emb"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-13 22:47:47,442 - speechbrain.utils.fetching - INFO - Fetch classifier.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt'
+2025-11-13 22:47:47,443 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["classifier"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-13 22:47:47,447 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt'
+2025-11-13 22:47:47,448 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 22:47:47,448 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+2025-11-13 22:47:47,448 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): embedding_model -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-13 22:47:47,449 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): mean_var_norm_emb -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-13 22:47:47,449 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): classifier -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-13 22:47:47,450 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 22:47:47,659 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 22:47:47,993 - src.voice.voice_auth - INFO - Model loaded successfully.
+2025-11-13 22:47:47,998 - src.voice.voice_pipeline - INFO - Loading Speech-to-Text...
+2025-11-13 22:47:47,998 - src.voice.voice_pipeline - ERROR - Failed to initialize pipeline components: faster-whisper is not installed
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/voice/voice_pipeline.py", line 73, in __init__
+    self.stt = SpeechToText()
+               ^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/src/voice/stt.py", line 45, in __init__
+    raise ImportError("faster-whisper is not installed")
+ImportError: faster-whisper is not installed
+2025-11-13 22:49:27,485 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-13 22:49:27,486 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-13 22:49:27,486 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 22:49:27,487 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-13 22:49:28,186 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-11-13 22:49:28,187 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-13 22:49:28,188 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 22:49:28,188 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-13 22:49:28,904 - src.voice.stt - ERROR - faster-whisper not installed. Install with: pip install faster-whisper
+2025-11-13 22:49:28,979 - src.voice.tts - CRITICAL - Neither IndexTTS nor Coqui TTS are installed. TTS functionality is disabled.
+2025-11-13 22:50:37,206 - src.events.bus - INFO - EventBus singleton instance created.
+2025-11-13 22:50:37,301 - src.memory.semantic_memory - INFO - Creating new semantic memory
+2025-11-13 22:50:37,301 - src.memory.semantic_memory - INFO - Semantic memory initialized: data/semantic_profile.json
+2025-11-13 22:50:37,302 - src.llm.router - INFO - LLM Router Configuration:
+2025-11-13 22:50:37,302 - src.llm.router - INFO -   Assistant: gemini-2.0-flash-exp
+2025-11-13 22:50:37,302 - src.llm.router - INFO -   Verification: claude-3-5-sonnet-20241022
+2025-11-13 22:50:37,303 - src.llm.router - INFO -   Triage: gemini-2.0-flash-exp
+2025-11-13 22:50:37,303 - src.llm.router - INFO -   Proactive: gemini-2.0-flash-exp
+2025-11-13 22:50:43,828 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-11-13 22:50:47,122 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:50:47,166 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-11-13 22:50:47,170 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:50:47,214 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-11-13 22:50:47,218 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:50:47,266 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-11-13 22:50:47,269 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:50:47,270 - src.llm.router - WARNING - External access DISABLED - local models only
+2025-11-13 22:50:47,271 - src.agents.profile_learner - INFO - ProfileLearner initialized
+2025-11-13 22:50:47,271 - src.agents.therapist - INFO - Therapist agent initialized
+2025-11-13 22:50:47,271 - src.agents.trainer - INFO - Trainer agent initialized
+2025-11-13 22:50:47,281 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-13 22:50:47,282 - src.voice.voice_pipeline - INFO - ARCHER VOICE PIPELINE - INITIALIZING
+2025-11-13 22:50:47,282 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-13 22:50:47,282 - src.voice.voice_pipeline - INFO - Loading Wake Word Detector...
+2025-11-13 22:50:47,283 - WakeWord - INFO - Loading wake word models...
+2025-11-13 22:50:47,397 - WakeWord - WARNING - Standard init failed (AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'), trying positional only...
+2025-11-13 22:50:47,791 - src.voice.voice_pipeline - INFO - Loading VAD...
+2025-11-13 22:50:47,792 - src.voice.voice_pipeline - INFO - Loading Voice Auth...
+2025-11-13 22:50:47,793 - src.voice.voice_auth - INFO - Auto-selected device: cuda
+2025-11-13 22:50:47,794 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models/speechbrain_spkrec-ecapa-voxceleb' onto device 'cuda'...
+2025-11-13 22:50:47,811 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/hyperparams.yaml'
+2025-11-13 22:50:47,819 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 22:50:48,673 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-13 22:50:48,674 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _load
+2025-11-13 22:50:48,675 - speechbrain.utils.checkpoints - DEBUG - Registered parameter transfer hook for _load
+2025-11-13 22:50:48,973 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-13 22:50:48,974 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-11-13 22:50:48,983 - speechbrain.utils.parameter_transfer - DEBUG - Collecting files (or symlinks) for pretraining in models/speechbrain_spkrec-ecapa-voxceleb.
+2025-11-13 22:50:48,998 - speechbrain.utils.fetching - INFO - Fetch embedding_model.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt'
+2025-11-13 22:50:48,998 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["embedding_model"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-13 22:50:49,007 - speechbrain.utils.fetching - INFO - Fetch mean_var_norm_emb.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt'
+2025-11-13 22:50:49,007 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["mean_var_norm_emb"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-13 22:50:49,013 - speechbrain.utils.fetching - INFO - Fetch classifier.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt'
+2025-11-13 22:50:49,013 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["classifier"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-13 22:50:49,018 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt'
+2025-11-13 22:50:49,018 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 22:50:49,019 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+2025-11-13 22:50:49,020 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): embedding_model -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-13 22:50:49,020 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): mean_var_norm_emb -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-13 22:50:49,021 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): classifier -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-13 22:50:49,021 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 22:50:49,208 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-13 22:50:49,561 - src.voice.voice_auth - INFO - Model loaded successfully.
+2025-11-13 22:50:49,565 - src.voice.voice_pipeline - INFO - Loading Speech-to-Text...
+2025-11-13 22:50:49,565 - src.voice.stt - WARNING - faster-whisper not installed - STT disabled
+2025-11-13 22:50:49,566 - src.voice.voice_pipeline - INFO - Loading LLM Router...
+2025-11-13 22:50:49,566 - src.llm.router - INFO - LLM Router Configuration:
+2025-11-13 22:50:49,567 - src.llm.router - INFO -   Assistant: local-llama-3-70b-quant
+2025-11-13 22:50:49,567 - src.llm.router - INFO -   Verification: local-deepseek-r1
+2025-11-13 22:50:49,567 - src.llm.router - INFO -   Triage: local-llama-3-8b-instr
+2025-11-13 22:50:49,567 - src.llm.router - INFO -   Proactive: local-phi-3-mini
+2025-11-13 22:50:53,445 - src.llm.connectors - INFO - Anthropic connector initialized: claude-3-5-sonnet-20241022
+2025-11-13 22:50:53,446 - src.llm.router - INFO - ✓ Anthropic connector available
+2025-11-13 22:50:57,155 - src.llm.connectors - INFO - Google connector initialized: gemini-2.0-flash-exp
+2025-11-13 22:50:57,156 - src.llm.router - INFO - ✓ Google connector available
+2025-11-13 22:50:57,227 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-11-13 22:50:57,231 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:50:57,310 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-11-13 22:50:57,313 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:50:57,392 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-11-13 22:50:57,397 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:50:57,484 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-11-13 22:50:57,489 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-13 22:50:57,490 - src.voice.voice_pipeline - INFO - Loading TTS Engine...
+2025-11-13 22:50:57,490 - src.voice.tts - INFO - Initializing TTSEngine wrapper...
+2025-11-13 22:50:57,494 - src.voice.tts - WARNING - pyttsx3 not available: No module named 'pyttsx3'
+2025-11-13 22:50:57,494 - src.voice.tts - INFO - TTS will use text output only
+2025-11-13 22:50:57,494 - src.voice.voice_pipeline - INFO - Loading Filler Audio...
+2025-11-13 22:50:57,494 - src.voice.fillers - INFO - Initializing FillerPlayer (dir: assets/fillers)
+2025-11-13 22:50:57,518 - src.voice.fillers - INFO - Loaded filler: filler_1.wav
+2025-11-13 22:50:57,531 - src.voice.fillers - INFO - Loaded filler: filler_2.wav
+2025-11-13 22:50:57,542 - src.voice.fillers - INFO - Loaded filler: filler_3.wav
+2025-11-13 22:50:57,549 - src.voice.fillers - INFO - Loaded filler: filler_4.wav
+2025-11-13 22:50:57,550 - src.voice.voice_pipeline - INFO - ✓ Voice Pipeline initialized successfully
+2025-11-14 09:09:52,512 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-14 09:09:52,512 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-14 09:09:52,513 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-14 09:09:52,513 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-14 09:09:53,338 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-11-14 09:09:53,338 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-14 09:09:53,340 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-14 09:09:53,340 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-14 09:29:57,453 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-14 09:29:57,453 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-14 09:29:57,454 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-14 09:29:57,454 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-14 09:30:01,221 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-11-14 09:30:01,221 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-14 09:30:01,222 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-14 09:30:01,223 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-14 09:30:01,868 - src.voice.voice_auth - INFO - Auto-selected device: cuda
+2025-11-14 09:30:01,869 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models/speechbrain_spkrec-ecapa-voxceleb' onto device 'cuda'...
+2025-11-14 09:30:01,876 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/hyperparams.yaml'
+2025-11-14 09:30:01,880 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-14 09:30:02,632 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-14 09:30:02,633 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _load
+2025-11-14 09:30:02,633 - speechbrain.utils.checkpoints - DEBUG - Registered parameter transfer hook for _load
+2025-11-14 09:30:02,942 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-14 09:30:02,942 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-11-14 09:30:02,959 - speechbrain.utils.parameter_transfer - DEBUG - Collecting files (or symlinks) for pretraining in models/speechbrain_spkrec-ecapa-voxceleb.
+2025-11-14 09:30:02,969 - speechbrain.utils.fetching - INFO - Fetch embedding_model.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt'
+2025-11-14 09:30:02,969 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["embedding_model"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-14 09:30:02,975 - speechbrain.utils.fetching - INFO - Fetch mean_var_norm_emb.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt'
+2025-11-14 09:30:02,975 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["mean_var_norm_emb"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-14 09:30:02,980 - speechbrain.utils.fetching - INFO - Fetch classifier.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt'
+2025-11-14 09:30:02,980 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["classifier"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-14 09:30:02,985 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt'
+2025-11-14 09:30:02,985 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-14 09:30:02,986 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+2025-11-14 09:30:02,986 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): embedding_model -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-14 09:30:02,986 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): mean_var_norm_emb -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-14 09:30:02,986 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): classifier -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-14 09:30:02,986 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-14 09:30:03,234 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-14 09:30:03,503 - src.voice.voice_auth - INFO - Model loaded successfully.
+2025-11-14 11:10:29,062 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-14 11:10:29,063 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-14 11:10:29,063 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-14 11:10:29,063 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-14 11:10:30,587 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-11-14 11:10:30,588 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-14 11:10:30,589 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-14 11:10:30,589 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-14 11:10:31,098 - src.voice.voice_auth - INFO - Auto-selected device: cuda
+2025-11-14 11:10:31,099 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models/speechbrain_spkrec-ecapa-voxceleb' onto device 'cuda'...
+2025-11-14 11:10:31,103 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/hyperparams.yaml'
+2025-11-14 11:10:31,105 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-14 11:10:31,652 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-14 11:10:31,652 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _load
+2025-11-14 11:10:31,652 - speechbrain.utils.checkpoints - DEBUG - Registered parameter transfer hook for _load
+2025-11-14 11:10:31,878 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-14 11:10:31,878 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-11-14 11:10:31,885 - speechbrain.utils.parameter_transfer - DEBUG - Collecting files (or symlinks) for pretraining in models/speechbrain_spkrec-ecapa-voxceleb.
+2025-11-14 11:10:31,890 - speechbrain.utils.fetching - INFO - Fetch embedding_model.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt'
+2025-11-14 11:10:31,891 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["embedding_model"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-14 11:10:31,894 - speechbrain.utils.fetching - INFO - Fetch mean_var_norm_emb.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt'
+2025-11-14 11:10:31,895 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["mean_var_norm_emb"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-14 11:10:31,899 - speechbrain.utils.fetching - INFO - Fetch classifier.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt'
+2025-11-14 11:10:31,900 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["classifier"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-14 11:10:31,903 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt'
+2025-11-14 11:10:31,903 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-14 11:10:31,904 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+2025-11-14 11:10:31,904 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): embedding_model -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-14 11:10:31,904 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): mean_var_norm_emb -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-14 11:10:31,904 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): classifier -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-14 11:10:31,905 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-14 11:10:32,103 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-14 11:10:32,350 - src.voice.voice_auth - INFO - Model loaded successfully.
+2025-11-14 20:12:38,702 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-14 20:12:38,702 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-14 20:12:38,703 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-14 20:12:38,703 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-14 20:12:39,493 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-11-14 20:12:39,493 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-14 20:12:39,494 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-14 20:12:39,495 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-14 20:34:59,623 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-14 20:34:59,623 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-14 20:34:59,623 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-14 20:34:59,624 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-14 20:35:00,462 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-11-14 20:35:00,463 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-14 20:35:00,464 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-14 20:35:00,464 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-14 20:35:32,426 - src.voice.tts - INFO - IndexTTS2 detected - will use subprocess synthesis (may take 30-60s to load).
+2025-11-14 20:35:32,500 - src.events.bus - INFO - EventBus singleton instance created.
+2025-11-14 20:37:22,920 - __main__ - INFO - ======================================================================
+2025-11-14 20:37:22,921 - __main__ - INFO - ARCHER: Advanced Responsive Computing Helper & Executive Resource
+2025-11-14 20:37:22,921 - __main__ - INFO - ======================================================================
+2025-11-14 20:37:22,922 - __main__ - INFO - Initializing ARCHER systems...
+2025-11-14 20:37:22,924 - src.memory.semantic_memory - INFO - Creating new semantic memory
+2025-11-14 20:37:22,924 - src.memory.semantic_memory - INFO - Semantic memory initialized: data/semantic_profile.json
+2025-11-14 20:37:22,925 - __main__ - INFO - ✓ Semantic memory loaded
+2025-11-14 20:37:22,925 - src.llm.router - INFO - LLM Router Configuration:
+2025-11-14 20:37:22,926 - src.llm.router - INFO -   Assistant: gemini-2.0-flash-exp
+2025-11-14 20:37:22,926 - src.llm.router - INFO -   Verification: claude-3-5-sonnet-20241022
+2025-11-14 20:37:22,927 - src.llm.router - INFO -   Triage: gemini-2.0-flash-exp
+2025-11-14 20:37:22,927 - src.llm.router - INFO -   Proactive: gemini-2.0-flash-exp
+2025-11-14 20:37:35,414 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-11-14 20:37:40,586 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-14 20:37:40,659 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-11-14 20:37:40,663 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-14 20:37:40,728 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-11-14 20:37:40,733 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-14 20:37:40,799 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-11-14 20:37:40,804 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-14 20:37:40,805 - src.llm.router - WARNING - External access DISABLED - local models only
+2025-11-14 20:37:40,806 - __main__ - INFO - ✓ LLM router initialized
+2025-11-14 20:37:40,808 - src.agents.profile_learner - INFO - ProfileLearner initialized
+2025-11-14 20:37:40,808 - src.agents.therapist - INFO - Therapist agent initialized
+2025-11-14 20:37:40,808 - src.agents.trainer - INFO - Trainer agent initialized
+2025-11-14 20:37:40,809 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-11-14 20:37:40,809 - src.agents.stock_expert - INFO - Stock Expert Agent initialized
+2025-11-14 20:37:40,811 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-11-14 20:37:40,812 - src.agents.rnd_agent - INFO - R&D Agent initialized
+2025-11-14 20:37:40,812 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-11-14 20:37:40,813 - src.events.bus - INFO - Callback handle_user_arrival subscribed to event 'vision.user.arrived'
+2025-11-14 20:37:40,813 - src.agents.assistant - INFO - Assistant Agent initialized
+2025-11-14 20:37:40,813 - __main__ - INFO - ✓ Agents initialized
+2025-11-14 20:37:40,814 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.emotion.detected'
+2025-11-14 20:37:40,814 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-11-14 20:37:40,814 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-11-14 20:37:40,814 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.user.arrived'
+2025-11-14 20:37:40,814 - __main__ - INFO - ✓ Event subscriptions configured
+2025-11-14 20:37:40,815 - __main__ - INFO - Vision Observer disabled (set ENABLE_VISION=true to enable)
+2025-11-14 20:37:40,825 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-14 20:37:40,826 - src.voice.voice_pipeline - INFO - ARCHER VOICE PIPELINE - INITIALIZING
+2025-11-14 20:37:40,826 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-14 20:37:40,827 - src.voice.voice_pipeline - INFO - Loading Wake Word Detector...
+2025-11-14 20:37:40,827 - WakeWord - INFO - Loading wake word models...
+2025-11-14 20:37:41,098 - WakeWord - WARNING - Standard init failed (AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'), trying positional only...
+2025-11-14 20:37:41,507 - src.voice.voice_pipeline - INFO - Loading VAD...
+2025-11-14 20:37:41,509 - src.voice.voice_pipeline - INFO - Loading Voice Auth...
+2025-11-14 20:37:41,510 - src.voice.voice_auth - INFO - Auto-selected device: cuda
+2025-11-14 20:37:41,511 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models/speechbrain_spkrec-ecapa-voxceleb' onto device 'cuda'...
+2025-11-14 20:37:41,528 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/hyperparams.yaml'
+2025-11-14 20:37:41,536 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-14 20:37:42,111 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-14 20:37:42,112 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _load
+2025-11-14 20:37:42,113 - speechbrain.utils.checkpoints - DEBUG - Registered parameter transfer hook for _load
+2025-11-14 20:37:42,515 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-14 20:37:42,515 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-11-14 20:37:42,552 - speechbrain.utils.parameter_transfer - DEBUG - Collecting files (or symlinks) for pretraining in models/speechbrain_spkrec-ecapa-voxceleb.
+2025-11-14 20:37:42,563 - speechbrain.utils.fetching - INFO - Fetch embedding_model.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt'
+2025-11-14 20:37:42,564 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["embedding_model"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-14 20:37:42,573 - speechbrain.utils.fetching - INFO - Fetch mean_var_norm_emb.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt'
+2025-11-14 20:37:42,574 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["mean_var_norm_emb"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-14 20:37:42,581 - speechbrain.utils.fetching - INFO - Fetch classifier.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt'
+2025-11-14 20:37:42,581 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["classifier"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-14 20:37:42,588 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt'
+2025-11-14 20:37:42,589 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-14 20:37:42,589 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+2025-11-14 20:37:42,589 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): embedding_model -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-14 20:37:42,590 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): mean_var_norm_emb -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-14 20:37:42,590 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): classifier -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-14 20:37:42,590 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-14 20:37:42,897 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-14 20:37:43,249 - src.voice.voice_auth - INFO - Model loaded successfully.
+2025-11-14 20:37:43,255 - src.voice.voice_pipeline - INFO - Loading Speech-to-Text...
+2025-11-14 20:37:43,256 - src.voice.stt - INFO - Loading Faster-Whisper model: base.en
+2025-11-14 20:37:43,256 - src.voice.stt - INFO - Device: cuda, Compute Type: float16
+2025-11-14 20:37:46,492 - src.voice.stt - INFO - Faster-Whisper model loaded successfully
+2025-11-14 20:37:46,493 - src.voice.voice_pipeline - INFO - Loading LLM Router...
+2025-11-14 20:37:46,493 - src.llm.router - INFO - LLM Router Configuration:
+2025-11-14 20:37:46,494 - src.llm.router - INFO -   Assistant: local-llama-3-70b-quant
+2025-11-14 20:37:46,494 - src.llm.router - INFO -   Verification: local-deepseek-r1
+2025-11-14 20:37:46,495 - src.llm.router - INFO -   Triage: local-llama-3-8b-instr
+2025-11-14 20:37:46,495 - src.llm.router - INFO -   Proactive: local-phi-3-mini
+2025-11-14 20:37:52,848 - src.llm.connectors - INFO - Anthropic connector initialized: claude-3-5-sonnet-20241022
+2025-11-14 20:37:52,849 - src.llm.router - INFO - ✓ Anthropic connector available
+2025-11-14 20:37:58,836 - src.llm.connectors - INFO - Google connector initialized: gemini-2.0-flash-exp
+2025-11-14 20:37:58,836 - src.llm.router - INFO - ✓ Google connector available
+2025-11-14 20:37:58,910 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-11-14 20:37:58,915 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-14 20:37:58,991 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-11-14 20:37:58,995 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-14 20:37:59,075 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-11-14 20:37:59,079 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-14 20:37:59,145 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-11-14 20:37:59,149 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 404 Not Found"
+2025-11-14 20:37:59,150 - src.voice.voice_pipeline - INFO - Loading TTS Engine...
+2025-11-14 20:37:59,150 - src.voice.tts - INFO - Initializing TTSEngine wrapper...
+2025-11-14 20:37:59,151 - src.voice.tts - INFO - IndexTTS2 backend detected - using subprocess synthesis
+2025-11-14 20:37:59,151 - src.voice.voice_pipeline - INFO - Loading Filler Audio...
+2025-11-14 20:37:59,151 - src.voice.fillers - INFO - Initializing FillerPlayer (dir: assets/fillers)
+2025-11-14 20:37:59,193 - src.voice.fillers - INFO - Loaded filler: filler_1.wav
+2025-11-14 20:37:59,220 - src.voice.fillers - INFO - Loaded filler: filler_2.wav
+2025-11-14 20:37:59,239 - src.voice.fillers - INFO - Loaded filler: filler_3.wav
+2025-11-14 20:37:59,257 - src.voice.fillers - INFO - Loaded filler: filler_4.wav
+2025-11-14 20:37:59,257 - src.voice.voice_pipeline - INFO - ✓ Voice Pipeline initialized successfully
+2025-11-14 20:37:59,258 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-14 20:37:59,258 - src.voice.voice_pipeline - INFO - STARTING VOICE PIPELINE
+2025-11-14 20:37:59,259 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-14 20:37:59,259 - src.voice.voice_pipeline - INFO - Opening audio stream (device: -1)
+2025-11-14 20:37:59,259 - src.voice.voice_pipeline - WARNING - Audio hardware failed: Error querying device -1
+2025-11-14 20:37:59,260 - src.voice.voice_pipeline - WARNING - ============================================================
+2025-11-14 20:37:59,260 - src.voice.voice_pipeline - WARNING - MICROPHONE UNAVAILABLE - TEXT MODE ACTIVE
+2025-11-14 20:37:59,261 - src.voice.voice_pipeline - WARNING - ============================================================
+2025-11-14 20:41:54,961 - src.voice.voice_pipeline - INFO - User input: 'can you hear'
+2025-11-14 20:41:54,962 - src.llm.router - INFO - Routing assistant request to: local-llama-3-70b-quant
+2025-11-14 20:41:54,963 - src.llm.router - WARNING - Model local-llama-3-70b-quant not available, trying fallback...
+2025-11-14 20:41:54,963 - src.llm.router - INFO - Falling back to: claude-3-5-sonnet-20241022
+2025-11-14 20:41:55,152 - httpx - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 404 Not Found"
+2025-11-14 20:41:55,154 - src.llm.connectors - ERROR - Anthropic API call failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20241022'}, 'request_id': 'req_011CV94Y1NEyNSedYH1qJJ3f'}
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/llm/connectors.py", line 63, in get_response
+    message = self.client.messages.create(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/anthropic/_utils/_utils.py", line 282, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/anthropic/resources/messages/messages.py", line 927, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 1326, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 1114, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.NotFoundError: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20241022'}, 'request_id': 'req_011CV94Y1NEyNSedYH1qJJ3f'}
+2025-11-14 20:41:55,326 - src.llm.router - ERROR - Fallback claude-3-5-sonnet-20241022 failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20241022'}, 'request_id': 'req_011CV94Y1NEyNSedYH1qJJ3f'}
+2025-11-14 20:41:55,327 - src.llm.router - INFO - Falling back to: claude-3-sonnet
+2025-11-14 20:41:55,448 - httpx - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 404 Not Found"
+2025-11-14 20:41:55,449 - src.llm.connectors - ERROR - Anthropic API call failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20241022'}, 'request_id': 'req_011CV94Y2d9MEKjM8Gj5J9NE'}
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/llm/connectors.py", line 63, in get_response
+    message = self.client.messages.create(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/anthropic/_utils/_utils.py", line 282, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/anthropic/resources/messages/messages.py", line 927, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 1326, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 1114, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.NotFoundError: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20241022'}, 'request_id': 'req_011CV94Y2d9MEKjM8Gj5J9NE'}
+2025-11-14 20:41:55,469 - src.llm.router - ERROR - Fallback claude-3-sonnet failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20241022'}, 'request_id': 'req_011CV94Y2d9MEKjM8Gj5J9NE'}
+2025-11-14 20:41:55,470 - src.llm.router - INFO - Falling back to: gemini-2.0-flash-exp
+2025-11-14 20:41:55,927 - src.llm.connectors - ERROR - Google API call failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp
+Please retry in 3.92504771s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 3
+}
+]
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/llm/connectors.py", line 123, in get_response
+    response = self.client.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/generativeai/generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/ai/generativelanguage_v1beta/services/generative_service/client.py", line 835, in generate_content
+    response = rpc(
+               ^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/gapic_v1/method.py", line 131, in __call__
+    return wrapped_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/grpc_helpers.py", line 77, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp
+Please retry in 3.92504771s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 3
+}
+]
+2025-11-14 20:41:56,097 - src.llm.router - ERROR - Fallback gemini-2.0-flash-exp failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp
+Please retry in 3.92504771s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 3
+}
+]
+2025-11-14 20:41:56,098 - src.llm.router - INFO - Falling back to: gemini-2.5-flash
+2025-11-14 20:41:56,178 - src.llm.connectors - ERROR - Google API call failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+Please retry in 3.669201424s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 3
+}
+]
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/llm/connectors.py", line 123, in get_response
+    response = self.client.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/generativeai/generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/ai/generativelanguage_v1beta/services/generative_service/client.py", line 835, in generate_content
+    response = rpc(
+               ^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/gapic_v1/method.py", line 131, in __call__
+    return wrapped_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/grpc_helpers.py", line 77, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+Please retry in 3.669201424s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 3
+}
+]
+2025-11-14 20:41:56,203 - src.llm.router - ERROR - Fallback gemini-2.5-flash failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+Please retry in 3.669201424s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 3
+}
+]
+2025-11-14 20:41:56,203 - src.llm.router - INFO - Falling back to: gemini-2.5-pro
+2025-11-14 20:41:56,280 - src.llm.connectors - ERROR - Google API call failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp
+Please retry in 3.561907037s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 3
+}
+]
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/llm/connectors.py", line 123, in get_response
+    response = self.client.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/generativeai/generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/ai/generativelanguage_v1beta/services/generative_service/client.py", line 835, in generate_content
+    response = rpc(
+               ^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/gapic_v1/method.py", line 131, in __call__
+    return wrapped_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/google/api_core/grpc_helpers.py", line 77, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp
+Please retry in 3.561907037s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 3
+}
+]
+2025-11-14 20:41:56,292 - src.llm.router - ERROR - Fallback gemini-2.5-pro failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp
+Please retry in 3.561907037s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash-exp"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 3
+}
+]
+2025-11-14 20:41:56,293 - src.llm.router - ERROR - All LLM models unavailable
+2025-11-14 22:58:18,419 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-14 22:58:18,420 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-14 22:58:18,420 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-14 22:58:18,420 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-14 22:58:19,198 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-11-14 22:58:19,198 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-14 22:58:19,199 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-14 22:58:19,200 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-15 02:26:26,862 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-15 02:26:26,863 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-15 02:26:26,863 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-15 02:26:26,863 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-15 02:26:27,563 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-11-15 02:26:27,563 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-15 02:26:27,564 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-15 02:26:27,565 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-15 02:36:29,944 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-15 02:36:29,945 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-15 02:36:29,945 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-15 02:36:29,945 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-15 02:36:30,671 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-11-15 02:36:30,672 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-15 02:36:30,673 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-15 02:36:30,673 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-15 09:09:00,810 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-15 09:09:00,811 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-15 09:09:00,811 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-15 09:09:00,811 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-15 09:09:01,559 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-11-15 09:09:01,560 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-15 09:09:01,562 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-15 09:09:01,562 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-11-15 09:09:53,881 - src.voice.tts - INFO - Using pyttsx3 as TTS backend for testing.
+2025-11-15 09:09:53,940 - src.events.bus - INFO - EventBus singleton instance created.
+2025-11-15 09:11:52,286 - __main__ - INFO - ======================================================================
+2025-11-15 09:11:52,286 - __main__ - INFO - ARCHER: Advanced Responsive Computing Helper & Executive Resource
+2025-11-15 09:11:52,287 - __main__ - INFO - ======================================================================
+2025-11-15 09:11:52,287 - __main__ - INFO - Initializing ARCHER systems...
+2025-11-15 09:11:52,288 - src.memory.semantic_memory - INFO - Creating new semantic memory
+2025-11-15 09:11:52,288 - src.memory.semantic_memory - INFO - Semantic memory initialized: data/semantic_profile.json
+2025-11-15 09:11:52,288 - __main__ - INFO - ✓ Semantic memory loaded
+2025-11-15 09:11:52,289 - src.llm.router - INFO - LLM Router Configuration:
+2025-11-15 09:11:52,289 - src.llm.router - INFO -   Assistant: gemini-2.0-flash-exp
+2025-11-15 09:11:52,289 - src.llm.router - INFO -   Verification: claude-3-5-sonnet-20241022
+2025-11-15 09:11:52,289 - src.llm.router - INFO -   Triage: gemini-2.0-flash-exp
+2025-11-15 09:11:52,290 - src.llm.router - INFO -   Proactive: gemini-2.0-flash-exp
+2025-11-15 09:12:02,679 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-11-15 09:12:09,352 - openai._base_client - INFO - Retrying request to /models in 0.453580 seconds
+2025-11-15 09:12:09,808 - openai._base_client - INFO - Retrying request to /models in 0.953840 seconds
+2025-11-15 09:12:10,839 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-11-15 09:12:10,840 - openai._base_client - INFO - Retrying request to /models in 0.433383 seconds
+2025-11-15 09:12:11,276 - openai._base_client - INFO - Retrying request to /models in 0.766265 seconds
+2025-11-15 09:12:12,130 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-11-15 09:12:12,132 - openai._base_client - INFO - Retrying request to /models in 0.396700 seconds
+2025-11-15 09:12:12,531 - openai._base_client - INFO - Retrying request to /models in 0.772816 seconds
+2025-11-15 09:12:13,375 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-11-15 09:12:13,376 - openai._base_client - INFO - Retrying request to /models in 0.479191 seconds
+2025-11-15 09:12:13,857 - openai._base_client - INFO - Retrying request to /models in 0.958448 seconds
+2025-11-15 09:12:14,819 - src.llm.router - WARNING - External access DISABLED - local models only
+2025-11-15 09:12:14,820 - __main__ - INFO - ✓ LLM router initialized
+2025-11-15 09:12:14,823 - src.agents.profile_learner - INFO - ProfileLearner initialized
+2025-11-15 09:12:14,824 - src.agents.therapist - INFO - Therapist agent initialized
+2025-11-15 09:12:14,825 - src.agents.trainer - INFO - Trainer agent initialized
+2025-11-15 09:12:14,826 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-11-15 09:12:14,826 - src.agents.stock_expert - INFO - Stock Expert Agent initialized
+2025-11-15 09:12:14,830 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-11-15 09:12:14,831 - src.agents.rnd_agent - INFO - R&D Agent initialized
+2025-11-15 09:12:14,831 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-11-15 09:12:14,832 - src.events.bus - INFO - Callback handle_user_arrival subscribed to event 'vision.user.arrived'
+2025-11-15 09:12:14,833 - src.agents.assistant - INFO - Assistant Agent initialized
+2025-11-15 09:12:14,833 - __main__ - INFO - ✓ Agents initialized
+2025-11-15 09:12:14,834 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.emotion.detected'
+2025-11-15 09:12:14,834 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-11-15 09:12:14,835 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-11-15 09:12:14,835 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.user.arrived'
+2025-11-15 09:12:14,836 - __main__ - INFO - ✓ Event subscriptions configured
+2025-11-15 09:12:14,837 - __main__ - INFO - Vision Observer disabled (set ENABLE_VISION=true to enable)
+2025-11-15 09:12:14,852 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-15 09:12:14,853 - src.voice.voice_pipeline - INFO - ARCHER VOICE PIPELINE - INITIALIZING
+2025-11-15 09:12:14,853 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-15 09:12:14,854 - src.voice.voice_pipeline - INFO - Loading Wake Word Detector...
+2025-11-15 09:12:14,854 - WakeWord - INFO - Loading wake word models...
+2025-11-15 09:12:15,462 - WakeWord - WARNING - Standard init failed (AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'), trying positional only...
+2025-11-15 09:12:16,009 - src.voice.voice_pipeline - INFO - Loading VAD...
+2025-11-15 09:12:16,010 - src.voice.voice_pipeline - INFO - Loading Voice Auth...
+2025-11-15 09:12:16,011 - src.voice.voice_auth - INFO - Auto-selected device: cuda
+2025-11-15 09:12:16,012 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models/speechbrain_spkrec-ecapa-voxceleb' onto device 'cuda'...
+2025-11-15 09:12:16,021 - speechbrain.utils.fetching - INFO - Fetch hyperparams.yaml: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/hyperparams.yaml'
+2025-11-15 09:12:16,025 - speechbrain.utils.fetching - INFO - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-15 09:12:16,428 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-15 09:12:16,428 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _load
+2025-11-15 09:12:16,429 - speechbrain.utils.checkpoints - DEBUG - Registered parameter transfer hook for _load
+2025-11-15 09:12:17,331 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-15 09:12:17,331 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load_if_possible
+2025-11-15 09:12:17,367 - speechbrain.utils.parameter_transfer - DEBUG - Collecting files (or symlinks) for pretraining in models/speechbrain_spkrec-ecapa-voxceleb.
+2025-11-15 09:12:17,379 - speechbrain.utils.fetching - INFO - Fetch embedding_model.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt'
+2025-11-15 09:12:17,380 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["embedding_model"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-15 09:12:17,387 - speechbrain.utils.fetching - INFO - Fetch mean_var_norm_emb.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt'
+2025-11-15 09:12:17,387 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["mean_var_norm_emb"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-15 09:12:17,394 - speechbrain.utils.fetching - INFO - Fetch classifier.ckpt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt'
+2025-11-15 09:12:17,395 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["classifier"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-15 09:12:17,402 - speechbrain.utils.fetching - INFO - Fetch label_encoder.txt: Using symlink found at '/mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt'
+2025-11-15 09:12:17,402 - speechbrain.utils.parameter_transfer - DEBUG - Set local path in self.paths["label_encoder"] = /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-15 09:12:17,403 - speechbrain.utils.parameter_transfer - INFO - Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+2025-11-15 09:12:17,403 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): embedding_model -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/embedding_model.ckpt
+2025-11-15 09:12:17,403 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): mean_var_norm_emb -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+2025-11-15 09:12:17,404 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): classifier -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/classifier.ckpt
+2025-11-15 09:12:17,404 - speechbrain.utils.parameter_transfer - DEBUG - Redirecting (loading from local path): label_encoder -> /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-15 09:12:17,705 - speechbrain.dataio.encoder - DEBUG - Loaded categorical encoding from /mnt/d/ARCHER_SWARM/models/speechbrain_spkrec-ecapa-voxceleb/label_encoder.ckpt
+2025-11-15 09:12:18,259 - src.voice.voice_auth - INFO - Model loaded successfully.
+2025-11-15 09:12:18,262 - src.voice.voice_pipeline - INFO - Loading Speech-to-Text...
+2025-11-15 09:12:18,262 - src.voice.stt - INFO - Loading Faster-Whisper model: base.en
+2025-11-15 09:12:18,262 - src.voice.stt - INFO - Device: cuda, Compute Type: float16
+2025-11-15 09:12:18,883 - src.voice.stt - INFO - Faster-Whisper model loaded successfully
+2025-11-15 09:12:18,884 - src.voice.voice_pipeline - INFO - Loading LLM Router...
+2025-11-15 09:12:18,884 - src.llm.router - INFO - LLM Router Configuration:
+2025-11-15 09:12:18,884 - src.llm.router - INFO -   Assistant: local-llama-3-70b-quant
+2025-11-15 09:12:18,884 - src.llm.router - INFO -   Verification: local-deepseek-r1
+2025-11-15 09:12:18,885 - src.llm.router - INFO -   Triage: local-llama-3-8b-instr
+2025-11-15 09:12:18,885 - src.llm.router - INFO -   Proactive: local-phi-3-mini
+2025-11-15 09:12:24,461 - src.llm.connectors - INFO - Anthropic connector initialized: claude-3-5-sonnet-20241022
+2025-11-15 09:12:24,461 - src.llm.router - INFO - ✓ Anthropic connector available
+2025-11-15 09:12:31,502 - src.llm.connectors - INFO - Google connector initialized: gemini-2.0-flash-exp
+2025-11-15 09:12:31,503 - src.llm.router - INFO - ✓ Google connector available
+2025-11-15 09:12:31,546 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-11-15 09:12:31,548 - openai._base_client - INFO - Retrying request to /models in 0.452144 seconds
+2025-11-15 09:12:32,003 - openai._base_client - INFO - Retrying request to /models in 0.931814 seconds
+2025-11-15 09:12:33,012 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-11-15 09:12:33,014 - openai._base_client - INFO - Retrying request to /models in 0.427749 seconds
+2025-11-15 09:12:33,444 - openai._base_client - INFO - Retrying request to /models in 0.879775 seconds
+2025-11-15 09:12:34,420 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-11-15 09:12:34,424 - openai._base_client - INFO - Retrying request to /models in 0.421008 seconds
+2025-11-15 09:12:34,847 - openai._base_client - INFO - Retrying request to /models in 0.821797 seconds
+2025-11-15 09:12:35,752 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-11-15 09:12:35,753 - openai._base_client - INFO - Retrying request to /models in 0.455625 seconds
+2025-11-15 09:12:36,211 - openai._base_client - INFO - Retrying request to /models in 0.933376 seconds
+2025-11-15 09:12:37,147 - src.voice.voice_pipeline - INFO - Loading TTS Engine...
+2025-11-15 09:12:37,148 - src.voice.tts - INFO - Initializing TTSEngine wrapper...
+2025-11-15 09:12:37,246 - src.voice.tts - WARNING - pyttsx3 not available: This means you probably do not have eSpeak or eSpeak-ng installed!
+2025-11-15 09:12:37,247 - src.voice.tts - INFO - TTS will use text output only
+2025-11-15 09:12:37,248 - src.voice.voice_pipeline - INFO - Loading Filler Audio...
+2025-11-15 09:12:37,248 - src.voice.fillers - INFO - Initializing FillerPlayer (dir: assets/fillers)
+2025-11-15 09:12:37,315 - src.voice.fillers - INFO - Loaded filler: filler_1.wav
+2025-11-15 09:12:37,337 - src.voice.fillers - INFO - Loaded filler: filler_2.wav
+2025-11-15 09:12:37,363 - src.voice.fillers - INFO - Loaded filler: filler_3.wav
+2025-11-15 09:12:37,390 - src.voice.fillers - INFO - Loaded filler: filler_4.wav
+2025-11-15 09:12:37,391 - src.voice.voice_pipeline - INFO - ✓ Voice Pipeline initialized successfully
+2025-11-15 09:12:37,391 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-15 09:12:37,391 - src.voice.voice_pipeline - INFO - STARTING VOICE PIPELINE
+2025-11-15 09:12:37,392 - src.voice.voice_pipeline - INFO - ============================================================
+2025-11-15 09:12:37,392 - src.voice.voice_pipeline - INFO - Opening audio stream (device: -1)
+2025-11-15 09:12:37,393 - src.voice.voice_pipeline - WARNING - Audio hardware failed: Error querying device -1
+2025-11-15 09:12:37,393 - src.voice.voice_pipeline - WARNING - ============================================================
+2025-11-15 09:12:37,394 - src.voice.voice_pipeline - WARNING - MICROPHONE UNAVAILABLE - TEXT MODE ACTIVE
+2025-11-15 09:12:37,394 - src.voice.voice_pipeline - WARNING - ============================================================
+2025-11-15 17:11:00,661 - src.voice.voice_pipeline - INFO - User requested exit
+2025-11-15 17:11:00,662 - src.voice.voice_pipeline - INFO - Stopping Voice Pipeline...
+2025-11-15 17:11:00,662 - src.voice.voice_pipeline - INFO - ✓ Voice Pipeline stopped
+2025-11-18 04:22:36,298 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-11-18 04:22:36,299 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-11-18 04:22:36,299 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-11-18 04:22:36,299 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-11-18 04:22:37,145 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-11-18 04:22:37,145 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-11-18 04:22:37,146 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-11-18 04:22:37,146 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-12 21:26:53,912 - speechbrain.utils.torch_audio_backend - WARNING - SpeechBrain could not find any working torchaudio backend. Audio files may fail to load. Follow this link for instructions and troubleshooting: https://speechbrain.readthedocs.io/en/latest/audioloading.html
+2025-12-12 21:26:54,862 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-12 21:26:54,862 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-12 21:26:54,862 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-12 21:26:54,862 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-12 21:26:54,974 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-12 21:26:54,975 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-12 21:26:54,976 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-12 21:26:54,976 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-12 21:26:59,609 - speechbrain.utils.torch_audio_backend - WARNING - SpeechBrain could not find any working torchaudio backend. Audio files may fail to load. Follow this link for instructions and troubleshooting: https://speechbrain.readthedocs.io/en/latest/audioloading.html
+2025-12-12 21:27:00,459 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-12 21:27:00,459 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-12 21:27:00,459 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-12 21:27:00,459 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-12 21:27:00,535 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-12-12 21:27:00,535 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-12 21:27:00,536 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-12 21:27:00,536 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-12 21:27:23,870 - speechbrain.utils.torch_audio_backend - WARNING - SpeechBrain could not find any working torchaudio backend. Audio files may fail to load. Follow this link for instructions and troubleshooting: https://speechbrain.readthedocs.io/en/latest/audioloading.html
+2025-12-12 21:27:24,619 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-12 21:27:24,619 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-12 21:27:24,620 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-12 21:27:24,620 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-12 21:27:24,695 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-12 21:27:24,695 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-12 21:27:24,696 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-12 21:27:24,696 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-12 21:27:25,844 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-12 21:27:32,534 - speechbrain.utils.torch_audio_backend - WARNING - SpeechBrain could not find any working torchaudio backend. Audio files may fail to load. Follow this link for instructions and troubleshooting: https://speechbrain.readthedocs.io/en/latest/audioloading.html
+2025-12-12 21:27:32,542 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-12 21:27:32,543 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-12 21:27:32,543 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-12 21:27:32,543 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-12 21:27:32,682 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-12 21:27:32,682 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-12 21:27:32,682 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-12 21:27:32,682 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-12 21:27:32,921 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-12 21:27:41,035 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-12 21:28:14,471 - speechbrain.utils.torch_audio_backend - WARNING - SpeechBrain could not find any working torchaudio backend. Audio files may fail to load. Follow this link for instructions and troubleshooting: https://speechbrain.readthedocs.io/en/latest/audioloading.html
+2025-12-12 21:28:14,479 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-12 21:28:14,480 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-12 21:28:14,480 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-12 21:28:14,480 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-12 21:28:14,627 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-12-12 21:28:14,628 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-12 21:28:14,628 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-12 21:28:14,628 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-12 21:28:14,902 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-12 21:28:22,777 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-12 21:28:31,365 - speechbrain.utils.torch_audio_backend - WARNING - SpeechBrain could not find any working torchaudio backend. Audio files may fail to load. Follow this link for instructions and troubleshooting: https://speechbrain.readthedocs.io/en/latest/audioloading.html
+2025-12-12 21:28:31,374 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-12 21:28:31,374 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-12 21:28:31,374 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-12 21:28:31,374 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-12 21:28:31,515 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-12 21:28:31,515 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-12 21:28:31,516 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-12 21:28:31,516 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-12 21:28:31,728 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-12 21:28:39,515 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-12 21:28:39,772 - src.memory.semantic_memory - INFO - Creating new semantic memory
+2025-12-12 21:28:39,773 - src.memory.semantic_memory - INFO - Semantic memory initialized: data\semantic_profile.json
+2025-12-12 21:28:39,773 - src.llm.router - INFO - LLM Router Configuration:
+2025-12-12 21:28:39,773 - src.llm.router - INFO -   Assistant: gemini-2.0-flash-exp
+2025-12-12 21:28:39,773 - src.llm.router - INFO -   Verification: claude-3-5-sonnet-20241022
+2025-12-12 21:28:39,773 - src.llm.router - INFO -   Triage: gemini-2.0-flash-exp
+2025-12-12 21:28:39,773 - src.llm.router - INFO -   Proactive: gemini-2.0-flash-exp
+2025-12-12 21:28:41,947 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-12-12 21:28:46,828 - openai._base_client - INFO - Retrying request to /models in 0.458090 seconds
+2025-12-12 21:28:51,375 - openai._base_client - INFO - Retrying request to /models in 0.918279 seconds
+2025-12-12 21:28:56,384 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-12-13 09:25:30,849 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 09:25:50,633 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 09:38:50,309 - speechbrain.utils.torch_audio_backend - WARNING - SpeechBrain could not find any working torchaudio backend. Audio files may fail to load. Follow this link for instructions and troubleshooting: https://speechbrain.readthedocs.io/en/latest/audioloading.html
+2025-12-13 09:38:50,321 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 09:38:50,322 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 09:38:50,322 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 09:38:50,322 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 09:38:50,502 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-12-13 09:38:50,503 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 09:38:50,504 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 09:38:50,504 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 09:38:50,779 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 09:38:59,229 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 09:59:01,101 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 09:59:09,826 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 09:59:23,957 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 09:59:23,961 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 09:59:23,962 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 09:59:23,962 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 09:59:24,132 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 09:59:24,132 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 09:59:24,132 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 09:59:24,132 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 09:59:24,370 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 09:59:33,527 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:01:33,316 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:01:33,316 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:01:33,316 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:01:33,316 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:01:33,457 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:01:33,457 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:01:33,457 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:01:33,457 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:01:33,688 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:01:42,170 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:13:41,155 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:13:41,155 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:13:41,155 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:13:41,155 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:13:41,304 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:13:41,305 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:13:41,305 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:13:41,305 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:13:41,560 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:13:51,445 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:16:27,422 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:16:27,423 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:16:27,423 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:16:27,423 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:16:27,582 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:16:27,582 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:16:27,583 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:16:27,583 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:16:27,821 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:16:37,346 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:16:37,606 - src.main - INFO - ======================================================================
+2025-12-13 10:16:37,610 - src.main - INFO - ARCHER: Advanced Responsive Computing Helper & Executive Resource
+2025-12-13 10:16:37,610 - src.main - INFO - ======================================================================
+2025-12-13 10:16:37,610 - src.main - INFO - Initializing ARCHER systems...
+2025-12-13 10:16:37,610 - src.memory.semantic_memory - INFO - Creating new semantic memory
+2025-12-13 10:16:37,610 - src.memory.semantic_memory - INFO - Semantic memory initialized: data\semantic_profile.json
+2025-12-13 10:16:37,632 - src.llm.router - INFO - LLM Router Configuration:
+2025-12-13 10:16:37,632 - src.llm.router - INFO -   Assistant: gemini-2.0-flash-exp
+2025-12-13 10:16:37,632 - src.llm.router - INFO -   Verification: claude-3-5-sonnet-20241022
+2025-12-13 10:16:37,632 - src.llm.router - INFO -   Triage: gemini-2.0-flash-exp
+2025-12-13 10:16:37,632 - src.llm.router - INFO -   Proactive: gemini-2.0-flash-exp
+2025-12-13 10:16:38,819 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-12-13 10:16:41,333 - openai._base_client - INFO - Retrying request to /models in 0.385995 seconds
+2025-12-13 10:16:43,735 - openai._base_client - INFO - Retrying request to /models in 0.899051 seconds
+2025-12-13 10:16:46,715 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-12-13 10:16:48,771 - openai._base_client - INFO - Retrying request to /models in 0.497158 seconds
+2025-12-13 10:16:51,329 - openai._base_client - INFO - Retrying request to /models in 0.766046 seconds
+2025-12-13 10:16:54,165 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-12-13 10:16:56,198 - openai._base_client - INFO - Retrying request to /models in 0.390530 seconds
+2025-12-13 10:16:58,649 - openai._base_client - INFO - Retrying request to /models in 0.954947 seconds
+2025-12-13 10:17:01,663 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-12-13 10:17:03,711 - openai._base_client - INFO - Retrying request to /models in 0.489677 seconds
+2025-12-13 10:17:06,248 - openai._base_client - INFO - Retrying request to /models in 0.951156 seconds
+2025-12-13 10:17:09,263 - src.llm.router - WARNING - External access DISABLED - local models only
+2025-12-13 10:17:09,268 - src.agents.profile_learner - INFO - ProfileLearner initialized
+2025-12-13 10:17:09,268 - src.agents.therapist - INFO - Therapist agent initialized
+2025-12-13 10:17:09,268 - src.agents.trainer - INFO - Trainer agent initialized
+2025-12-13 10:17:09,269 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:17:09,269 - src.agents.stock_expert - INFO - Stock Expert Agent initialized
+2025-12-13 10:17:09,269 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:17:09,269 - src.agents.rnd_agent - INFO - R&D Agent initialized
+2025-12-13 10:17:09,269 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:17:09,269 - src.events.bus - INFO - Callback handle_user_arrival subscribed to event 'vision.user.arrived'
+2025-12-13 10:17:09,271 - src.agents.assistant - INFO - Assistant Agent initialized
+2025-12-13 10:17:09,272 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.emotion.detected'
+2025-12-13 10:17:09,273 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-12-13 10:17:09,273 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-12-13 10:17:09,273 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.user.arrived'
+2025-12-13 10:17:09,274 - src.main - INFO - Vision Observer disabled (set ENABLE_VISION=true to enable)
+2025-12-13 10:17:09,301 - src.voice.voice_pipeline - INFO - ============================================================
+2025-12-13 10:17:09,301 - src.voice.voice_pipeline - INFO - ARCHER VOICE PIPELINE - INITIALIZING
+2025-12-13 10:17:09,301 - src.voice.voice_pipeline - INFO - ============================================================
+2025-12-13 10:17:09,302 - src.voice.voice_pipeline - INFO - Loading Wake Word Detector...
+2025-12-13 10:17:09,302 - WakeWord - INFO - Loading wake word models...
+2025-12-13 10:17:09,305 - WakeWord - ERROR - Failed to initialize openWakeWord: Could not find pretrained model for model name '/mnt/d/ARCHER_SWARM/models/alexa_v0.1.onnx'
+2025-12-13 10:17:09,305 - src.voice.voice_pipeline - INFO - Loading VAD...
+2025-12-13 10:17:09,305 - src.voice.voice_pipeline - INFO - Loading Voice Auth...
+2025-12-13 10:17:09,305 - src.voice.voice_auth - INFO - Auto-selected device: cpu
+2025-12-13 10:17:09,306 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models\speechbrain_spkrec-ecapa-voxceleb' onto device 'cpu'...
+2025-12-13 10:17:09,307 - src.voice.voice_auth - CRITICAL - Failed to load SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 104, in __init__
+    self.classifier = EncoderClassifier.from_hparams(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\inference\interfaces.py", line 477, in from_hparams
+    hparams_local_path = fetch(
+                         ^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\utils\fetching.py", line 319, in fetch
+    and destination.exists()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+2025-12-13 10:17:09,389 - src.voice.voice_pipeline - ERROR - Failed to initialize pipeline components: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 104, in __init__
+    self.classifier = EncoderClassifier.from_hparams(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\inference\interfaces.py", line 477, in from_hparams
+    hparams_local_path = fetch(
+                         ^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\utils\fetching.py", line 319, in fetch
+    and destination.exists()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_pipeline.py", line 70, in __init__
+    self.auth = VoiceAuthenticator()
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 112, in __init__
+    raise VoiceAuthError(f"Could not initialize SpeechBrain model: {e}")
+src.voice.voice_auth.VoiceAuthError: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+2025-12-13 10:17:09,391 - src.main - CRITICAL - Fatal error: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 104, in __init__
+    self.classifier = EncoderClassifier.from_hparams(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\inference\interfaces.py", line 477, in from_hparams
+    hparams_local_path = fetch(
+                         ^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\utils\fetching.py", line 319, in fetch
+    and destination.exists()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\main.py", line 90, in main
+    pipeline = VoicePipeline()
+               ^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\src\voice\voice_pipeline.py", line 70, in __init__
+    self.auth = VoiceAuthenticator()
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 112, in __init__
+    raise VoiceAuthError(f"Could not initialize SpeechBrain model: {e}")
+src.voice.voice_auth.VoiceAuthError: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+2025-12-13 10:21:03,566 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:21:03,566 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:21:03,566 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:21:03,566 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:21:03,706 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:21:03,706 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:21:03,706 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:21:03,706 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:21:03,942 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:21:11,989 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:30:36,558 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:30:36,558 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:30:36,558 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:30:36,559 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:30:36,722 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:30:36,723 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:30:36,724 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:30:36,724 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:30:37,030 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:30:46,034 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:30:46,308 - src.main - INFO - ======================================================================
+2025-12-13 10:30:46,308 - src.main - INFO - ARCHER: Advanced Responsive Computing Helper & Executive Resource
+2025-12-13 10:30:46,308 - src.main - INFO - ======================================================================
+2025-12-13 10:30:46,308 - src.main - INFO - Initializing ARCHER systems...
+2025-12-13 10:30:46,309 - src.memory.semantic_memory - INFO - Creating new semantic memory
+2025-12-13 10:30:46,309 - src.memory.semantic_memory - INFO - Semantic memory initialized: data\semantic_profile.json
+2025-12-13 10:30:46,311 - src.llm.router - INFO - LLM Router Configuration:
+2025-12-13 10:30:46,311 - src.llm.router - INFO -   Assistant: gemini-2.0-flash-exp
+2025-12-13 10:30:46,311 - src.llm.router - INFO -   Verification: claude-3-5-sonnet-20241022
+2025-12-13 10:30:46,311 - src.llm.router - INFO -   Triage: gemini-2.0-flash-exp
+2025-12-13 10:30:46,311 - src.llm.router - INFO -   Proactive: gemini-2.0-flash-exp
+2025-12-13 10:30:47,024 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-12-13 10:30:49,424 - openai._base_client - INFO - Retrying request to /models in 0.476191 seconds
+2025-12-13 10:30:51,974 - openai._base_client - INFO - Retrying request to /models in 0.796534 seconds
+2025-12-13 10:30:54,866 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-12-13 10:30:56,920 - openai._base_client - INFO - Retrying request to /models in 0.460322 seconds
+2025-12-13 10:30:59,428 - openai._base_client - INFO - Retrying request to /models in 0.887094 seconds
+2025-12-13 10:31:02,368 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-12-13 10:31:04,408 - openai._base_client - INFO - Retrying request to /models in 0.390345 seconds
+2025-12-13 10:31:06,877 - openai._base_client - INFO - Retrying request to /models in 0.830346 seconds
+2025-12-13 10:31:09,780 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-12-13 10:31:11,821 - openai._base_client - INFO - Retrying request to /models in 0.396056 seconds
+2025-12-13 10:31:14,285 - openai._base_client - INFO - Retrying request to /models in 0.813925 seconds
+2025-12-13 10:31:17,163 - src.llm.router - WARNING - External access DISABLED - local models only
+2025-12-13 10:31:17,167 - src.agents.profile_learner - INFO - ProfileLearner initialized
+2025-12-13 10:31:17,167 - src.agents.therapist - INFO - Therapist agent initialized
+2025-12-13 10:31:17,167 - src.agents.trainer - INFO - Trainer agent initialized
+2025-12-13 10:31:17,168 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:31:17,168 - src.agents.stock_expert - INFO - Stock Expert Agent initialized
+2025-12-13 10:31:17,168 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:31:17,169 - src.agents.rnd_agent - INFO - R&D Agent initialized
+2025-12-13 10:31:17,170 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:31:17,170 - src.events.bus - INFO - Callback handle_user_arrival subscribed to event 'vision.user.arrived'
+2025-12-13 10:31:17,170 - src.agents.assistant - INFO - Assistant Agent initialized
+2025-12-13 10:31:17,171 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.emotion.detected'
+2025-12-13 10:31:17,171 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-12-13 10:31:17,171 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-12-13 10:31:17,171 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.user.arrived'
+2025-12-13 10:31:17,172 - src.main - INFO - Vision Observer disabled (set ENABLE_VISION=true to enable)
+2025-12-13 10:31:17,182 - src.voice.voice_pipeline - INFO - ============================================================
+2025-12-13 10:31:17,182 - src.voice.voice_pipeline - INFO - ARCHER VOICE PIPELINE - INITIALIZING
+2025-12-13 10:31:17,182 - src.voice.voice_pipeline - INFO - ============================================================
+2025-12-13 10:31:17,182 - src.voice.voice_pipeline - INFO - Loading Wake Word Detector...
+2025-12-13 10:31:17,182 - WakeWord - INFO - Loading wake word models...
+2025-12-13 10:31:17,182 - WakeWord - ERROR - Failed to initialize openWakeWord: Could not find pretrained model for model name '/mnt/d/ARCHER_SWARM/models/alexa_v0.1.onnx'
+2025-12-13 10:31:17,182 - src.voice.voice_pipeline - INFO - Loading VAD...
+2025-12-13 10:31:17,182 - src.voice.voice_pipeline - INFO - Loading Voice Auth...
+2025-12-13 10:31:17,182 - src.voice.voice_auth - INFO - Auto-selected device: cpu
+2025-12-13 10:31:17,182 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models\speechbrain_spkrec-ecapa-voxceleb' onto device 'cpu'...
+2025-12-13 10:31:17,187 - src.voice.voice_auth - CRITICAL - Failed to load SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 104, in __init__
+    self.classifier = EncoderClassifier.from_hparams(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\inference\interfaces.py", line 477, in from_hparams
+    hparams_local_path = fetch(
+                         ^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\utils\fetching.py", line 319, in fetch
+    and destination.exists()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+2025-12-13 10:31:17,187 - src.voice.voice_pipeline - ERROR - Failed to initialize pipeline components: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 104, in __init__
+    self.classifier = EncoderClassifier.from_hparams(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\inference\interfaces.py", line 477, in from_hparams
+    hparams_local_path = fetch(
+                         ^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\utils\fetching.py", line 319, in fetch
+    and destination.exists()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_pipeline.py", line 70, in __init__
+    self.auth = VoiceAuthenticator()
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 112, in __init__
+    raise VoiceAuthError(f"Could not initialize SpeechBrain model: {e}")
+src.voice.voice_auth.VoiceAuthError: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+2025-12-13 10:31:17,187 - src.main - CRITICAL - Fatal error: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 104, in __init__
+    self.classifier = EncoderClassifier.from_hparams(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\inference\interfaces.py", line 477, in from_hparams
+    hparams_local_path = fetch(
+                         ^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\utils\fetching.py", line 319, in fetch
+    and destination.exists()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\main.py", line 90, in main
+    pipeline = VoicePipeline()
+               ^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\src\voice\voice_pipeline.py", line 70, in __init__
+    self.auth = VoiceAuthenticator()
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 112, in __init__
+    raise VoiceAuthError(f"Could not initialize SpeechBrain model: {e}")
+src.voice.voice_auth.VoiceAuthError: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+2025-12-13 10:33:34,992 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:33:34,993 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:33:34,993 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:33:34,993 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:33:35,134 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-12-13 10:33:35,134 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:33:35,134 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:33:35,134 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:33:35,379 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:33:43,563 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:38:54,160 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:38:54,160 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:38:54,160 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:38:54,160 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:38:54,320 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:38:54,320 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:38:54,321 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:38:54,321 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:38:54,580 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:39:03,670 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:44:28,491 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:44:28,492 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:44:28,492 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:44:28,492 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:44:28,636 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:44:28,636 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:44:28,640 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:44:28,640 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:44:28,888 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:44:37,511 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:44:54,482 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:44:54,483 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:44:54,483 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:44:54,483 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:44:54,629 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:44:54,629 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:44:54,630 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:44:54,630 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:44:54,941 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:45:03,441 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:45:20,114 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:45:20,114 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:45:20,115 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:45:20,115 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:45:20,285 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [allow_tf32, disable_jit_profiling]
+2025-12-13 10:45:20,285 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:45:20,286 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:45:20,287 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:45:20,544 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:45:29,559 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:45:29,888 - src.main - INFO - ======================================================================
+2025-12-13 10:45:29,888 - src.main - INFO - ARCHER: Advanced Responsive Computing Helper & Executive Resource
+2025-12-13 10:45:29,888 - src.main - INFO - ======================================================================
+2025-12-13 10:45:29,888 - src.main - INFO - Initializing ARCHER systems...
+2025-12-13 10:45:29,888 - src.memory.semantic_memory - INFO - Creating new semantic memory
+2025-12-13 10:45:29,888 - src.memory.semantic_memory - INFO - Semantic memory initialized: data\semantic_profile.json
+2025-12-13 10:45:29,890 - src.llm.router - INFO - LLM Router Configuration:
+2025-12-13 10:45:29,890 - src.llm.router - INFO -   Assistant: gemini-2.0-flash-exp
+2025-12-13 10:45:29,890 - src.llm.router - INFO -   Verification: claude-3-5-sonnet-20241022
+2025-12-13 10:45:29,890 - src.llm.router - INFO -   Triage: gemini-2.0-flash-exp
+2025-12-13 10:45:29,890 - src.llm.router - INFO -   Proactive: gemini-2.0-flash-exp
+2025-12-13 10:45:30,732 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-12-13 10:45:33,319 - openai._base_client - INFO - Retrying request to /models in 0.481072 seconds
+2025-12-13 10:45:35,841 - openai._base_client - INFO - Retrying request to /models in 0.782985 seconds
+2025-12-13 10:45:38,689 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-12-13 10:45:40,737 - openai._base_client - INFO - Retrying request to /models in 0.452245 seconds
+2025-12-13 10:45:43,241 - openai._base_client - INFO - Retrying request to /models in 0.862332 seconds
+2025-12-13 10:45:46,175 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-12-13 10:45:48,225 - openai._base_client - INFO - Retrying request to /models in 0.492452 seconds
+2025-12-13 10:45:50,783 - openai._base_client - INFO - Retrying request to /models in 0.799116 seconds
+2025-12-13 10:45:53,670 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-12-13 10:45:55,734 - openai._base_client - INFO - Retrying request to /models in 0.497709 seconds
+2025-12-13 10:45:58,281 - openai._base_client - INFO - Retrying request to /models in 0.850800 seconds
+2025-12-13 10:46:01,171 - src.llm.router - WARNING - External access DISABLED - local models only
+2025-12-13 10:46:01,173 - src.agents.profile_learner - INFO - ProfileLearner initialized
+2025-12-13 10:46:01,173 - src.agents.therapist - INFO - Therapist agent initialized
+2025-12-13 10:46:01,173 - src.agents.trainer - INFO - Trainer agent initialized
+2025-12-13 10:46:01,173 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:46:01,173 - src.agents.stock_expert - INFO - Stock Expert Agent initialized
+2025-12-13 10:46:01,173 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:46:01,173 - src.agents.rnd_agent - INFO - R&D Agent initialized
+2025-12-13 10:46:01,174 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:46:01,174 - src.events.bus - INFO - Callback handle_user_arrival subscribed to event 'vision.user.arrived'
+2025-12-13 10:46:01,174 - src.agents.assistant - INFO - Assistant Agent initialized
+2025-12-13 10:46:01,174 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.emotion.detected'
+2025-12-13 10:46:01,174 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-12-13 10:46:01,174 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-12-13 10:46:01,174 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.user.arrived'
+2025-12-13 10:46:01,175 - src.main - INFO - Vision Observer disabled (set ENABLE_VISION=true to enable)
+2025-12-13 10:46:01,177 - src.main - INFO - VoicePipeline started in background thread
+2025-12-13 10:46:01,177 - src.main - INFO - Launching GUI interface...
+2025-12-13 10:46:01,188 - src.voice.voice_pipeline - INFO - ============================================================
+2025-12-13 10:46:01,188 - src.voice.voice_pipeline - INFO - ARCHER VOICE PIPELINE - INITIALIZING
+2025-12-13 10:46:01,189 - src.voice.voice_pipeline - INFO - ============================================================
+2025-12-13 10:46:01,189 - src.voice.voice_pipeline - INFO - Loading Wake Word Detector...
+2025-12-13 10:46:01,189 - WakeWord - INFO - Loading wake word models...
+2025-12-13 10:46:01,190 - WakeWord - ERROR - Failed to initialize openWakeWord: Could not find pretrained model for model name '/mnt/d/ARCHER_SWARM/models/alexa_v0.1.onnx'
+2025-12-13 10:46:01,190 - src.voice.voice_pipeline - INFO - Loading VAD...
+2025-12-13 10:46:01,191 - src.voice.voice_pipeline - INFO - Loading Voice Auth...
+2025-12-13 10:46:01,191 - src.voice.voice_auth - INFO - Auto-selected device: cpu
+2025-12-13 10:46:01,191 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models\speechbrain_spkrec-ecapa-voxceleb' onto device 'cpu'...
+2025-12-13 10:46:01,193 - src.voice.voice_auth - CRITICAL - Failed to load SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 104, in __init__
+    self.classifier = EncoderClassifier.from_hparams(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\inference\interfaces.py", line 477, in from_hparams
+    hparams_local_path = fetch(
+                         ^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\utils\fetching.py", line 319, in fetch
+    and destination.exists()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+2025-12-13 10:46:01,197 - src.voice.voice_pipeline - ERROR - Failed to initialize pipeline components: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 104, in __init__
+    self.classifier = EncoderClassifier.from_hparams(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\inference\interfaces.py", line 477, in from_hparams
+    hparams_local_path = fetch(
+                         ^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\utils\fetching.py", line 319, in fetch
+    and destination.exists()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_pipeline.py", line 70, in __init__
+    self.auth = VoiceAuthenticator()
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 112, in __init__
+    raise VoiceAuthError(f"Could not initialize SpeechBrain model: {e}")
+src.voice.voice_auth.VoiceAuthError: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+2025-12-13 10:46:02,157 - src.main - INFO - GUI launched successfully
+2025-12-13 10:46:02,157 - src.main - INFO - ARCHER is now running with full voice and GUI interface
+2025-12-13 10:46:14,405 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:46:14,405 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:46:14,406 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:46:14,406 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:46:14,547 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:46:14,548 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:46:14,548 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:46:14,548 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:46:14,791 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:46:23,312 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:50:31,373 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:50:31,373 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:50:31,373 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:50:31,373 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:50:31,512 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:50:31,512 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:50:31,512 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:50:31,512 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:50:31,762 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:50:39,887 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:56:55,342 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _speechbrain_save
+2025-12-13 10:56:55,342 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _speechbrain_load
+2025-12-13 10:56:55,342 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for save
+2025-12-13 10:56:55,342 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for load
+2025-12-13 10:56:55,496 - speechbrain.utils.quirks - INFO - Applied quirks (see `speechbrain.utils.quirks`): [disable_jit_profiling, allow_tf32]
+2025-12-13 10:56:55,497 - speechbrain.utils.quirks - INFO - Excluded quirks specified by the `SB_DISABLE_QUIRKS` environment (comma-separated list): []
+2025-12-13 10:56:55,499 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint save hook for _save
+2025-12-13 10:56:55,499 - speechbrain.utils.checkpoints - DEBUG - Registered checkpoint load hook for _recover
+2025-12-13 10:56:55,768 - src.events.bus - INFO - EventBus singleton instance created.
+2025-12-13 10:57:04,683 - tensorflow - WARNING - From D:\ARCHER_SWARM\venv\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-13 10:57:04,967 - src.main - INFO - ======================================================================
+2025-12-13 10:57:04,968 - src.main - INFO - ARCHER: Advanced Responsive Computing Helper & Executive Resource
+2025-12-13 10:57:04,968 - src.main - INFO - ======================================================================
+2025-12-13 10:57:04,968 - src.main - INFO - Initializing ARCHER systems...
+2025-12-13 10:57:04,968 - src.memory.semantic_memory - INFO - Creating new semantic memory
+2025-12-13 10:57:04,968 - src.memory.semantic_memory - INFO - Semantic memory initialized: data\semantic_profile.json
+2025-12-13 10:57:04,970 - src.llm.router - INFO - LLM Router Configuration:
+2025-12-13 10:57:04,970 - src.llm.router - INFO -   Assistant: gemini-2.0-flash-exp
+2025-12-13 10:57:04,970 - src.llm.router - INFO -   Verification: claude-3-5-sonnet-20241022
+2025-12-13 10:57:04,970 - src.llm.router - INFO -   Triage: gemini-2.0-flash-exp
+2025-12-13 10:57:04,970 - src.llm.router - INFO -   Proactive: gemini-2.0-flash-exp
+2025-12-13 10:57:05,722 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-8b-instr at http://localhost:8000/v1
+2025-12-13 10:57:08,109 - openai._base_client - INFO - Retrying request to /models in 0.490149 seconds
+2025-12-13 10:57:10,656 - openai._base_client - INFO - Retrying request to /models in 0.775874 seconds
+2025-12-13 10:57:13,526 - src.llm.connectors - INFO - Local LLM connector initialized: local-llama-3-70b-quant at http://localhost:8000/v1
+2025-12-13 10:57:15,589 - openai._base_client - INFO - Retrying request to /models in 0.406121 seconds
+2025-12-13 10:57:18,068 - openai._base_client - INFO - Retrying request to /models in 0.809752 seconds
+2025-12-13 10:57:20,965 - src.llm.connectors - INFO - Local LLM connector initialized: local-phi-3-mini at http://localhost:8000/v1
+2025-12-13 10:57:22,992 - openai._base_client - INFO - Retrying request to /models in 0.405984 seconds
+2025-12-13 10:57:25,434 - openai._base_client - INFO - Retrying request to /models in 0.954967 seconds
+2025-12-13 10:57:28,486 - src.llm.connectors - INFO - Local LLM connector initialized: local-deepseek-r1 at http://localhost:8000/v1
+2025-12-13 10:57:30,539 - openai._base_client - INFO - Retrying request to /models in 0.446369 seconds
+2025-12-13 10:57:33,059 - openai._base_client - INFO - Retrying request to /models in 0.852340 seconds
+2025-12-13 10:57:35,949 - src.llm.router - WARNING - External access DISABLED - local models only
+2025-12-13 10:57:35,953 - src.agents.profile_learner - INFO - ProfileLearner initialized
+2025-12-13 10:57:35,954 - src.agents.therapist - INFO - Therapist agent initialized
+2025-12-13 10:57:35,954 - src.agents.trainer - INFO - Trainer agent initialized
+2025-12-13 10:57:35,954 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:57:35,954 - src.agents.stock_expert - INFO - Stock Expert Agent initialized
+2025-12-13 10:57:35,955 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:57:35,955 - src.agents.rnd_agent - INFO - R&D Agent initialized
+2025-12-13 10:57:35,956 - src.events.bus - INFO - Callback process_user_query subscribed to event 'voice.user_speech_end'
+2025-12-13 10:57:35,956 - src.events.bus - INFO - Callback handle_user_arrival subscribed to event 'vision.user.arrived'
+2025-12-13 10:57:35,956 - src.agents.assistant - INFO - Assistant Agent initialized
+2025-12-13 10:57:35,957 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.emotion.detected'
+2025-12-13 10:57:35,957 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-12-13 10:57:35,958 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.posture.bad'
+2025-12-13 10:57:35,958 - src.events.bus - INFO - Callback <lambda> subscribed to event 'vision.user.arrived'
+2025-12-13 10:57:35,958 - src.main - INFO - Vision Observer disabled (set ENABLE_VISION=true to enable)
+2025-12-13 10:57:35,960 - src.main - INFO - VoicePipeline started in background thread
+2025-12-13 10:57:35,961 - src.main - INFO - Launching GUI interface...
+2025-12-13 10:57:35,966 - src.voice.voice_pipeline - INFO - ============================================================
+2025-12-13 10:57:35,967 - src.voice.voice_pipeline - INFO - ARCHER VOICE PIPELINE - INITIALIZING
+2025-12-13 10:57:35,967 - src.voice.voice_pipeline - INFO - ============================================================
+2025-12-13 10:57:35,968 - src.voice.voice_pipeline - INFO - Loading Wake Word Detector...
+2025-12-13 10:57:35,968 - WakeWord - INFO - Loading wake word models...
+2025-12-13 10:57:35,968 - WakeWord - ERROR - Failed to initialize openWakeWord: Could not find pretrained model for model name '/mnt/d/ARCHER_SWARM/models/alexa_v0.1.onnx'
+2025-12-13 10:57:35,968 - src.voice.voice_pipeline - INFO - Loading VAD...
+2025-12-13 10:57:35,969 - src.voice.voice_pipeline - INFO - Loading Voice Auth...
+2025-12-13 10:57:35,970 - src.voice.voice_auth - INFO - Auto-selected device: cpu
+2025-12-13 10:57:35,970 - src.voice.voice_auth - INFO - Loading/caching model 'speechbrain/spkrec-ecapa-voxceleb' in 'models\speechbrain_spkrec-ecapa-voxceleb' onto device 'cpu'...
+2025-12-13 10:57:35,971 - src.voice.voice_auth - CRITICAL - Failed to load SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 104, in __init__
+    self.classifier = EncoderClassifier.from_hparams(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\inference\interfaces.py", line 477, in from_hparams
+    hparams_local_path = fetch(
+                         ^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\utils\fetching.py", line 319, in fetch
+    and destination.exists()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+2025-12-13 10:57:35,977 - src.voice.voice_pipeline - ERROR - Failed to initialize pipeline components: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 104, in __init__
+    self.classifier = EncoderClassifier.from_hparams(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\inference\interfaces.py", line 477, in from_hparams
+    hparams_local_path = fetch(
+                         ^^^^^^
+  File "D:\ARCHER_SWARM\venv\Lib\site-packages\speechbrain\utils\fetching.py", line 319, in fetch
+    and destination.exists()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "C:\Users\colby\miniforge3\Lib\pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ARCHER_SWARM\src\voice\voice_pipeline.py", line 70, in __init__
+    self.auth = VoiceAuthenticator()
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\ARCHER_SWARM\src\voice\voice_auth.py", line 112, in __init__
+    raise VoiceAuthError(f"Could not initialize SpeechBrain model: {e}")
+src.voice.voice_auth.VoiceAuthError: Could not initialize SpeechBrain model: [WinError 1920] The file cannot be accessed by the system: 'D:\\ARCHER_SWARM\\models\\speechbrain_spkrec-ecapa-voxceleb\\hyperparams.yaml'
+2025-12-13 10:57:36,385 - src.main - INFO - GUI launched successfully
+2025-12-13 10:57:36,385 - src.main - INFO - ARCHER is now running with full voice and GUI interface

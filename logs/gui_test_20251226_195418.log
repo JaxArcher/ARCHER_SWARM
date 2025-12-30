@@ -1,0 +1,18 @@
+/home/cjax1215/.local/lib/python3.12/site-packages/gradio/blocks.py:1823: UserWarning: A function (_save_settings) returned too many output values (needed: 0, returned: 1). Ignoring extra values.
+    Output components:
+        []
+    Output values returned:
+        ["❌ Failed to save settings: [Errno 13] Permission denied: '/mnt/d/ARCHER_SWARM/../../gui_settings.json'"]
+  warnings.warn(
+/home/cjax1215/.local/lib/python3.12/site-packages/gradio/blocks.py:1823: UserWarning: A function (_save_settings) returned too many output values (needed: 0, returned: 1). Ignoring extra values.
+    Output components:
+        []
+    Output values returned:
+        ["❌ Failed to save settings: [Errno 13] Permission denied: '/mnt/d/ARCHER_SWARM/../../gui_settings.json'"]
+  warnings.warn(
+/home/cjax1215/.local/lib/python3.12/site-packages/gradio/blocks.py:1823: UserWarning: A function (_save_settings) returned too many output values (needed: 0, returned: 1). Ignoring extra values.
+    Output components:
+        []
+    Output values returned:
+        ["❌ Failed to save settings: [Errno 13] Permission denied: '/mnt/d/ARCHER_SWARM/../../gui_settings.json'"]
+  warnings.warn(

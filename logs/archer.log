@@ -1,0 +1,72 @@
+2025-11-13 00:34:47,648 - [INFO] - (MainThread) - Loading wake word models...
+2025-11-13 00:34:47,783 - [WARNING] - (MainThread) - Standard init failed (AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'), trying positional only...
+2025-11-13 00:34:48,128 - [INFO] - (MainThread) - Fetch hyperparams.yaml: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 00:34:48,601 - [ERROR] - (MainThread) - Voice Auth load failed: hf_hub_download() got an unexpected keyword argument 'use_auth_token'
+2025-11-13 00:34:48,602 - [INFO] - (MainThread) - Starting Voice Pipeline...
+2025-11-13 00:34:48,602 - [CRITICAL] - (MainThread) - Audio stream crashed: Error querying device -1
+2025-11-13 00:34:48,603 - [CRITICAL] - (MainThread) - An unhandled exception occurred: Error querying device -1
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/main.py", line 21, in <module>
+    pipeline.start()
+  File "/mnt/d/ARCHER_SWARM/src/voice/voice_pipeline.py", line 32, in start
+    with sd.InputStream(
+         ^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 1452, in __init__
+    _StreamBase.__init__(self, kind='input', wrap_callback='array',
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 828, in __init__
+    _get_stream_parameters(kind, device, channels, dtype, latency,
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 2735, in _get_stream_parameters
+    info = query_devices(device)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 572, in query_devices
+    raise PortAudioError(f'Error querying device {device}')
+sounddevice.PortAudioError: Error querying device -1
+2025-11-13 01:03:21,246 - [INFO] - (MainThread) - Loading wake word models...
+2025-11-13 01:03:21,424 - [WARNING] - (MainThread) - Standard init failed (AudioFeatures.__init__() got an unexpected keyword argument 'wakeword_models'), trying positional only...
+2025-11-13 01:03:21,776 - [INFO] - (MainThread) - Fetch hyperparams.yaml: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 01:03:22,336 - [DEBUG] - (MainThread) - Fetch: Local file found, creating symlink '/home/cjax1215/.cache/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/hyperparams.yaml' -> '/mnt/d/ARCHER_SWARM/models/speechbrain/hyperparams.yaml'
+2025-11-13 01:03:22,344 - [INFO] - (MainThread) - Fetch custom.py: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 01:03:22,588 - [DEBUG] - (MainThread) - Registered checkpoint save hook for _save
+2025-11-13 01:03:22,589 - [DEBUG] - (MainThread) - Registered checkpoint load hook for _load
+2025-11-13 01:03:22,589 - [DEBUG] - (MainThread) - Registered parameter transfer hook for _load
+2025-11-13 01:03:22,931 - [DEBUG] - (MainThread) - Registered checkpoint save hook for save
+2025-11-13 01:03:22,932 - [DEBUG] - (MainThread) - Registered checkpoint load hook for load_if_possible
+2025-11-13 01:03:22,948 - [DEBUG] - (MainThread) - Collecting files (or symlinks) for pretraining in models/speechbrain.
+2025-11-13 01:03:22,953 - [INFO] - (MainThread) - Fetch embedding_model.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 01:03:23,911 - [DEBUG] - (MainThread) - Fetch: Local file found, creating symlink '/home/cjax1215/.cache/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/embedding_model.ckpt' -> '/mnt/d/ARCHER_SWARM/models/speechbrain/embedding_model.ckpt'
+2025-11-13 01:03:23,916 - [DEBUG] - (MainThread) - Set local path in self.paths["embedding_model"] = /mnt/d/ARCHER_SWARM/models/speechbrain/embedding_model.ckpt
+2025-11-13 01:03:23,922 - [INFO] - (MainThread) - Fetch mean_var_norm_emb.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 01:03:24,031 - [DEBUG] - (MainThread) - Fetch: Local file found, creating symlink '/home/cjax1215/.cache/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/mean_var_norm_emb.ckpt' -> '/mnt/d/ARCHER_SWARM/models/speechbrain/mean_var_norm_emb.ckpt'
+2025-11-13 01:03:24,035 - [DEBUG] - (MainThread) - Set local path in self.paths["mean_var_norm_emb"] = /mnt/d/ARCHER_SWARM/models/speechbrain/mean_var_norm_emb.ckpt
+2025-11-13 01:03:24,039 - [INFO] - (MainThread) - Fetch classifier.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 01:03:24,194 - [DEBUG] - (MainThread) - Fetch: Local file found, creating symlink '/home/cjax1215/.cache/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/classifier.ckpt' -> '/mnt/d/ARCHER_SWARM/models/speechbrain/classifier.ckpt'
+2025-11-13 01:03:24,198 - [DEBUG] - (MainThread) - Set local path in self.paths["classifier"] = /mnt/d/ARCHER_SWARM/models/speechbrain/classifier.ckpt
+2025-11-13 01:03:24,204 - [INFO] - (MainThread) - Fetch label_encoder.txt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+2025-11-13 01:03:24,317 - [DEBUG] - (MainThread) - Fetch: Local file found, creating symlink '/home/cjax1215/.cache/huggingface/hub/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/label_encoder.txt' -> '/mnt/d/ARCHER_SWARM/models/speechbrain/label_encoder.ckpt'
+2025-11-13 01:03:24,323 - [DEBUG] - (MainThread) - Set local path in self.paths["label_encoder"] = /mnt/d/ARCHER_SWARM/models/speechbrain/label_encoder.ckpt
+2025-11-13 01:03:24,324 - [INFO] - (MainThread) - Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+2025-11-13 01:03:24,325 - [DEBUG] - (MainThread) - Redirecting (loading from local path): embedding_model -> /mnt/d/ARCHER_SWARM/models/speechbrain/embedding_model.ckpt
+2025-11-13 01:03:24,325 - [DEBUG] - (MainThread) - Redirecting (loading from local path): mean_var_norm_emb -> /mnt/d/ARCHER_SWARM/models/speechbrain/mean_var_norm_emb.ckpt
+2025-11-13 01:03:24,326 - [DEBUG] - (MainThread) - Redirecting (loading from local path): classifier -> /mnt/d/ARCHER_SWARM/models/speechbrain/classifier.ckpt
+2025-11-13 01:03:24,326 - [DEBUG] - (MainThread) - Redirecting (loading from local path): label_encoder -> /mnt/d/ARCHER_SWARM/models/speechbrain/label_encoder.ckpt
+2025-11-13 01:03:24,458 - [DEBUG] - (MainThread) - Loaded categorical encoding from /mnt/d/ARCHER_SWARM/models/speechbrain/label_encoder.ckpt
+2025-11-13 01:03:24,467 - [INFO] - (MainThread) - Voice Auth model loaded.
+2025-11-13 01:03:24,468 - [INFO] - (MainThread) - Starting Voice Pipeline...
+2025-11-13 01:03:24,469 - [CRITICAL] - (MainThread) - Audio stream crashed: Error querying device -1
+2025-11-13 01:03:24,469 - [CRITICAL] - (MainThread) - An unhandled exception occurred: Error querying device -1
+Traceback (most recent call last):
+  File "/mnt/d/ARCHER_SWARM/src/main.py", line 21, in <module>
+    pipeline.start()
+  File "/mnt/d/ARCHER_SWARM/src/voice/voice_pipeline.py", line 32, in start
+    with sd.InputStream(
+         ^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 1452, in __init__
+    _StreamBase.__init__(self, kind='input', wrap_callback='array',
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 828, in __init__
+    _get_stream_parameters(kind, device, channels, dtype, latency,
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 2735, in _get_stream_parameters
+    info = query_devices(device)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages/sounddevice.py", line 572, in query_devices
+    raise PortAudioError(f'Error querying device {device}')
+sounddevice.PortAudioError: Error querying device -1

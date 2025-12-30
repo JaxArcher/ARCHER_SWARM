@@ -1,0 +1,183 @@
+# ARCHER Kubernetes Deployment
+# Production-grade deployment with auto-scaling and load balancing
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: archer-core
+  labels:
+    app: archer
+    tier: backend
+    component: core
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: archer
+      tier: backend
+      component: core
+  template:
+    metadata:
+      labels:
+        app: archer
+        tier: backend
+        component: core
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "5003"
+        prometheus.io/path: "/metrics"
+    spec:
+      containers:
+      - name: archer-core
+        image: archer-swarm:prod
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: api
+        - containerPort: 7861
+          name: webui
+        - containerPort: 5002
+          name: remote
+        - containerPort: 5003
+          name: monitoring
+        env:
+        - name: PYTHONPATH
+          value: "/app"
+        - name: CUDA_VISIBLE_DEVICES
+          value: "0"
+        - name: ARCHER_MODE
+          value: "production"
+        - name: LOG_LEVEL
+          value: "INFO"
+        - name: ENABLE_REMOTE_ACCESS
+          value: "true"
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: archer-secrets
+              key: jwt-secret
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: archer-secrets
+              key: api-key
+        resources:
+          limits:
+            cpu: "4"
+            memory: "16Gi"
+            nvidia.com/gpu: 1
+          requests:
+            cpu: "2"
+            memory: "8Gi"
+            nvidia.com/gpu: 1
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 15
+          timeoutSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: archer-data
+          mountPath: /app/data
+        - name: archer-models
+          mountPath: /app/models
+        - name: archer-logs
+          mountPath: /app/logs
+        - name: archer-config
+          mountPath: /app/config
+      volumes:
+      - name: archer-data
+        persistentVolumeClaim:
+          claimName: archer-data-pvc
+      - name: archer-models
+        persistentVolumeClaim:
+          claimName: archer-models-pvc
+      - name: archer-logs
+        persistentVolumeClaim:
+          claimName: archer-logs-pvc
+      - name: archer-config
+        configMap:
+          name: archer-config
+      nodeSelector:
+        gpu: "true"
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - archer
+              topologyKey: "kubernetes.io/hostname"
+
+---
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: archer-core-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: archer-core
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+  - type: External
+    external:
+      metric:
+        name: archer_request_rate
+        selector:
+          matchLabels:
+            app: archer
+      target:
+        type: AverageValue
+        averageValue: 100
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent
+        value: 10
+        periodSeconds: 60
+    scaleUp:
+      stabilizationWindowSeconds: 60
+      policies:
+      - type: Percent
+        value: 20
+        periodSeconds: 60
+      - type: Pods
+        value: 2
+        periodSeconds: 60
+      selectPolicy: Max

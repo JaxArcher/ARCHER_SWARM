@@ -1,0 +1,133 @@
+# ARCHER Kubernetes Services
+# Load balancing and service discovery
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: archer-core
+  labels:
+    app: archer
+    tier: backend
+    component: core
+spec:
+  type: LoadBalancer
+  selector:
+    app: archer
+    tier: backend
+    component: core
+  ports:
+  - name: api
+    port: 8000
+    targetPort: 8000
+    protocol: TCP
+  - name: webui
+    port: 7861
+    targetPort: 7861
+    protocol: TCP
+  - name: remote
+    port: 5002
+    targetPort: 5002
+    protocol: TCP
+  - name: monitoring
+    port: 5003
+    targetPort: 5003
+    protocol: TCP
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: archer-internal
+  labels:
+    app: archer
+    tier: backend
+    component: internal
+spec:
+  type: ClusterIP
+  selector:
+    app: archer
+    tier: backend
+    component: core
+  ports:
+  - name: api-internal
+    port: 8000
+    targetPort: 8000
+    protocol: TCP
+  - name: monitoring-internal
+    port: 5003
+    targetPort: 5003
+    protocol: TCP
+
+---
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: archer-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/websocket-services: "archer-core"
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
+    nginx.ingress.kubernetes.io/cors-allow-headers: "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization"
+    nginx.ingress.kubernetes.io/cors-allow-credentials: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  tls:
+  - hosts:
+    - archer.example.com
+    - api.archer.example.com
+    - monitoring.archer.example.com
+    secretName: archer-tls-secret
+  rules:
+  - host: archer.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: archer-core
+            port:
+              number: 7861
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: archer-core
+            port:
+              number: 8000
+      - path: /ws
+        pathType: Prefix
+        backend:
+          service:
+            name: archer-core
+            port:
+              number: 8000
+  - host: api.archer.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: archer-core
+            port:
+              number: 8000
+  - host: monitoring.archer.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: archer-core
+            port:
+              number: 5003
