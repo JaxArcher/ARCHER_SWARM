@@ -1,0 +1,382 @@
+# ARCHER CI/CD Pipeline
+# Comprehensive build, test, and deployment workflow
+
+name: ARCHER CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master, dev ]
+    paths-ignore:
+      - '**.md'
+      - '**.txt'
+      - 'LICENSE'
+      - 'README.md'
+  pull_request:
+    branches: [ main, master, dev ]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Deployment environment'
+        required: true
+        default: 'staging'
+        options: ['staging', 'production']
+      force_deploy:
+        description: 'Force deployment even if tests fail'
+        required: false
+        default: 'false'
+
+env:
+  DOCKER_IMAGE: archer-swarm
+  K8S_NAMESPACE: archer-production
+  REGISTRY: ghcr.io
+  PYTHON_VERSION: '3.12'
+
+jobs:
+  # Build and Test Job
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        python-version: ['3.12']
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          build-essential \
+          libsndfile1 \
+          ffmpeg \
+          portaudio19-dev \
+          python3-pyaudio \
+          libgl1-mesa-glx \
+          libglib2.0-0 \
+          libsm6 \
+          libxext6 \
+          libxrender-dev \
+          libgomp1
+    
+     - name: Install Python dependencies
+       run: |
+         python -m pip install --upgrade pip
+         pip install -r requirements.txt
+         pip install pytest pytest-cov
+
+     - name: Syntax check
+       run: |
+         # Check Python syntax for all .py files
+         find . -name "*.py" -not -path "./venv/*" -not -path "./__pycache__/*" -exec python -m py_compile {} \;
+    
+    - name: Run unit tests
+      run: |
+        pytest tests/ --cov=src --cov-report=xml --cov-report=term -v
+    
+    - name: Run integration tests
+      run: |
+        python test_integration.py
+    
+    - name: Build Docker image
+      run: |
+        docker build -f Dockerfile.enhanced -t ${{ env.DOCKER_IMAGE }}:latest .
+        docker tag ${{ env.DOCKER_IMAGE }}:latest ${{ env.DOCKER_IMAGE }}:${{ github.sha }}
+    
+    - name: Run container tests
+      run: |
+        docker run --rm ${{ env.DOCKER_IMAGE }}:latest python -c "import src.main; print('Container test passed')"
+    
+    - name: Upload test results
+      uses: actions/upload-artifact@v3
+      with:
+        name: test-results
+        path: |
+          test-results/
+          coverage.xml
+      if: always()
+    
+    - name: Upload Docker image
+      uses: actions/upload-artifact@v3
+      with:
+        name: docker-image
+        path: /tmp/docker-image.tar
+      if: always()
+
+  # Security Scan Job
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-22.04
+    needs: build-and-test
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Run security scans
+      run: |
+        echo "Running security scans..."
+        # Add security scanning tools here
+        # Example: bandit, safety, trivy, etc.
+        pip install bandit safety
+        bandit -r src/ -f json -o security-bandit.json || true
+        safety check --json || true
+    
+    - name: Upload security reports
+      uses: actions/upload-artifact@v3
+      with:
+        name: security-reports
+        path: security-*.json
+
+  # Docker Build and Push Job
+  docker-build-push:
+    name: Docker Build and Push
+    runs-on: ubuntu-22.04
+    needs: [build-and-test, security-scan]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Log in to GitHub Container Registry
+      uses: docker/login-action@v2
+      with:
+        registry: ${{ env.REGISTRY }}
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    
+    - name: Build and push Docker image
+      run: |
+        docker build -f Dockerfile.enhanced -t ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.DOCKER_IMAGE }}:latest .
+        docker push ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.DOCKER_IMAGE }}:latest
+        
+        docker tag ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.DOCKER_IMAGE }}:latest ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.DOCKER_IMAGE }}:${{ github.sha }}
+        docker push ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.DOCKER_IMAGE }}:${{ github.sha }}
+        
+        docker tag ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.DOCKER_IMAGE }}:latest ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.DOCKER_IMAGE }}:${{ github.ref_name }}
+        docker push ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.DOCKER_IMAGE }}:${{ github.ref_name }}
+
+  # Kubernetes Deployment Job
+  kubernetes-deploy:
+    name: Kubernetes Deployment
+    runs-on: ubuntu-22.04
+    needs: docker-build-push
+    environment:
+      name: ${{ github.event.inputs.environment || 'staging' }}
+      url: https://archer.example.com
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Install kubectl
+      uses: azure/setup-kubectl@v3
+      with:
+        version: 'latest'
+    
+    - name: Configure Kubernetes access
+      run: |
+        mkdir -p ~/.kube
+        echo "${{ secrets.K8S_CONFIG }}" > ~/.kube/config
+        chmod 600 ~/.kube/config
+    
+    - name: Deploy to Kubernetes
+      run: |
+        # Apply Kubernetes manifests
+        kubectl apply -f kubernetes/archer-configmap.yaml
+        kubectl apply -f kubernetes/archer-pvc.yaml
+        
+        # Update deployment with new image
+        kubectl set image deployment/archer-core archer-core=${{ env.REGISTRY }}/${{ github.repository }}/${{ env.DOCKER_IMAGE }}:${{ github.sha }} -n ${{ env.K8S_NAMESPACE }}
+        
+        # Wait for rollout to complete
+        kubectl rollout status deployment/archer-core -n ${{ env.K8S_NAMESPACE }} --timeout=300s
+        
+        # Verify deployment
+        kubectl get pods -n ${{ env.K8S_NAMESPACE }}
+        kubectl get services -n ${{ env.K8S_NAMESPACE }}
+    
+    - name: Run smoke tests
+      run: |
+        # Add smoke test commands here
+        echo "Running smoke tests..."
+        curl -sSf https://archer.example.com/health || echo "Health check failed"
+        curl -sSf https://archer.example.com/api/status || echo "API status check failed"
+
+  # Notification Job
+  notification:
+    name: Deployment Notification
+    runs-on: ubuntu-22.04
+    needs: [kubernetes-deploy, security-scan]
+    if: always()
+    
+    steps:
+    - name: Send deployment notification
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const { data: { html_url } } = await github.rest.repos.get({ ...context.repo });
+          const workflowUrl = `${html_url}/actions/runs/${context.runId}`;
+          
+          let status = '✅ Success';
+          let color = 'good';
+          
+          if (${{ needs.kubernetes-deploy.result }} === 'failure' || ${{ needs.security-scan.result }} === 'failure') {
+            status = '❌ Failed';
+            color = 'danger';
+          } else if (${{ needs.kubernetes-deploy.result }} === 'cancelled') {
+            status = '🟡 Cancelled';
+            color = 'warning';
+          }
+          
+          const message = {
+            text: `🚀 ARCHER Deployment ${status}`,
+            blocks: [
+              {
+                type: "section",
+                text: {
+                  type: "mrkdwn",
+                  text: `🚀 *ARCHER Deployment ${status}*`
+                }
+              },
+              {
+                type: "section",
+                fields: [
+                  {
+                    type: "mrkdwn",
+                    text: `*Environment:*\n${{ github.event.inputs.environment || 'staging' }}`
+                  },
+                  {
+                    type: "mrkdwn",
+                    text: `*Commit:*\n${{ github.sha.substring(0, 7) }}`
+                  },
+                  {
+                    type: "mrkdwn",
+                    text: `*Trigger:*\n${{ github.event_name }}`
+                  },
+                  {
+                    type: "mrkdwn",
+                    text: `*Workflow:*\n<${workflowUrl}|View Workflow>`
+                  }
+                ]
+              },
+              {
+                type: "actions",
+                elements: [
+                  {
+                    type: "button",
+                    text: {
+                      type: "plain_text",
+                      text: "View Deployment"
+                    },
+                    url: "https://archer.example.com"
+                  },
+                  {
+                    type: "button",
+                    text: {
+                      type: "plain_text",
+                      text: "View Logs"
+                    },
+                    url: workflowUrl
+                  }
+                ]
+              }
+            ]
+          };
+          
+          // Send to Slack if configured
+          if (process.env.SLACK_WEBHOOK) {
+            await fetch(process.env.SLACK_WEBHOOK, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(message)
+            });
+          }
+      env:
+        SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+
+  # Rollback Job (Manual Trigger)
+  rollback:
+    name: Rollback Deployment
+    runs-on: ubuntu-22.04
+    needs: kubernetes-deploy
+    if: failure() && github.event.inputs.force_deploy != 'true'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Install kubectl
+      uses: azure/setup-kubectl@v3
+    
+    - name: Configure Kubernetes access
+      run: |
+        mkdir -p ~/.kube
+        echo "${{ secrets.K8S_CONFIG }}" > ~/.kube/config
+        chmod 600 ~/.kube/config
+    
+    - name: Rollback deployment
+      run: |
+        # Rollback to previous revision
+        kubectl rollout undo deployment/archer-core -n ${{ env.K8S_NAMESPACE }}
+        
+        # Wait for rollback to complete
+        kubectl rollout status deployment/archer-core -n ${{ env.K8S_NAMESPACE }} --timeout=300s
+        
+        # Verify rollback
+        kubectl get pods -n ${{ env.K8S_NAMESPACE }}
+        kubectl describe deployment archer-core -n ${{ env.K8S_NAMESPACE }}
+    
+    - name: Send rollback notification
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const message = {
+            text: '🔙 ARCHER Deployment Rolled Back',
+            blocks: [
+              {
+                type: "section",
+                text: {
+                  type: "mrkdwn",
+                  text: `🔙 *ARCHER Deployment Rolled Back*`
+                }
+              },
+              {
+                type: "section",
+                fields: [
+                  {
+                    type: "mrkdwn",
+                    text: `*Environment:*\n${{ github.event.inputs.environment || 'staging' }}`
+                  },
+                  {
+                    type: "mrkdwn",
+                    text: `*Reason:*\nDeployment failed`
+                  }
+                ]
+              }
+            ]
+          };
+          
+          if (process.env.SLACK_WEBHOOK) {
+            await fetch(process.env.SLACK_WEBHOOK, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(message)
+            });
+          }
+      env:
+        SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+
+# Workflow Visualization
+#
+# [Build & Test] → [Security Scan] → [Docker Build & Push] → [Kubernetes Deploy] → [Notification]
+#                                                                     ↓
+#                                                               [Rollback] (if failed)

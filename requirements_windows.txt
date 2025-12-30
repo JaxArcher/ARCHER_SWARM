@@ -1,0 +1,57 @@
+# ARCHER Windows Requirements
+# Core AI/ML frameworks for ARCHER assistant on Windows
+
+# === VOICE PROCESSING ===
+sounddevice>=0.4.6           # Audio I/O
+soundfile>=0.12.1            # Audio file handling
+numpy>=1.24.0                # Numerical computing
+pygame>=2.5.0                # Audio playback fallback
+
+# Wake word detection
+openwakeword>=0.5.1
+onnxruntime-gpu>=1.16.0      # For GPU-accelerated wake word
+
+# Speech-to-Text
+faster-whisper>=0.10.0       # GPU-accelerated Whisper
+
+# Text-to-Speech (Approved models only)
+# IndexTTS                   # SOTA GPU-accelerated (local installation)
+# TTS                        # Coqui TTS (container recommended)
+# kokoro                     # Fast, lightweight TTS (optional)
+
+# Voice Authentication
+speechbrain>=0.5.16
+torch>=2.0.0                 # Required by SpeechBrain
+torchaudio>=2.0.0
+
+# === LLM PROVIDERS ===
+anthropic>=0.18.0            # Claude API
+google-generativeai>=0.3.0   # Gemini API
+openai>=1.0.0                # For local LLM servers (OpenAI-compatible)
+
+# === VISION & OBSERVATION ===
+opencv-python>=4.8.0         # Computer vision (works on Windows)
+mediapipe>=0.10.9            # Pose detection
+deepface>=0.0.79             # Emotion recognition
+tf-keras>=2.15.0             # Required by DeepFace
+
+# === UTILITIES ===
+python-dotenv>=1.0.0         # Environment variables
+colorama>=0.4.6              # Colored terminal output
+
+# === GUI ===
+PyQt6>=6.5.0                # Desktop GUI framework (works on Windows)
+
+# === FUTURE ENHANCEMENTS (Optional) ===
+# pyvista                    # 3D orb visualization (Phase 1 enhancement)
+# fastapi                    # Remote access API (Phase 4)
+# uvicorn                    # ASGI server (Phase 4)
+# wireguard                  # Secure tunnel (Phase 4)
+# home-assistant-api         # Smart home integration (Phase 4)
+
+# === DEVELOPMENT & TESTING ===
+pytest>=7.4.0                # Testing framework
+pytest-asyncio>=0.21.0       # Async testing
+
+# Note: All dependencies are cross-platform and work on Windows
+# The system gracefully degrades if optional dependencies are missing

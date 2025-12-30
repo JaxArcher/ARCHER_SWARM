@@ -1,0 +1,137 @@
+# NEXT STEPS FOR 27DEC2025
+
+## Summary of Today's Troubleshooting Session
+
+Today we conducted an in-depth troubleshooting session to identify why the TTS (Text-to-Speech) model was not synthesizing audio. Here's what we discovered and accomplished:
+
+### Issues Identified
+1. **PyTorch CPU-Only Build**: Initially, PyTorch was installed as `torch==2.9.1+cpu` with no CUDA support, preventing any GPU acceleration.
+
+2. **IndexTTS CUDA Dependency**: Even when attempting to run IndexTTS on CPU, it failed because internal components (specifically the QwenEmotion model) require CUDA, causing "no kernel image available" errors.
+
+3. **PyTorch Version Compatibility**: The RTX 5080 requires CUDA 12.6+, but we encountered compatibility issues when trying to install appropriate PyTorch versions.
+
+4. **Missing Fallback TTS Engines**: When IndexTTS failed, the system should fall back to Coqui TTS, Bark TTS, or Kokoro TTS, but none of these were installed.
+
+5. **Unapproved TTS Engine**: pyttsx3 was still present in the system despite being marked as unapproved.
+
+### Actions Taken
+1. **Installed CUDA-Enabled PyTorch**: Successfully upgraded to `torch==2.4.1+cu121` with CUDA support.
+
+2. **Removed pyttsx3**: Completely uninstalled the unapproved TTS engine.
+
+3. **Modified TTS Code**: Temporarily changed IndexTTS to run on CPU instead of GPU to test basic functionality.
+
+4. **Verified GPU Availability**: Confirmed CUDA is working with the RTX 5080.
+
+5. **Tested IndexTTS**: Discovered that the current IndexTTS model installation has fundamental issues preventing it from running even on CPU.
+
+### Current State
+- ✅ PyTorch has CUDA support
+- ✅ GPU is accessible
+- ✅ pyttsx3 removed
+- ❌ IndexTTS model is broken/corrupted
+- ❌ No working TTS fallbacks available
+- ❌ TTS synthesis completely non-functional
+
+## Critical Next Steps Required
+
+### 1. Remove Current IndexTTS Model
+**Problem**: The current IndexTTS installation in `/mnt/d/ARCHER_SWARM/index-tts/` appears to be corrupted or incompatible. Even basic initialization fails with CUDA kernel errors.
+
+**Action Required**:
+```bash
+# Remove the current broken IndexTTS installation
+rm -rf /mnt/d/ARCHER_SWARM/index-tts/
+
+# Clean up any cached or broken installations
+pip uninstall indextts -y --break-system-packages 2>/dev/null || true
+```
+
+### 2. Install Fresh IndexTTS Model
+**Problem**: Need a working IndexTTS model that is compatible with the current PyTorch/CUDA setup.
+
+**Action Required**:
+```bash
+# Clone fresh IndexTTS repository
+git clone https://github.com/IndexTTS/IndexTTS.git index-tts
+cd index-tts
+
+# Install with proper dependencies for RTX 5080
+pip install -e . --break-system-packages
+
+# Download required models and checkpoints
+# (Follow IndexTTS documentation for model download)
+```
+
+### 3. Restore GPU Usage in Code
+**Problem**: We temporarily modified the TTS code to use CPU, but IndexTTS needs GPU acceleration for optimal performance on RTX 5080.
+
+**Action Required**:
+- Revert the TTS code changes in `src/voice/tts.py`
+- Change device back from `"cpu"` to `"{self.config.device}"` (which should be `"cuda:0"`)
+- Restore `use_fp16={self.config.use_fp16}` (should be `True` for RTX 5080)
+
+### 4. Install TTS Fallback Engines
+**Problem**: When IndexTTS fails, there are no working fallback TTS engines.
+
+**Action Required**:
+```bash
+# Install Coqui TTS
+pip install TTS --break-system-packages
+
+# Install Bark TTS
+pip install bark-tts --break-system-packages
+
+# Install Kokoro TTS
+pip install kokoro --break-system-packages
+```
+
+### 5. Verify PyTorch Compatibility
+**Problem**: Need to ensure PyTorch version is optimal for RTX 5080 (CUDA 12.6+).
+
+**Action Required**:
+```bash
+# Check current PyTorch
+python3 -c "import torch; print('PyTorch:', torch.__version__); print('CUDA:', torch.version.cuda)"
+
+# If needed, install PyTorch 2.6.0+cu126 for RTX 5080
+pip install torch==2.6.0+cu126 torchaudio==2.6.0+cu126 --index-url https://download.pytorch.org/whl/cu126 --break-system-packages
+```
+
+## Expected Outcome
+
+After completing these steps:
+- ✅ IndexTTS will work on GPU with RTX 5080 acceleration
+- ✅ TTS synthesis will be functional with state-of-the-art quality
+- ✅ Multiple fallback TTS engines will be available
+- ✅ System will be robust against individual TTS engine failures
+
+## Priority Order
+1. Remove broken IndexTTS model
+2. Install fresh IndexTTS with proper GPU support
+3. Restore GPU usage in code
+4. Install fallback TTS engines
+5. Test complete TTS pipeline
+
+## Testing Verification
+```bash
+# Test GPU availability
+python3 -c "import torch; print('CUDA available:', torch.cuda.is_available())"
+
+# Test IndexTTS import
+export PYTHONPATH="/mnt/d/ARCHER_SWARM/index-tts:$PYTHONPATH"
+python3 -c "import indextts; print('IndexTTS working')"
+
+# Test TTS synthesis
+python3 -c "
+from src.voice.tts import get_tts_manager
+manager = get_tts_manager()
+print('Available engines:', manager.get_available_engines())
+result = manager.speak('Hello, this is a test of the TTS system.')
+print('TTS test result:', 'SUCCESS' if result else 'FAILED')
+"
+```
+
+This will restore full TTS functionality with GPU acceleration for the ARCHER system.</content>
+<parameter name="filePath">NEXT_STEPS_FOR_27DEC2025.md

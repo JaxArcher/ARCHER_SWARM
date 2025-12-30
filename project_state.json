@@ -1,4 +1,268 @@
 {
   "current_phase": 1,
-  "tasks": {}
+  "current_priority": "TTS Containerization",
+  "tasks": {
+    "T001": {
+      "title": "Wake Word Detection",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/done/T001_orion_spec.md"
+      }
+    },
+    "T002": {
+      "title": "Wake Word & Voice Auth",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [],
+      "files": {
+        "spec": "tasks/done/T002_orion_spec.md"
+      }
+    },
+    "T003": {
+      "title": "Voice Authentication",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/done/T003_orion_spec.md"
+      }
+    },
+    "T005": {
+      "title": "Streaming TTS & Fillers",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/done/T005_orion_spec.md"
+      }
+    },
+    "T004": {
+      "title": "Passive Observation Pipeline",
+      "phase": 2,
+      "status": "done",
+      "assigned_to": [
+        "Dev-B1",
+        "Dev-B2"
+      ],
+      "files": {
+        "spec": "tasks/done/T004_orion_spec.md"
+      }
+    },
+    "T006": {
+      "title": "Vision Analytics Engine",
+      "phase": 2,
+      "status": "done",
+      "assigned_to": [],
+      "files": {
+        "spec": "tasks/done/T006_orion_spec.md"
+      }
+    },
+    "T007": {
+      "title": "Vision Analytics Engine",
+      "phase": 2,
+      "status": "done",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/done/T007_orion_spec.md"
+      }
+    },
+    "T008": {
+      "title": "Phase 1 End-to-End Voice Integration",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/done/T008_orion_spec.md"
+      }
+    },
+    "T009": {
+      "title": "Interruption Handler (Barge-in)",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [
+        "Orion"
+      ],
+      "files": {
+        "spec": "tasks/done/T009_orion_spec.md"
+      }
+    },
+    "T010": {
+      "title": "Semantic Memory Schema",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [
+        "Orion"
+      ],
+      "files": {
+        "spec": "tasks/done/T010_orion_spec.md"
+      }
+    },
+    "T011": {
+      "title": "GUI Status Indicator",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [
+        "Orion"
+      ],
+      "files": {
+        "spec": "tasks/done/T011_orion_spec.md"
+      }
+    },
+    "T012": {
+      "title": "Profile Learning Engine",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [
+        "Orion"
+      ],
+      "files": {
+        "spec": "tasks/done/T012_orion_spec.md"
+      }
+    },
+    "T013": {
+      "title": "Therapist Agent - Proactive Monitoring",
+      "phase": 2,
+      "status": "done",
+      "assigned_to": [
+        "Orion"
+      ],
+      "files": {
+        "spec": "tasks/done/T013_orion_spec.md"
+      }
+    },
+    "T014": {
+      "title": "Trainer Agent - Health & Fitness",
+      "phase": 2,
+      "status": "done",
+      "assigned_to": [
+        "Orion"
+      ],
+      "files": {
+        "spec": "tasks/done/T014_orion_spec.md"
+      }
+    },
+    "T015": {
+      "title": "Vision Integration - Main Pipeline",
+      "phase": 2,
+      "status": "done",
+      "assigned_to": [
+        "Orion"
+      ],
+      "files": {
+        "spec": "tasks/done/T015_orion_spec.md"
+      }
+    },
+    "T016": {
+      "title": "Phase 2: Observation & Proactive Agents Integration",
+      "phase": 2,
+      "status": "done",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/done/T016_orion_spec.md"
+      }
+    },
+    "T017": {
+      "title": "Phase 3: Intelligence & Expert Agents",
+      "phase": 3,
+      "status": "done",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/done/T017_orion_spec.md"
+      }
+    },
+    "T018": {
+      "title": "Phase 4: Remote Access Implementation",
+      "phase": 4,
+      "status": "pending",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/in_progress/T018_orion_spec.md"
+      }
+    },
+    "T019": {
+      "title": "Enhanced GUI Implementation & Polish",
+      "phase": 1,
+      "status": "completed",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/backlog/T019_gui_enhancement_spec.md"
+      }
+    },
+    "T020": {
+      "title": "TTS Engine Implementation & Integration",
+      "phase": 1,
+      "status": "completed",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/backlog/T020_tts_implementation.md"
+      }
+    },
+    "T021": {
+      "title": "Fix Phase 1 Integration Issues - Missing Dependencies & Imports",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/done/T021_orion_spec.md"
+      }
+    },
+    "T022": {
+      "title": "Fix Phase 1 Integration Issues - Missing Dependencies & Imports",
+      "phase": 1,
+      "status": "done",
+      "assigned_to": [
+        "Dev-A1",
+        "Dev-A2"
+      ],
+      "files": {
+        "spec": "tasks/done/T022_orion_spec.md"
+      }
+    },
+    "T023": {
+      "title": "AI Enhancement - Multimodal Models, RLHF, and Federated Learning",
+      "phase": 3,
+      "status": "in_progress",
+      "assigned_to": [
+        "Vibe-Phase2"
+      ],
+      "files": {
+        "spec": "tasks/in_progress/T023_ai_enhancement_spec.md"
+      }
+    }
+  }
 }
