@@ -1,0 +1,2 @@
+Check PyQt6: python -c "import PyQt6; print('PyQt6 OK')"
+Check GUI: python -c "import src.ui.archer_gui; print('GUI OK')"

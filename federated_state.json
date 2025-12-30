@@ -1,0 +1,98 @@
+{
+  "client_updates": [],
+  "current_model": {
+    "model_id": "archer_core",
+    "version": "1.0",
+    "parameters": {
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "architecture": "transformer",
+      "performance": {
+        "accuracy": 0.85,
+        "latency_ms": 150,
+        "memory_mb": 256
+      },
+      "layers": {
+        "attention_heads": 12,
+        "hidden_size": 768,
+        "intermediate_size": 3072
+      }
+    },
+    "timestamp": 1766450203.2428467,
+    "contributing_clients": 1,
+    "metadata": {
+      "initialized_by": "adf12a3029df0627",
+      "initial_client": "ARCHER_Instance",
+      "description": "Base ARCHER model for federated learning"
+    }
+  },
+  "model_history": [
+    {
+      "model_id": "archer_core",
+      "version": "1.0",
+      "parameters": {
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "architecture": "transformer",
+        "performance": {
+          "accuracy": 0.85,
+          "latency_ms": 150,
+          "memory_mb": 256
+        },
+        "layers": {
+          "attention_heads": 12,
+          "hidden_size": 768,
+          "intermediate_size": 3072
+        }
+      },
+      "timestamp": 1766450203.1112463,
+      "contributing_clients": 1,
+      "metadata": {
+        "initialized_by": "61dd9ef97e7b2497",
+        "initial_client": "ARCHER_Instance",
+        "description": "Base ARCHER model for federated learning"
+      }
+    },
+    {
+      "model_id": "archer_core",
+      "version": "1.0",
+      "parameters": {
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "architecture": "transformer",
+        "performance": {
+          "accuracy": 0.85,
+          "latency_ms": 150,
+          "memory_mb": 256
+        },
+        "layers": {
+          "attention_heads": 12,
+          "hidden_size": 768,
+          "intermediate_size": 3072
+        }
+      },
+      "timestamp": 1766450203.2428467,
+      "contributing_clients": 1,
+      "metadata": {
+        "initialized_by": "adf12a3029df0627",
+        "initial_client": "ARCHER_Instance",
+        "description": "Base ARCHER model for federated learning"
+      }
+    }
+  ],
+  "local_improvements": {
+    "param1": {
+      "changes": [
+        {
+          "timestamp": 1766450203.150324,
+          "old_value": 1.0,
+          "new_value": 1.1,
+          "type": "performance",
+          "performance_gain": null
+        }
+      ],
+      "last_updated": 1766450203.150326
+    }
+  },
+  "last_saved": 1766450203.242861
+}

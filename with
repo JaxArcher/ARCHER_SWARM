@@ -1,0 +1,6 @@
+if not cam:
+             # ... handle error ...
+             return
+         while self.running.is_set():
+             success, frame = cam.get_frame()
+             # ... rest of the loop ...

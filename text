@@ -1,0 +1,24 @@
+# requirements.txt
+
+# Core
+python-dotenv
+numpy
+scipy
+
+# Audio I/O
+sounddevice
+
+# Voice Activity Detection (VAD)
+webrtcvad-wheels
+
+# Wake Word
+openwakeword==0.6.0
+onnxruntime-gpu # or onnxruntime for CPU
+
+# Voice Auth
+speechbrain
+torch
+torchaudio
+
+# For Enrollment Script
+tqdm

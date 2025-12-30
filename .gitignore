@@ -1,0 +1,45 @@
+# Large files and directories that should not be tracked
+cuda_12.2.0_535.54.03_linux.run
+pytorch/
+pytorch_build_env/
+pytorch_source/
+venv/
+venv_f5tts/
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache and build files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment files
+.env
+.env*
+
+# Logs and databases
+*.log
+*.sqlite
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Large data files
+*.wav
+*.mp3
+*.bin
+*.safetensors
+
+# Build and distribution
+build/
+dist/
+*.egg-info/
+
+# System files
+.DS_Store
+Thumbs.db

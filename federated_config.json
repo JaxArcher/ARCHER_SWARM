@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "server_url": "",
+  "client_id": "adf12a3029df0627",
+  "client_name": "ARCHER_Instance",
+  "min_clients_for_aggregation": 3,
+  "aggregation_method": "fedavg",
+  "privacy_level": "high",
+  "update_frequency_hours": 24,
+  "max_update_size_kb": 1000,
+  "require_server_verification": true,
+  "local_only_mode": true
+}
