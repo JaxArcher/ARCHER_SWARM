@@ -41,6 +41,8 @@ from src.agents import TherapistAgent, TrainerAgent, ProfileLearner
 from src.agents.stock_expert import StockExpertAgent
 from src.agents.rnd_agent import RNDAgent
 from src.agents.assistant import AssistantAgent
+from src.agents.investment_markets_agent import InvestmentMarketsAgent
+from src.agents.personality_engine import PersonalityEngine
 from src.events.bus import bus
 
 
@@ -162,7 +164,19 @@ def main():
         stock_expert = StockExpertAgent(llm, memory)
         rnd_agent = RNDAgent(llm, memory)
         assistant = AssistantAgent(llm, memory)
+        investment_agent = InvestmentMarketsAgent(llm, memory)
+        
+        # Personality Engine
+        personality_engine = PersonalityEngine()
+        
+        # Integrate personality engine with investment agent
+        personality_engine.integrate_with_investment_agent(investment_agent)
+        
         logger.info("✓ Agents initialized")
+
+        # Start background monitoring for agents that need it
+        stock_expert.start_monitoring()
+        investment_agent.start_monitoring()
 
         # Subscribe agents to events
         bus.subscribe(
@@ -181,6 +195,25 @@ def main():
             "vision.user.arrived",
             lambda e: trainer.process_vision_event("vision.user.arrived", e),
         )
+        
+        # Subscribe to new vision events from ObserverVision
+        bus.subscribe(
+            "vision.observation.emotion",
+            lambda e: therapist.process_vision_event("vision.observation.emotion", e),
+        )
+        bus.subscribe(
+            "vision.observation.posture",
+            lambda e: therapist.process_vision_event("vision.observation.posture", e),
+        )
+        bus.subscribe(
+            "vision.activity.detected",
+            lambda e: therapist.process_vision_event("vision.activity.detected", e),
+        )
+        bus.subscribe(
+            "vision.active_analysis",
+            lambda e: therapist.process_vision_event("vision.active_analysis", e),
+        )
+        
         logger.info("✓ Event subscriptions configured")
 
         # Vision Observer (optional - only if camera available)
@@ -188,14 +221,16 @@ def main():
         observer = None
         if vision_enabled:
             try:
-                observer = Observer(frame_rate=1)
+                # Use new ObserverVision for CPU-based vision LLM analysis
+                from src.vision.observer_vision import ObserverVision
+                observer = ObserverVision(frame_rate=0.033)  # ~30 seconds between frames
                 observer.start()
                 # Set observer in response handler for command processing
                 import src.response_handler
 
                 if src.response_handler.response_handler_instance:
                     src.response_handler.response_handler_instance.observer = observer
-                logger.info("✓ Vision Observer started")
+                logger.info("✓ Vision Observer (CPU-based) started")
             except Exception as e:
                 logger.warning(f"Vision Observer failed to start: {e}")
                 logger.info("Continuing without vision...")

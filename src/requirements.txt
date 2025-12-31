@@ -30,6 +30,7 @@ chromadb==0.4.15
 psutil==5.9.5
 requests==2.31.0
 pydub==0.25.1
+cryptography==41.0.7
 
 # Compatibility
 torchaudio==2.0.2

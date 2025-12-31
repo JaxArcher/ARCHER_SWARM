@@ -1,0 +1,31 @@
+# Module 05: Computer Control & Automation Requirements
+
+# Core dependencies
+# (Note: Many dependencies will be determined after Module 08 security integration)
+
+# Window management (cross-platform)
+pywin32==306; sys_platform == 'win32'  # Windows window management
+pyobjc==9.2; sys_platform == 'darwin'   # macOS window management
+Xlib; sys_platform == 'linux'           # Linux window management
+
+# System control
+psutil==5.9.8                          # Process and system monitoring
+pyautogui==0.9.53                      # GUI automation (with safety features)
+
+# Smart home integration (will be expanded based on protocols needed)
+# Home Assistant integration
+# homeassistant-api==4.2.0             # Uncomment when smart home work begins
+
+# Security integration (will be provided by Module 08)
+# module_08_security==1.0.0            # Security context and audit logging
+
+# Configuration
+pydantic==2.6.1                        # Data validation and settings management
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.23.2
+
+# Documentation
+mkdocs==1.5.3
+mkdocstrings==0.24.0

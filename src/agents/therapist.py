@@ -1,7 +1,7 @@
 """
 Therapist Agent for ARCHER.
 
-Monitors user behavior and provides proactive emotional support.
+Monitors user behavior and provides proactive emotional support using specialized mental health models.
 """
 
 import logging
@@ -33,6 +33,10 @@ class TherapistAgent:
         """
         self.llm = llm_router
         self.memory = memory
+
+        # Initialize specialized mental health model
+        self.mental_health_model = None
+        self._initialize_mental_health_model()
 
         # Mood tracking
         self.mood_history = []
@@ -70,7 +74,7 @@ class TherapistAgent:
             },  # Sunday evening
         }
 
-        logger.info("Therapist agent initialized")
+        logger.info("Therapist agent initialized with mental health model support")
 
     def process_vision_event(self, event_type: str, data: Dict[str, Any]):
         """
@@ -89,6 +93,28 @@ class TherapistAgent:
 
         elif event_type == "vision.user.left":
             self._track_absence(data)
+
+    def _initialize_mental_health_model(self):
+        """Initialize the specialized mental health model."""
+        try:
+            # Import the mental health model from module 04
+            from modules.module_04.mental_health import MentalHealthModel, MentalRoBERTaConnector
+            
+            # Create connector
+            connector = MentalRoBERTaConnector()
+            
+            # Initialize mental health model
+            self.mental_health_model = MentalHealthModel(connector)
+            
+            logger.info("✓ Mental health model initialized successfully")
+            
+        except ImportError as e:
+            logger.warning(f"Mental health model not available: {e}")
+            logger.info("Therapist will operate in basic mode without specialized models")
+            self.mental_health_model = None
+        except Exception as e:
+            logger.error(f"Failed to initialize mental health model: {e}")
+            self.mental_health_model = None
 
     def _track_emotion(self, emotion: str):
         """Track observed emotion."""
@@ -178,6 +204,32 @@ class TherapistAgent:
             if time_since_activity > 3600:  # No activity for over an hour
                 score += 0.3  # Higher priority for inactive users
 
+        # Add mental health model analysis if available
+        if self.mental_health_model:
+            try:
+                # Create context for mental health analysis
+                context = {
+                    "recent_emotions": recent_moods,
+                    "trigger_emotion": trigger_emotion,
+                    "time_of_day": "night" if 2 <= current_hour <= 6 else "day",
+                    "activity_level": "inactive" if self.activity_log and time_since_activity > 1800 else "active"
+                }
+                
+                # Perform risk assessment
+                risk_assessment = self.mental_health_model.assess_mental_health_risk(
+                    f"User is feeling {trigger_emotion}",
+                    context=context
+                )
+                
+                # Map risk level to score
+                risk_scores = {"low": 0.1, "medium": 0.3, "high": 0.5}
+                score += risk_scores.get(risk_assessment.get("risk_level", "low"), 0.1)
+                
+                logger.debug(f"Mental health risk assessment: {risk_assessment['risk_level']}")
+                
+            except Exception as e:
+                logger.warning(f"Mental health model analysis failed: {e}")
+
         return min(score, 1.0)  # Cap at 1.0
 
     def _initiate_proactive_intervention(self, reason: str, context_score: float):
@@ -223,7 +275,27 @@ class TherapistAgent:
         """Generate a contextually appropriate intervention message."""
         current_hour = datetime.now().hour
 
-        # Time-aware message variations
+        # Use mental health model for therapeutic response generation if available
+        if self.mental_health_model:
+            try:
+                # Create emotion analysis based on current context
+                emotion_analysis = {
+                    "dominant_emotion": reason.lower(),
+                    "confidence": context_score,
+                    "crisis_level": "high" if context_score >= 0.8 else "medium" if context_score >= 0.5 else "low"
+                }
+                
+                # Generate therapeutic response using mental health model
+                therapeutic_response = self.mental_health_model.generate_therapeutic_response(emotion_analysis)
+                
+                logger.debug(f"Generated therapeutic response using mental health model: {therapeutic_response[:50]}...")
+                return therapeutic_response
+                
+            except Exception as e:
+                logger.warning(f"Mental health model response generation failed: {e}")
+                logger.info("Falling back to basic message generation")
+
+        # Fallback to original time-aware message variations
         if 2 <= current_hour <= 6:  # Late night
             base_messages = {
                 "STRESSED": "It's late, but you seem tense. Want to talk before bed?",
@@ -356,8 +428,50 @@ class TherapistAgent:
         # Determine dominant mood
         dominant_mood = max(mood_counts, key=mood_counts.get)
 
+        # Add mental health model analysis if available
+        mental_health_analysis = {}
+        if self.mental_health_model:
+            try:
+                # Get emotion trends using mental health model
+                trends = self.mental_health_model.get_emotion_trends("hour")
+                mental_health_analysis = {
+                    "trend_analysis": trends.get("trend_analysis", "No trend data"),
+                    "mental_health_model_active": True
+                }
+            except Exception as e:
+                logger.warning(f"Mental health trend analysis failed: {e}")
+                mental_health_analysis = {"mental_health_model_active": False}
+
         return {
             "dominant_mood": dominant_mood,
             "mood_counts": mood_counts,
             "total_observations": len(recent_moods),
+            **mental_health_analysis
         }
+
+    def get_mental_health_status(self) -> Dict[str, Any]:
+        """Get status of the mental health model integration."""
+        if not self.mental_health_model:
+            return {
+                "status": "unavailable",
+                "message": "Mental health model not initialized"
+            }
+        
+        try:
+            # Get safety status from mental health model
+            safety_status = self.mental_health_model.get_safety_status()
+            
+            return {
+                "status": "available",
+                "safety_protocols_enabled": safety_status["safety_protocols_enabled"],
+                "emotion_history_count": safety_status["emotion_history_count"],
+                "risk_assessment_count": safety_status["risk_assessment_count"],
+                "recent_crisis_detections": safety_status["recent_crisis_detections"],
+                "message": "Mental health model integrated and operational"
+            }
+        except Exception as e:
+            logger.error(f"Failed to get mental health status: {e}")
+            return {
+                "status": "error",
+                "message": f"Mental health model error: {str(e)}"
+            }
