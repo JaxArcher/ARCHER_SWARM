@@ -1,9 +1,0 @@
-Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
-Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
-If this causes problems, reconfigure your locale. See the locale(1) manual
-for more information.
-X Error of failed request:  BadWindow (invalid Window parameter)
-  Major opcode of failed request:  12 (X_ConfigureWindow)
-  Resource id in failed request:  0x212f6f10
-  Serial number of failed request:  7
-  Current serial number in output stream:  8

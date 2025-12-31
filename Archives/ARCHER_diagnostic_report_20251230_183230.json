@@ -1,0 +1,986 @@
+{
+  "gui_analysis": {
+    "main_files": [
+      {
+        "name": "archer_3d_orb_gui.py",
+        "path": "archer_3d_orb_gui.py",
+        "size": 14107,
+        "modified": "2025-12-15T12:26:49.528885",
+        "imports": [
+          "import sys",
+          "import os",
+          "import threading",
+          "import time",
+          "import numpy",
+          "from typing",
+          "from enum"
+        ],
+        "classes": [
+          "OrbState",
+          "ARCHEROrbGUI"
+        ],
+        "functions": [
+          "launch_3d_orb_gui"
+        ],
+        "lines": 428
+      },
+      {
+        "name": "ARCHER_CUDA_Setup_Guide_24DEC2025.md",
+        "path": "ARCHER_CUDA_Setup_Guide_24DEC2025.md",
+        "size": 8741,
+        "modified": "2025-12-30T09:46:57.310436",
+        "imports": [
+          "import torch",
+          "import time",
+          "import torch",
+          "import torch",
+          "import time"
+        ],
+        "classes": [],
+        "functions": [],
+        "lines": 345
+      },
+      {
+        "name": "archer_desktop_gui.py",
+        "path": "archer_desktop_gui.py",
+        "size": 19097,
+        "modified": "2025-12-21T22:38:12.933558",
+        "imports": [
+          "import sys",
+          "import os",
+          "import cv2",
+          "import numpy",
+          "from PyQt6.QtWidgets",
+          "from PyQt6.QtCore",
+          "from PyQt6.QtGui",
+          "from src.platform_utils"
+        ],
+        "classes": [
+          "WebcamWidget",
+          "OrbWidget",
+          "ConsoleWidget",
+          "CanvasWidget",
+          "BackendWorker",
+          "ARCHER_GUI"
+        ],
+        "functions": [
+          "main"
+        ],
+        "lines": 603
+      },
+      {
+        "name": "archer_gui.py",
+        "path": "archer_gui.py",
+        "size": 13540,
+        "modified": "2025-12-27T20:22:17.500158",
+        "imports": [
+          "import os",
+          "import sys",
+          "import json",
+          "import subprocess",
+          "from typing",
+          "from src.platform_utils"
+        ],
+        "classes": [
+          "ARCHER_GUI"
+        ],
+        "functions": [
+          "launch_gui"
+        ],
+        "lines": 408
+      },
+      {
+        "name": "debug_gui.txt",
+        "path": "debug_gui.txt",
+        "size": 122,
+        "modified": "2025-12-17T19:25:34.331228",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 3
+      },
+      {
+        "name": "desktop_gui.log",
+        "path": "desktop_gui.log",
+        "size": 954,
+        "modified": "2025-12-27T17:40:24.926818",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 9
+      },
+      {
+        "name": "FILE_ORGANIZATION_GUIDE.md",
+        "path": "FILE_ORGANIZATION_GUIDE.md",
+        "size": 7686,
+        "modified": "2025-12-30T09:46:57.315435",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 240
+      },
+      {
+        "name": "gui.log",
+        "path": "gui.log",
+        "size": 0,
+        "modified": "2025-12-27T17:00:26.482830",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 1
+      },
+      {
+        "name": "gui_debug.log",
+        "path": "gui_debug.log",
+        "size": 425,
+        "modified": "2025-12-27T17:14:55.430076",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 7
+      },
+      {
+        "name": "gui_direct.log",
+        "path": "gui_direct.log",
+        "size": 0,
+        "modified": "2025-12-27T17:04:48.376442",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 1
+      },
+      {
+        "name": "gui_final.log",
+        "path": "gui_final.log",
+        "size": 223,
+        "modified": "2025-12-27T17:13:36.819338",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 3
+      },
+      {
+        "name": "gui_final2.log",
+        "path": "gui_final2.log",
+        "size": 425,
+        "modified": "2025-12-27T17:15:46.304939",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 7
+      },
+      {
+        "name": "gui_final3.log",
+        "path": "gui_final3.log",
+        "size": 425,
+        "modified": "2025-12-27T17:17:25.845853",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 7
+      },
+      {
+        "name": "gui_final4.log",
+        "path": "gui_final4.log",
+        "size": 223,
+        "modified": "2025-12-27T17:17:52.152569",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 3
+      },
+      {
+        "name": "gui_fixed.log",
+        "path": "gui_fixed.log",
+        "size": 1135,
+        "modified": "2025-12-27T17:12:31.056205",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 15
+      },
+      {
+        "name": "gui_launch.log",
+        "path": "gui_launch.log",
+        "size": 218,
+        "modified": "2025-12-27T17:04:19.980473",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 6
+      },
+      {
+        "name": "gui_manual.log",
+        "path": "gui_manual.log",
+        "size": 51,
+        "modified": "2025-12-27T19:45:50.621050",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 2
+      },
+      {
+        "name": "gui_restart.log",
+        "path": "gui_restart.log",
+        "size": 51,
+        "modified": "2025-12-27T19:45:06.692780",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 2
+      },
+      {
+        "name": "gui_start.log",
+        "path": "gui_start.log",
+        "size": 82,
+        "modified": "2025-12-27T19:43:05.480241",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 2
+      },
+      {
+        "name": "orb_gui.log",
+        "path": "orb_gui.log",
+        "size": 499,
+        "modified": "2025-12-27T17:32:56.422279",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 10
+      },
+      {
+        "name": "requirements_windows.txt",
+        "path": "requirements_windows.txt",
+        "size": 2101,
+        "modified": "2025-12-26T18:27:57.941261",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 57
+      },
+      {
+        "name": "run_archer_windows.bat",
+        "path": "run_archer_windows.bat",
+        "size": 796,
+        "modified": "2025-11-17T11:41:51.358211",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 41
+      },
+      {
+        "name": "run_gui.py",
+        "path": "run_gui.py",
+        "size": 187,
+        "modified": "2025-12-27T19:47:08.508624",
+        "imports": [
+          "import sys",
+          "import os"
+        ],
+        "classes": [],
+        "functions": [],
+        "lines": 8
+      },
+      {
+        "name": "setup_windows.bat",
+        "path": "setup_windows.bat",
+        "size": 1940,
+        "modified": "2025-11-17T23:17:50.424222",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 83
+      },
+      {
+        "name": "start_gui.bat",
+        "path": "start_gui.bat",
+        "size": 382,
+        "modified": "2025-12-27T19:45:38.567690",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 17
+      },
+      {
+        "name": "start_working_gui.bat",
+        "path": "start_working_gui.bat",
+        "size": 221,
+        "modified": "2025-12-27T19:52:37.513576",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 10
+      },
+      {
+        "name": "verify_windows_deployment.bat",
+        "path": "verify_windows_deployment.bat",
+        "size": 2799,
+        "modified": "2025-11-17T23:30:02.742897",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 123
+      },
+      {
+        "name": "WINDOWS_COMPATIBILITY_ANALYSIS.md",
+        "path": "WINDOWS_COMPATIBILITY_ANALYSIS.md",
+        "size": 3389,
+        "modified": "2025-12-30T09:46:57.316764",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 94
+      },
+      {
+        "name": "WINDOWS_CONVERSION_PLAN.md",
+        "path": "WINDOWS_CONVERSION_PLAN.md",
+        "size": 4757,
+        "modified": "2025-12-30T09:46:57.317774",
+        "imports": [],
+        "classes": [],
+        "functions": [
+          "play_audio_file"
+        ],
+        "lines": 150
+      }
+    ],
+    "widget_files": [],
+    "gui_folders": [
+      {
+        "name": "gui",
+        "path": "gui",
+        "files": 1,
+        "modified": "2025-12-30T15:55:11.473263"
+      }
+    ],
+    "test_files": [
+      {
+        "name": "ARCHER_GUI_Testing_27DEC2025.md",
+        "path": "ARCHER_GUI_Testing_27DEC2025.md",
+        "size": 1723,
+        "modified": "2025-12-30T09:46:57.310436",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 51
+      },
+      {
+        "name": "gui_final_test.log",
+        "path": "gui_final_test.log",
+        "size": 13912,
+        "modified": "2025-12-27T19:05:40.313914",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 218
+      },
+      {
+        "name": "gui_test.log",
+        "path": "gui_test.log",
+        "size": 50,
+        "modified": "2025-12-27T19:52:13.994113",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 2
+      },
+      {
+        "name": "gui_testing.log",
+        "path": "gui_testing.log",
+        "size": 13912,
+        "modified": "2025-12-27T18:36:07.905845",
+        "imports": [],
+        "classes": [],
+        "functions": [],
+        "lines": 218
+      }
+    ]
+  },
+  "backend_analysis": {
+    "backend_folders": [
+      {
+        "name": "backend",
+        "path": "backend",
+        "files": 22,
+        "modified": "2025-12-30T15:55:11.431352",
+        "sample_files": [
+          {
+            "name": "conversation_manager.py",
+            "lines": 236,
+            "classes": 1,
+            "functions": 0
+          },
+          {
+            "name": "personality_engine.py",
+            "lines": 126,
+            "classes": 1,
+            "functions": 0
+          },
+          {
+            "name": "rd_integration.py",
+            "lines": 419,
+            "classes": 1,
+            "functions": 0
+          },
+          {
+            "name": "__init__.py",
+            "lines": 1,
+            "classes": 0,
+            "functions": 0
+          },
+          {
+            "name": "assistant_agent.py",
+            "lines": 82,
+            "classes": 2,
+            "functions": 0
+          }
+        ]
+      }
+    ],
+    "root_backend_files": []
+  },
+  "venv_analysis": [
+    {
+      "name": "pytorch_build_env",
+      "path": "pytorch_build_env",
+      "size_mb": 5228.625996589661,
+      "modified": "2025-12-27T14:16:42.527430",
+      "has_site_packages": false,
+      "sample_packages": []
+    },
+    {
+      "name": "pytorch_source",
+      "path": "pytorch_source",
+      "size_mb": 97.72228622436523,
+      "modified": "2025-12-27T14:03:04.548857",
+      "has_site_packages": false,
+      "sample_packages": []
+    },
+    {
+      "name": "venv",
+      "path": "venv",
+      "size_mb": 7962.215244293213,
+      "modified": "2025-12-25T01:41:35.297142",
+      "has_site_packages": false,
+      "sample_packages": []
+    },
+    {
+      "name": "venv_f5tts",
+      "path": "venv_f5tts",
+      "size_mb": 7843.193139076233,
+      "modified": "2025-12-27T16:01:59.490282",
+      "has_site_packages": false,
+      "sample_packages": []
+    }
+  ],
+  "docker_analysis": [
+    {
+      "name": ".dockerignore",
+      "size": 451,
+      "modified": "2025-12-18T13:11:47.624184",
+      "preview": "venv/\n__pycache__/\n*.pyc\n*.pyo\n.git/\n.gitignore\nREADME.md\ndocs/\ntests/\nscripts/\nbackup/\nlogs/\nmodels/\ndata/\nassets/\nqc/\naudits/\nArchives/\nmonitoring/\nnginx/\nkubernetes/\n*.md\n*.log\n*.bat\n*.sh\n*.ps1\nindex-tts/.venv/\nindex-tts/__pycache__/\nindex-tts/.git/\nindex-tts/docs/\nindex-tts/tests/\nindex-tts/tools/\nindex-tts/assets/\nindex-tts/examples/\nindex-tts/archive/\nindex-tts/.github/\n*.lock\n*.toml\n*.json\n!requirements.txt\n!docker-compose*.yml\n!Dockerfile*",
+      "references": []
+    },
+    {
+      "name": "docker-compose.enhanced.yml",
+      "size": 4004,
+      "modified": "2025-12-15T21:44:05.705033",
+      "preview": "version: '3.8'\n\n# Enhanced ARCHER Swarm with GPU Support and All Services\nx-profiles:\n  minimal: [archer-core]  # Core system only\n  full: [archer-core, ollama, indextts, coqui-tts, bark-tts, webcam]  # All services\n  development: [archer-dev]  # Development with hot reload\n\nservices:\n  # Enhanced ARCHER Core with GPU Support\n  archer-core:\n    build:\n      context: .\n      dockerfile: Dockerfile.enhanced\n    ports:\n      - \"8000:8000\"\n      - \"7861:7861\"  # IndexTTS\n      - \"5002:5002\"  # Coqui TTS\n      - \"5003:5003\"  # Bark TTS\n      - \"8554:8554\"  # Webcam RTSP\n    volumes:\n      - ./logs:/app/logs\n      - ./models:/app/models\n      - ./data:/app/data\n      - ./assets:/app/assets\n      - ./.env:/app/.env:ro\n    environment:\n      - PYTHONPATH=/app\n      - CUDA_VISIBLE_DEVICES=0\n      - ENABLE_VISION=true\n      - ENABLE_GUI=true\n      - PINECONE_API_KEY=${PINECONE_API_KEY}\n      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}\n      - GOOGLE_API_KEY=${GOOGLE_API_KEY}\n      - OPENAI_API_KEY=",
+      "references": []
+    },
+    {
+      "name": "docker-compose.prod.yml",
+      "size": 5868,
+      "modified": "2025-12-17T07:34:59.143049",
+      "preview": "# ARCHER Production Deployment - Docker Compose with Auto-scaling\nversion: '3.8'\n\nservices:\n  # Main ARCHER Application\n  archer-core:\n    build:\n      context: .\n      dockerfile: Dockerfile.enhanced\n    image: archer-swarm:prod\n    container_name: archer-core\n    restart: unless-stopped\n    deploy:\n      resources:\n        limits:\n          cpus: '4.0'\n          memory: 16G\n        reservations:\n          cpus: '2.0'\n          memory: 8G\n      replicas: 2\n      update_config:\n        parallelism: 1\n        delay: 10s\n      rollback_config:\n        parallelism: 1\n        delay: 5s\n    environment:\n      - PYTHONPATH=/app\n      - CUDA_VISIBLE_DEVICES=0\n      - ARCHER_MODE=production\n      - LOG_LEVEL=INFO\n      - ENABLE_REMOTE_ACCESS=true\n      - JWT_SECRET=${JWT_SECRET}\n      - API_KEY=${API_KEY}\n    volumes:\n      - ./data:/app/data\n      - ./models:/app/models\n      - ./logs:/app/logs\n      - ./config:/app/config\n    ports:\n      - \"8000:8000\"  # Main API\n      - \"7861:7861\"  # Web ",
+      "references": []
+    },
+    {
+      "name": "docker-compose.yml",
+      "size": 2850,
+      "modified": "2025-12-24T20:51:39.495357",
+      "preview": "version: '3.8'\n\n# ARCHER Multi-Container Application\n# Production-ready deployment with GPU acceleration\n\nservices:\n  # ARCHER Core Application\n  archer-core:\n    build:\n      context: .\n      dockerfile: docker/core/Dockerfile\n    container_name: archer-core\n    environment:\n      - ENABLE_GUI=true\n      - ENABLE_VISION=false\n      - CUDA_VISIBLE_DEVICES=0\n      - INDEXTTS_URL=http://indextts:7861\n      - LM_STUDIO_BASE_URL=http://lm-studio:1234/v1\n      - ASSISTANT_MODEL=lm_studio:qwen\n      - FAST_WHISPER_MODEL=medium.en\n      - FAST_WHISPER_DEVICE=cuda\n      - FAST_WHISPER_COMPUTE_TYPE=float16\n      - VOICE_AUTH_REQUIRED=false\n    volumes:\n      - ./data:/app/data\n      - ./logs:/app/logs\n      - ./models:/app/models\n    ports:\n      - \"8000:8000\"  # Main application\n      - \"5001:5001\"  # Health check\n    depends_on:\n      indextts:\n        condition: service_healthy\n      lm-studio:\n        condition: service_started\n    deploy:\n      resources:\n        reservations:\n          de",
+      "references": []
+    },
+    {
+      "name": "Dockerfile.backend",
+      "size": 631,
+      "modified": "2025-11-16T01:23:44.269281",
+      "preview": "# ARCHER Backend Dockerfile\nFROM python:3.12-slim\n\n# Install system dependencies\nRUN apt-get update && apt-get install -y \\\n    git \\\n    curl \\\n    build-essential \\\n    && rm -rf /var/lib/apt/lists/*\n\n# Set working directory\nWORKDIR /app\n\n# Copy requirements first for better caching\nCOPY requirements.txt .\n\n# Install Python dependencies\nRUN pip install --no-cache-dir -r requirements.txt\n\n# Copy source code\nCOPY src/ ./src/\nCOPY *.py ./\n\n# Create necessary directories\nRUN mkdir -p logs models\n\n# Expose port\nEXPOSE 8000\n\n# Default command\nCMD [\"python\", \"-m\", \"uvicorn\", \"src.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]",
+      "references": []
+    },
+    {
+      "name": "Dockerfile.bark",
+      "size": 632,
+      "modified": "2025-11-16T11:11:51.348922",
+      "preview": "# Bark TTS Dockerfile\nFROM python:3.10-slim\n\n# Install system dependencies\nRUN apt-get update && apt-get install -y \\\n    git \\\n    curl \\\n    ffmpeg \\\n    build-essential \\\n    && rm -rf /var/lib/apt/lists/*\n\n# Set working directory\nWORKDIR /app\n\n# Install Bark TTS from GitHub\nRUN pip install --no-cache-dir git+https://github.com/suno-ai/bark.git\n\n# Install Flask for API server\nRUN pip install --no-cache-dir flask\n\n# Create models directory\nRUN mkdir -p models\n\n# Copy TTS server script\nCOPY bark_server.py /app/bark_server.py\n\n# Expose port\nEXPOSE 5003\n\n# Default command - run Bark TTS server\nCMD [\"python\", \"bark_server.py\"]",
+      "references": []
+    },
+    {
+      "name": "Dockerfile.coqui",
+      "size": 547,
+      "modified": "2025-11-16T11:40:10.996792",
+      "preview": "# Coqui TTS Dockerfile\nFROM python:3.10-slim\n\n# Install system dependencies\nRUN apt-get update && apt-get install -y \\\n    git \\\n    curl \\\n    ffmpeg \\\n    espeak-ng \\\n    build-essential \\\n    && rm -rf /var/lib/apt/lists/*\n\n# Set working directory\nWORKDIR /app\n\n# Install Coqui TTS and Flask\nRUN pip install --no-cache-dir TTS flask\n\n# Create models directory\nRUN mkdir -p models\n\n# Copy TTS server script\nCOPY coqui_server.py /app/coqui_server.py\n\n# Expose port\nEXPOSE 5002\n\n# Default command - run TTS server\nCMD [\"python\", \"coqui_server.py\"]",
+      "references": []
+    },
+    {
+      "name": "Dockerfile.coqui.optimized",
+      "size": 1078,
+      "modified": "2025-11-16T19:57:21.029882",
+      "preview": "# Optimized Coqui TTS Dockerfile with multi-stage build\nFROM python:3.10-slim as base\n\n# Install system dependencies in a separate layer for caching\nRUN apt-get update && apt-get install -y \\\n    ffmpeg \\\n    espeak-ng \\\n    && rm -rf /var/lib/apt/lists/*\n\nFROM base as builder\n\n# Install build dependencies\nRUN apt-get update && apt-get install -y \\\n    build-essential \\\n    && rm -rf /var/lib/apt/lists/*\n\n# Create virtual environment\nRUN python -m venv /opt/venv\nENV PATH=\"/opt/venv/bin:$PATH\"\n\n# Install Python dependencies\nRUN pip install --no-cache-dir TTS flask\n\nFROM base as final\n\n# Copy virtual environment from builder\nCOPY --from=builder /opt/venv /opt/venv\nENV PATH=\"/opt/venv/bin:$PATH\"\n\n# Set working directory\nWORKDIR /app\n\n# Create models directory\nRUN mkdir -p models\n\n# Copy TTS server script\nCOPY coqui_server.py /app/coqui_server.py\n\n# Expose port\nEXPOSE 5002\n\n# Health check\nHEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \\\n    CMD curl -f http://localh",
+      "references": []
+    },
+    {
+      "name": "Dockerfile.enhanced",
+      "size": 1863,
+      "modified": "2025-12-18T12:36:10.504550",
+      "preview": "# Enhanced ARCHER Backend Dockerfile with GPU Support\nFROM nvidia/cuda:12.2.0-devel-ubuntu22.04\n\n# Install system dependencies\nRUN apt-get update && apt-get install -y \\\n    python3.12 \\\n    python3.12-pip \\\n    python3.12-dev \\\n    git \\\n    curl \\\n    build-essential \\\n    libsndfile1 \\\n    ffmpeg \\\n    portaudio19-dev \\\n    python3-pyaudio \\\n    libgl1-mesa-glx \\\n    libglib2.0-0 \\\n    libsm6 \\\n    libxext6 \\\n    libxrender-dev \\\n    libgomp1 \\\n    && rm -rf /var/lib/apt/lists/*\n\n# Set Python 3.12 as default\nRUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 1\nRUN update-alternatives --install /usr/bin/python python /usr/bin/python3.12 1\n\n# Set working directory\nWORKDIR /app\n\n# Copy requirements first for better caching\nCOPY requirements.txt .\n\n# Install Python dependencies with GPU support\nRUN pip install --no-cache-dir --upgrade pip\nRUN pip install --no-cache-dir torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121\nRUN pip ins",
+      "references": []
+    }
+  ],
+  "requirements_analysis": [
+    {
+      "name": "requirements.txt",
+      "size": 2518,
+      "modified": "2025-12-26T18:27:57.935260",
+      "packages": 33,
+      "sample_packages": [
+        "sounddevice>=0.4.6           # Audio I/O",
+        "soundfile>=0.12.1            # Audio file handling",
+        "numpy>=1.24.0                # Numerical computing",
+        "pygame>=2.5.0                # Audio playback fallback",
+        "openwakeword>=0.5.1",
+        "onnxruntime-gpu>=1.16.0      # For GPU-accelerated wake word",
+        "faster-whisper>=0.10.0       # GPU-accelerated Whisper",
+        "speechbrain>=0.5.16",
+        "torch>=2.0.0                 # Required by SpeechBrain",
+        "torchaudio>=2.0.0",
+        "anthropic>=0.18.0            # Claude API",
+        "google-generativeai>=0.3.0   # Gemini API",
+        "openai>=1.0.0                # For local LLM servers (OpenAI-compatible)",
+        "opencv-python>=4.8.0         # Computer vision",
+        "mediapipe>=0.10.9            # Pose detection"
+      ]
+    },
+    {
+      "name": "requirements_windows.txt",
+      "size": 2101,
+      "modified": "2025-12-26T18:27:57.941261",
+      "packages": 22,
+      "sample_packages": [
+        "sounddevice>=0.4.6           # Audio I/O",
+        "soundfile>=0.12.1            # Audio file handling",
+        "numpy>=1.24.0                # Numerical computing",
+        "pygame>=2.5.0                # Audio playback fallback",
+        "openwakeword>=0.5.1",
+        "onnxruntime-gpu>=1.16.0      # For GPU-accelerated wake word",
+        "faster-whisper>=0.10.0       # GPU-accelerated Whisper",
+        "speechbrain>=0.5.16",
+        "torch>=2.0.0                 # Required by SpeechBrain",
+        "torchaudio>=2.0.0",
+        "anthropic>=0.18.0            # Claude API",
+        "google-generativeai>=0.3.0   # Gemini API",
+        "openai>=1.0.0                # For local LLM servers (OpenAI-compatible)",
+        "opencv-python>=4.8.0         # Computer vision (works on Windows)",
+        "mediapipe>=0.10.9            # Pose detection"
+      ]
+    }
+  ],
+  "launch_scripts": [
+    {
+      "name": "ARCHER_Launch_Procedure.md",
+      "error": "'charmap' codec can't decode byte 0x9d in position 1947: character maps to <undefined>"
+    },
+    {
+      "name": "ARCHER_Launch_Test_Report_24DEC2025.md",
+      "error": "'charmap' codec can't decode byte 0x9d in position 1048: character maps to <undefined>"
+    },
+    {
+      "name": "capture_launch_logs.sh",
+      "type": ".sh",
+      "size": 1199,
+      "modified": "2025-12-26T18:54:23.908752",
+      "launches": [],
+      "preview": "#!/bin/bash\n\n# Create comprehensive log capture script\n\n# Create timestamp\nTIMESTAMP=$(date +%Y%m%d_%H%M%S)\n\n# Create log directory\nmkdir -p logs\n\n# Start logging all components\necho \"Starting comprehensive log capture at $(date)\" > logs/system_monitor_${TIMESTAMP}.log\n\n# Capture Docker logs\ndocker-compose logs -f > logs/docker_${TIMESTAMP}.log 2>&1 &\nDOCKER_LOG_PID=$!\n\n# Capture system metrics\nwhile true; do\n    echo \"=== $(date) ===\" >> logs/system_monitor_${TIMESTAMP}.log\n    echo \"GPU Status"
+    },
+    {
+      "name": "CLI_AGENT_STARTER.md",
+      "error": "'charmap' codec can't decode byte 0x8f in position 2837: character maps to <undefined>"
+    },
+    {
+      "name": "cuda_12.2.0_535.54.03_linux.run",
+      "error": "'charmap' codec can't decode byte 0x9d in position 14466: character maps to <undefined>"
+    },
+    {
+      "name": "gui_launch.log",
+      "type": ".log",
+      "size": 218,
+      "modified": "2025-12-27T17:04:19.980473",
+      "launches": [],
+      "preview": "\u00f0\u0178\u0161\u20ac Launching ARCHER GUI...\n\u00f0\u0178\u201c\u00b1 Access at: http://localhost:7862\n* Running on local URL:  http://0.0.0.0:7862\n* To create a public link, set `share=True` in `launch()`.\nGUI should be running on http://localhost:7862\n"
+    },
+    {
+      "name": "gui_restart.log",
+      "type": ".log",
+      "size": 51,
+      "modified": "2025-12-27T19:45:06.692780",
+      "launches": [],
+      "preview": "/usr/bin/env: 'python3': No such file or directory\n"
+    },
+    {
+      "name": "gui_start.log",
+      "type": ".log",
+      "size": 82,
+      "modified": "2025-12-27T19:43:05.480241",
+      "launches": [],
+      "preview": "/usr/bin/bash: line 1: /c/msys64/ucrt64/bin/python.exe: No such file or directory\n"
+    },
+    {
+      "name": "launch_archer.bat",
+      "type": ".bat",
+      "size": 215,
+      "modified": "2025-12-22T23:23:43.441117",
+      "launches": [
+        "python -c \"import src.compatibility; from src.main import main; main()\""
+      ],
+      "preview": "@echo off\ncd /d \"D:\\ARCHER_SWARM\"\ncall venv\\Scripts\\activate.bat\nset TF_ENABLE_ONEDNN_OPTS=0\necho Starting ARCHER...\npython -c \"import src.compatibility; from src.main import main; main()\"\necho ARCHER exited.\npause\n"
+    },
+    {
+      "name": "launch_archer.sh",
+      "type": ".sh",
+      "size": 175,
+      "modified": "2025-12-17T10:54:56.025411",
+      "launches": [],
+      "preview": "#!/bin/bash\ncd /mnt/d/ARCHER_SWARM\nexport PYTHONPATH=\"/mnt/d/ARCHER_SWARM/venv/lib/python3.12/site-packages:$PYTHONPATH\"\npython3 -c \"import src.compatibility; import src.main\""
+    },
+    {
+      "name": "launch_archer_enhanced.bat",
+      "type": ".bat",
+      "size": 1727,
+      "modified": "2025-12-13T10:30:03.531364",
+      "launches": [
+        "python -c \"import src.compatibility; print('Compatibility fixes applied')\"",
+        "python -c \"from PyQt6.QtWidgets import QApplication; print('GUI ready')\"",
+        "python -c \"import src.compatibility; import src.main; src.main.main()\"",
+        "python -c \"import src.compatibility; import src.main; src.main.main()\""
+      ],
+      "preview": "@echo off\ncd /d \"D:\\ARCHER_SWARM\"\n\necho ARCHER AI Assistant - Enhanced Launch\necho ====================================\n\nREM Activate virtual environment\ncall venv\\Scripts\\activate.bat\nif errorlevel 1 (\n    echo Error: Failed to activate virtual environment\n    pause\n    exit /b 1\n)\n\nREM Apply compatibility fixes\necho Applying compatibility fixes...\npython -c \"import src.compatibility; print('Compatibility fixes applied')\"\nif errorlevel 1 (\n    echo Error: Failed to apply compatibility fixes\n   "
+    },
+    {
+      "name": "launch_archer_fixed.bat",
+      "type": ".bat",
+      "size": 248,
+      "modified": "2025-12-13T09:05:41.371315",
+      "launches": [
+        "python -c \"import src.compatibility; import src.main; print('ARCHER launched successfully!')\""
+      ],
+      "preview": "@echo off\ncd /d \"D:\\ARCHER_SWARM\"\n\nREM Activate virtual environment\ncall venv\\Scripts\\activate.bat\n\nREM Apply compatibility fixes and launch ARCHER\npython -c \"import src.compatibility; import src.main; print('ARCHER launched successfully!')\"\n\npause"
+    },
+    {
+      "name": "launch_archer_robust.bat",
+      "type": ".bat",
+      "size": 1024,
+      "modified": "2025-12-13T09:23:44.838005",
+      "launches": [
+        "if not exist \"venv\\Scripts\\python.exe\" (",
+        "echo Please run: python -m venv venv",
+        "python -c \"import src.compatibility; import torchaudio; print('Compatibility fixes applied successfully')\"",
+        "python -c \"import src.compatibility; import src.main\""
+      ],
+      "preview": "@echo off\ncd /d \"D:\\ARCHER_SWARM\"\n\necho ARCHER AI Assistant - Launching...\necho ====================================\n\nREM Check if virtual environment exists\nif not exist \"venv\\Scripts\\python.exe\" (\n    echo Error: Virtual environment not found!\n    echo Please run: python -m venv venv\n    pause\n    exit /b 1\n)\n\nREM Activate virtual environment\ncall venv\\Scripts\\activate.bat\n\nif errorlevel 1 (\n    echo Error: Failed to activate virtual environment\n    pause\n    exit /b 1\n)\n\nREM Apply compatibili"
+    },
+    {
+      "name": "run_archer_windows.bat",
+      "type": ".bat",
+      "size": 796,
+      "modified": "2025-11-17T11:41:51.358211",
+      "launches": [
+        "set PYTHONPATH=%CD%\\src;%PYTHONPATH%",
+        "python src\\main.py"
+      ],
+      "preview": "@echo off\nREM ARCHER Windows Launcher\nREM This script runs ARCHER on Windows\n\necho ========================================\necho  Starting ARCHER on Windows\necho ========================================\necho.\n\nREM Check if virtual environment exists\nif not exist venv (\n    echo ERROR: Virtual environment not found.\n    echo Please run setup_windows.bat first.\n    pause\n    exit /b 1\n)\n\nREM Activate virtual environment\ncall venv\\Scripts\\activate.bat\nif errorlevel 1 (\n    echo ERROR: Failed to act"
+    },
+    {
+      "name": "run_gui.py",
+      "type": ".py",
+      "size": 187,
+      "modified": "2025-12-27T19:47:08.508624",
+      "launches": [
+        "import sys",
+        "import os",
+        "# Add src to path for imports"
+      ],
+      "preview": "import sys\nimport os\n\n# Add src to path for imports\nsys.path.insert(0, os.path.join(os.path.dirname(__file__), \"..\", \"..\", \"src\"))\n\n# Import and run GUI\nexec(open('archer_gui.py').read())"
+    },
+    {
+      "name": "setup_windows.bat",
+      "type": ".bat",
+      "size": 1940,
+      "modified": "2025-11-17T23:17:50.424222",
+      "launches": [
+        "REM Check if Python is installed",
+        "python --version >nul 2>&1",
+        "echo ERROR: Python is not installed or not in PATH",
+        "echo Please install Python 3.12+ from https://python.org",
+        "echo Make sure to check \"Add Python to PATH\" during installation",
+        "echo Python found. Version:",
+        "python --version",
+        "REM Check Python version (must be 3.12+)",
+        "for /f \"tokens=2\" %%i in ('python --version 2^>^&1') do set PYTHON_VERSION=%%i",
+        "echo %PYTHON_VERSION% | findstr /r \"3\\.[1-9][0-9]*\\.\" >nul"
+      ],
+      "preview": "@echo off\nREM ARCHER Windows Setup Script\nREM This script sets up ARCHER on native Windows\n\necho ========================================\necho  ARCHER Windows Setup\necho ========================================\necho.\n\nREM Check if Python is installed\npython --version >nul 2>&1\nif errorlevel 1 (\n    echo ERROR: Python is not installed or not in PATH\n    echo Please install Python 3.12+ from https://python.org\n    echo Make sure to check \"Add Python to PATH\" during installation\n    pause\n    exit "
+    },
+    {
+      "name": "start_gui.bat",
+      "type": ".bat",
+      "size": 382,
+      "modified": "2025-12-27T19:45:38.567690",
+      "launches": [
+        "rem Try different Python installations",
+        "python archer_gui.py",
+        "echo Python not found, trying py...",
+        "echo Python not found, trying python3...",
+        "python3 archer_gui.py",
+        "echo ERROR: No Python installation found"
+      ],
+      "preview": "@echo off\ncd /d \"D:\\ARCHER_SWARM\"\necho Starting ARCHER GUI on port 7863...\nset GRADIO_SERVER_PORT=7863\nrem Try different Python installations\ntry (\n    python archer_gui.py\n) || (\n    echo Python not found, trying py...\n    py archer_gui.py\n) || (\n    echo Python not found, trying python3...\n    python3 archer_gui.py\n) || (\n    echo ERROR: No Python installation found\n    pause\n)"
+    },
+    {
+      "name": "start_working_gui.bat",
+      "type": ".bat",
+      "size": 221,
+      "modified": "2025-12-27T19:52:37.513576",
+      "launches": [
+        "python archer_gui.py",
+        "echo Python failed, trying py..."
+      ],
+      "preview": "@echo off\necho Starting ARCHER GUI (restored working version)...\ncd /d \"D:\\ARCHER_SWARM\"\nset GRADIO_SERVER_PORT=7860\npython archer_gui.py\nif errorlevel 1 (\n    echo Python failed, trying py...\n    py archer_gui.py\n)\npause"
+    },
+    {
+      "name": "test_f5tts_direct.sh",
+      "error": "'charmap' codec can't decode byte 0x9d in position 796: character maps to <undefined>"
+    },
+    {
+      "name": "verify_windows_deployment.bat",
+      "error": "'charmap' codec can't decode byte 0x9d in position 305: character maps to <undefined>"
+    }
+  ],
+  "import_graph": {
+    "archer_3d_orb_gui.py": {
+      "imports": [
+        "import threading",
+        "import time",
+        "import numpy"
+      ],
+      "imported_by": []
+    },
+    "archer_desktop_gui.py": {
+      "imports": [
+        "import cv2",
+        "import numpy"
+      ],
+      "imported_by": []
+    },
+    "archer_diagnostics.py": {
+      "imports": [
+        "import json",
+        "import re"
+      ],
+      "imported_by": []
+    },
+    "archer_gui.py": {
+      "imports": [
+        "import json",
+        "import subprocess"
+      ],
+      "imported_by": []
+    },
+    "bark_server.py": {
+      "imports": [
+        "import io",
+        "import tempfile",
+        "import numpy"
+      ],
+      "imported_by": []
+    },
+    "benchmark_performance.py": {
+      "imports": [
+        "import time",
+        "import numpy",
+        "import logging"
+      ],
+      "imported_by": []
+    },
+    "comprehensive_audit.py": {
+      "imports": [],
+      "imported_by": []
+    },
+    "coqui_server.py": {
+      "imports": [
+        "import io",
+        "import tempfile"
+      ],
+      "imported_by": []
+    },
+    "extract_module_05.py": {
+      "imports": [
+        "import pandas"
+      ],
+      "imported_by": []
+    },
+    "fix_torchaudio_compat.py": {
+      "imports": [
+        "import torchaudio"
+      ],
+      "imported_by": []
+    },
+    "full_system_audit.py": {
+      "imports": [
+        "import ast",
+        "import logging"
+      ],
+      "imported_by": []
+    },
+    "minimal_check.py": {
+      "imports": [
+        "import platform"
+      ],
+      "imported_by": []
+    },
+    "read_development_plan.py": {
+      "imports": [
+        "import pandas"
+      ],
+      "imported_by": []
+    },
+    "read_sheet5.py": {
+      "imports": [
+        "import pandas"
+      ],
+      "imported_by": []
+    },
+    "run_gui.py": {
+      "imports": [],
+      "imported_by": []
+    },
+    "simple_system_check.py": {
+      "imports": [
+        "import platform",
+        "import subprocess"
+      ],
+      "imported_by": []
+    }
+  },
+  "file_ages": {
+    "very_recent": [
+      {
+        "name": "archer_diagnostics.py",
+        "age_days": 0,
+        "modified": "2025-12-30T18:31:29.202510"
+      },
+      {
+        "name": "archer_gui.py",
+        "age_days": 2,
+        "modified": "2025-12-27T20:22:17.500158"
+      },
+      {
+        "name": "extract_module_05.py",
+        "age_days": 0,
+        "modified": "2025-12-30T14:30:26.455608"
+      },
+      {
+        "name": "read_development_plan.py",
+        "age_days": 0,
+        "modified": "2025-12-30T14:30:11.793255"
+      },
+      {
+        "name": "read_sheet5.py",
+        "age_days": 0,
+        "modified": "2025-12-30T14:35:45.880767"
+      },
+      {
+        "name": "run_gui.py",
+        "age_days": 2,
+        "modified": "2025-12-27T19:47:08.508624"
+      },
+      {
+        "name": "test_agent_personalities.py",
+        "age_days": 0,
+        "modified": "2025-12-30T14:40:02.907859"
+      },
+      {
+        "name": "test_rd_integration.py",
+        "age_days": 0,
+        "modified": "2025-12-30T14:40:59.158570"
+      },
+      {
+        "name": "test_vision_modules.py",
+        "age_days": 0,
+        "modified": "2025-12-30T14:40:41.162844"
+      }
+    ],
+    "recent": [
+      {
+        "name": "archer_3d_orb_gui.py",
+        "age_days": 15,
+        "modified": "2025-12-15T12:26:49.528885"
+      },
+      {
+        "name": "archer_desktop_gui.py",
+        "age_days": 8,
+        "modified": "2025-12-21T22:38:12.933558"
+      },
+      {
+        "name": "benchmark_performance.py",
+        "age_days": 13,
+        "modified": "2025-12-17T07:32:07.290727"
+      },
+      {
+        "name": "comprehensive_audit.py",
+        "age_days": 17,
+        "modified": "2025-12-13T10:38:43.950642"
+      },
+      {
+        "name": "fix_torchaudio_compat.py",
+        "age_days": 17,
+        "modified": "2025-12-12T21:26:44.746564"
+      },
+      {
+        "name": "full_system_audit.py",
+        "age_days": 17,
+        "modified": "2025-12-13T11:04:59.770790"
+      },
+      {
+        "name": "minimal_check.py",
+        "age_days": 17,
+        "modified": "2025-12-12T21:19:43.306540"
+      },
+      {
+        "name": "simple_system_check.py",
+        "age_days": 17,
+        "modified": "2025-12-12T21:18:42.871400"
+      }
+    ],
+    "old": [
+      {
+        "name": "bark_server.py",
+        "age_days": 42,
+        "modified": "2025-11-18T00:10:48.104588"
+      },
+      {
+        "name": "coqui_server.py",
+        "age_days": 42,
+        "modified": "2025-11-18T00:06:47.172783"
+      }
+    ],
+    "very_old": []
+  },
+  "recommendations": [
+    "\u2705 SAFE TO REMOVE: 4 GUI test files",
+    "\u26a0\ufe0f  MULTIPLE VENVS: 4 virtual environments found. Consider consolidating.",
+    "\u26a0\ufe0f  MULTIPLE DOCKER-COMPOSE: Keep docker-compose.yml as production",
+    "\u2705 SAFE TO REMOVE: 2 files with no imports/dependencies"
+  ]
+}

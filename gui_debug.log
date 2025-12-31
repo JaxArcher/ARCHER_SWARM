@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "/mnt/d/ARCHER_SWARM/archer_gui.py", line 56, in _check_tts_availability
-    from voice.tts import get_tts_manager
-ModuleNotFoundError: No module named 'voice'
-/mnt/d/ARCHER_SWARM/archer_gui.py:80: UserWarning: The parameters have been moved from the Blocks constructor to the launch() method in Gradio 6.0: theme. Please pass these parameters to launch() instead.
-  with gr.Blocks(

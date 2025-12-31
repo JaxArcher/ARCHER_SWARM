@@ -1,0 +1,61 @@
+ARCHER TARGETED CLEANUP REPORT
+Generated: 2025-12-30T19:00:30.525702
+
+=== SUMMARY ===
+Files Removed: 35
+Files Archived: 8
+Disk Space Freed: 97.8 MB
+Errors: 1
+
+=== REMOVED FILES ===
+extract_module_05.py
+read_development_plan.py
+read_sheet5.py
+benchmark_performance.py
+comprehensive_audit.py
+full_system_audit.py
+minimal_check.py
+simple_system_check.py
+fix_torchaudio_compat.py
+test_agent_personalities.py
+test_rd_integration.py
+test_vision_modules.py
+gui_final.log
+gui_final2.log
+gui_final3.log
+gui_final4.log
+gui_debug.log
+gui_fixed.log
+gui_direct.log
+orb_gui.log
+gui_launch.log
+gui_manual.log
+gui_restart.log
+gui_start.log
+desktop_gui.log
+gui.log
+gui_test.log
+gui_testing.log
+gui_final_test.log
+debug_gui.txt
+start_gui.bat
+start_working_gui.bat
+docker-compose.prod.yml
+docker-compose.enhanced.yml
+pytorch_source
+
+=== ARCHIVED FILES ===
+WINDOWS_COMPATIBILITY_ANALYSIS.md
+WINDOWS_CONVERSION_PLAN.md
+FILE_ORGANIZATION_GUIDE.md
+ARCHER_GUI_Testing_27DEC2025.md
+Dockerfile.backend
+Dockerfile.bark
+Dockerfile.coqui
+Dockerfile.coqui.optimized
+
+=== ERRORS ===
+Failed to remove pytorch_build_env: [WinError 1920] The file cannot be accessed by the system: 'pytorch_build_env\\lib64'
+
+=== BACKUP LOCATION ===
+Backup skipped
