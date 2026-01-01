@@ -1,22 +1,23 @@
-version: '3.8'
 
-# ARCHER Multi-Container Application
-# Production-ready deployment with GPU acceleration
+# ARCHER SWARM 2.0 - Production Docker Configuration
+# DEV01: Critical Infrastructure - Docker Service Alignment
 
 services:
-  # ARCHER Core Application
-  archer-core:
-    build:
-      context: .
-      dockerfile: docker/core/Dockerfile
-    container_name: archer-core
+  # Core backend service
+  archer_backend:
+    build: ./docker/core
+    container_name: archer_backend
     environment:
       - ENABLE_GUI=true
-      - ENABLE_VISION=false
+      - ENABLE_VISION=true
       - CUDA_VISIBLE_DEVICES=0
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - CHROMADB_BASE_URL=http://chromadb:8000
+      - REDIS_URL=redis://archer_redis:6379
       - INDEXTTS_URL=http://indextts:7861
-      - LM_STUDIO_BASE_URL=http://lm-studio:1234/v1
-      - ASSISTANT_MODEL=lm_studio:qwen
+      - LM_STUDIO_BASE_URL=http://lm_studio:1234/v1
+      - ASSISTANT_MODEL=ollama:llama3
+      - VERIFICATION_MODEL=ollama:llama3
       - FAST_WHISPER_MODEL=medium.en
       - FAST_WHISPER_DEVICE=cuda
       - FAST_WHISPER_COMPUTE_TYPE=float16
@@ -29,10 +30,12 @@ services:
       - "8000:8000"  # Main application
       - "5001:5001"  # Health check
     depends_on:
-      indextts:
+      ollama:
         condition: service_healthy
-      lm-studio:
-        condition: service_started
+      chromadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     deploy:
       resources:
         reservations:
@@ -46,13 +49,100 @@ services:
       timeout: 10s
       retries: 3
     restart: unless-stopped
+    networks:
+      - archer_network
+
+  # Ollama (GPU - conversation models)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_server
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/models
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_ORIGINS=*"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - archer_network
+
+  # LM Studio (CPU - observer models)
+  lm_studio:
+    image: ghcr.io/lmstudio-ai/lmstudio:latest
+    container_name: lm_studio
+    ports:
+      - "1234:1234"
+    volumes:
+      - lm_studio_models:/models
+    environment:
+      - LMSTUDIO_MODELS_DIR=/models
+      - LMSTUDIO_API_KEY=lm-studio
+    command: [
+      "--model", "qwen2.5-7b-instruct",
+      "--api", "true",
+      "--port", "1234"
+    ]
+    restart: unless-stopped
+    networks:
+      - archer_network
+
+  # ChromaDB (vector memory)
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: archer_chromadb
+    ports:
+      - "8001:8000"
+    volumes:
+      - chromadb_data:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+      - CHROMA_SERVER_HTTP_PORT=8000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/heartbeat"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - archer_network
+
+  # Redis (session cache)
+  redis:
+    image: redis:7-alpine
+    container_name: archer_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - archer_network
 
   # IndexTTS Service (State-of-the-Art TTS)
   indextts:
     build:
       context: .
       dockerfile: docker/indextts/Dockerfile
-    container_name: archer-indextts
+    container_name: archer_indextts
     environment:
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=compute,utility
@@ -74,46 +164,15 @@ services:
       timeout: 10s
       retries: 3
     restart: unless-stopped
-
-  # LM Studio with Qwen LLM
-  lm-studio:
-    image: ghcr.io/lmstudio-ai/lmstudio:latest
-    container_name: archer-lm-studio
-    environment:
-      - LMSTUDIO_MODELS_DIR=/models
-      - LMSTUDIO_API_KEY=lm-studio
-    ports:
-      - "1234:1234"
-    volumes:
-      - ./models/lmstudio:/models
-    command: [
-      "--model", "qwen2.5-7b-instruct",
-      "--api", "true",
-      "--port", "1234"
-    ]
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    restart: unless-stopped
-
-  # Redis for session caching
-  redis:
-    image: redis:7-alpine
-    container_name: archer-redis
-    ports:
-      - "6379:6379"
-    volumes:
-      - redis-data:/data
-    restart: unless-stopped
+    networks:
+      - archer_network
 
 volumes:
-  redis-data:
+  ollama_models:
+  lm_studio_models:
+  chromadb_data:
+  redis_data:
 
 networks:
-  default:
-    name: archer-network
+  archer_network:
     driver: bridge

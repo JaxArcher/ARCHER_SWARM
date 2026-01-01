@@ -77,7 +77,7 @@ class TTSManager:
         
         logger.info(f"TTS Manager initialized with engine: {self.current_engine.value}")
     
-    def speak(self, text: str, voice: Optional[str] = None) -> bool:
+    def speak(self, text: str, voice: Optional[str] = None, interrupt: bool = True) -> bool:
         """Speak text using current engine."""
         if not text.strip():
             return False
@@ -93,6 +93,17 @@ class TTSManager:
         except Exception as e:
             logger.error(f"TTS synthesis failed: {e}")
             return False
+    
+    def speak_chunk(self, text: str) -> bool:
+        """Speak a chunk of text (for streaming)."""
+        return self.speak(text, interrupt=False)
+    
+    def stop(self) -> bool:
+        """Stop current speech."""
+        # Note: Current implementation doesn't support interruption
+        # This would be enhanced in future versions
+        logger.info("Stop speech requested (not yet implemented)")
+        return True
     
     def _speak_f5tts(self, text: str, voice: Optional[str] = None) -> bool:
         """Speak using F5-TTS with correct API."""

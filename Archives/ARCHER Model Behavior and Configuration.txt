@@ -1,0 +1,33 @@
+Considering i have 100+gb of RAM and the i9-10901 (the last numbers might be out of order),  we're going to have the cpu running models on lm studio and the gpu running models on the gpu.  From a natural conversation standpoint,we athe optimal model and process configuration to provide the fastest conversation flow.  
+
+ when LLMs are running, the interface shows the different processing and searching the llm is doing, for example when the agent mode on chatgpt is working it prints out the steps that it's taking.  What I would like archer to do is, when i ask a question, we've already have programmed for it to have filler audio, but in addition to filler audio, can we also have it mumble and mutter the process steps the llm is printing out?     The other thing, which is sort of has two components.  ARCHER is default local only, but on the gui i want to have a switch that will allow using the online serivces I have (claude, chatgpt, gemini, opencode CLI, Vibe CLI).  The vocal command, "web-it", can also activate this switch.  This needs to somehow incorporate ARCHERS memories for some things to pass along the relevant context to these online services, so some router needs to determine if context is necessary or not.  Is there anything I'm missing in this rationale?
+
+15:20Excellent ideas! Let me clarify a few things before researching the best implementation approaches:
+
+For the muttering/thinking-out-loud feature:
+
+Should ARCHER mutter the actual LLM reasoning steps (like "searching knowledge base... found 3 documents... analyzing context..."), or just make thinking sounds with occasional key words from the process?
+Do you want this to sound natural (like human thinking/muttering), or more robotic/technical?
+Should this be configurable (volume, frequency, enable/disable)?
+
+Behave as a human would, make thinking sounds some utterence of key words and phrases from the process, and confiruable by the orchestrator, bases on the complexity of the query?
+
+
+For the online services integration:
+
+When you say "relevant context," should ARCHER send: (a) recent conversation history only, (b) retrieved memories related to the query, or (c) both?
+For the memory context router - should it use simple keyword matching, or run a small classifier model to determine relevance?
+Do you want to track which online service performed best for certain query types and auto-route accordingly?
+
+For relevant context use both recent and memories runnin a small classifier for relevance (the orchestrating model should be able to do this?) ANd yes we do want to track the performance of the services.
+
+
+For the "web-it" command:
+
+Should "web-it" switch to online mode for just that one query, or toggle the mode until switched back?
+Should it ask which service to use (Claude/ChatGPT/etc.), auto-route based on query type, or use a default?
+
+Web-it should stay on until switched back, however, if the time between query exceeds 30 minutes, ARCHER should announce "web still active" prior to executing. 
+For instances when online services are used, i want it to automatically use at least 2 services to start and start responding using the first that provides a response. Once it has provided the first service's response it will compare to the second service's response and confirm whether the responses are aligned or contradict, and if the latter, then where they contradict and recommend an approach to resolve the conflict. This is particularly necessary for the opencode and vibe cli calls that ARCHER is using to build code with. Note, calls to these 2 CLI services do not need tts responses for the coding and scripting it is providing. that need only be displayed on the canvas 
+
+And on a final note, as we're trying to configure the system for the natural conversation flow, I also want to keep in the forefront of our mind that we still want to stick with a natural and emotive tts model. I don't think that piper is it.

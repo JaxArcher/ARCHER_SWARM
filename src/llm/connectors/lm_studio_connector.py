@@ -1,142 +1,380 @@
+#!/usr/bin/env python3
 """
-LM Studio Connector for ARCHER LLM Integration
-
-Provides OpenAI-compatible API interface to LM Studio running locally.
-Supports Qwen and other models served through LM Studio.
+LM Studio Connector - CPU-based LLM for observer and passive tasks
+Connection: http://lm_studio:1234 or http://localhost:1234
+Models: qwen2.5-7b-instruct (for observer tasks)
 """
 
-import os
+import asyncio
+import aiohttp
 import logging
-from typing import Optional, Dict, Any
-from openai import OpenAI
+from typing import Dict, Any, List, Optional, AsyncIterator
+from dataclasses import dataclass
 
 logger = logging.getLogger(__name__)
 
 
+@dataclass
+class LMStudioConfig:
+    """Configuration for LM Studio"""
+    name: str
+    temperature: float = 0.7
+    max_tokens: int = 2048
+    top_p: float = 0.9
+
+
 class LMStudioConnector:
     """
-    OpenAI-compatible connector for LM Studio local LLM server.
-
-    Supports chat completions and text generation through LM Studio's
-    OpenAI-compatible API endpoint.
+    Connector for LM Studio (OpenAI-compatible API).
+    Used for CPU-based passive tasks (observer, embeddings).
     """
-
+    
     def __init__(
-        self, base_url: str = "http://localhost:1234/v1", api_key: str = "lm-studio"
+        self,
+        base_url: str = "http://localhost:1234",
+        default_model: str = "qwen2.5-7b-instruct"
     ):
-        """
-        Initialize LM Studio connector.
-
-        Args:
-            base_url: LM Studio server URL (default: http://localhost:1234/v1)
-            api_key: API key (LM Studio uses 'lm-studio' as default)
-        """
-        self.base_url = base_url
-        self.api_key = api_key
-        self.client = OpenAI(base_url=base_url, api_key=api_key)
-        self.model_name = os.getenv("LM_STUDIO_MODEL", "qwen")
-
-        logger.info(f"LM Studio connector initialized with base_url: {base_url}")
-
-    def generate(
+        self.base_url = base_url.rstrip('/')
+        self.default_model = default_model
+        self._session: Optional[aiohttp.ClientSession] = None
+        
+        # Performance tracking
+        self._request_count = 0
+        self._total_latency = 0.0
+        self._total_tokens = 0
+        self._errors = 0
+        
+        logger.info(f"LMStudioConnector initialized: {base_url}")
+    
+    async def _get_session(self) -> aiohttp.ClientSession:
+        """Get or create HTTP session"""
+        if self._session is None or self._session.closed:
+            timeout = aiohttp.ClientTimeout(total=120)
+            self._session = aiohttp.ClientSession(timeout=timeout)
+        return self._session
+    
+    async def close(self):
+        """Close HTTP session"""
+        if self._session and not self._session.closed:
+            await self._session.close()
+    
+    async def generate(
         self,
         prompt: str,
         model: Optional[str] = None,
-        max_tokens: int = 1024,
-        temperature: float = 0.7,
-        **kwargs,
-    ) -> str:
+        config: Optional[LMStudioConfig] = None,
+        system: Optional[str] = None
+    ) -> Dict[str, Any]:
         """
-        Generate text using LM Studio.
-
+        Generate response using LM Studio.
+        
         Args:
-            prompt: Input prompt
-            model: Model name (defaults to LM_STUDIO_MODEL env var)
-            max_tokens: Maximum tokens to generate
-            temperature: Sampling temperature
-            **kwargs: Additional OpenAI parameters
-
+            prompt: User prompt
+            model: Model name
+            config: Model configuration
+            system: System prompt
+            
         Returns:
-            Generated text response
+            Response dict
         """
+        model = model or self.default_model
+        config = config or LMStudioConfig(name=model)
+        
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+        
+        payload = {
+            "model": model,
+            "messages": messages,
+            "temperature": config.temperature,
+            "max_tokens": config.max_tokens,
+            "top_p": config.top_p
+        }
+        
         try:
-            model = model or self.model_name
-
-            response = self.client.completions.create(
-                model=model,
-                prompt=prompt,
-                max_tokens=max_tokens,
-                temperature=temperature,
-                **kwargs,
-            )
-
-            return response.choices[0].text.strip()
-
+            session = await self._get_session()
+            
+            async with session.post(
+                f"{self.base_url}/v1/chat/completions",
+                json=payload
+            ) as resp:
+                if resp.status == 200:
+                    data = await resp.json()
+                    choice = data["choices"][0]
+                    
+                    # Update metrics
+                    self._request_count += 1
+                    self._total_latency += data.get("usage", {}).get("total_tokens", 0)
+                    self._total_tokens += data.get("usage", {}).get("total_tokens", 0)
+                    
+                    return {
+                        "response": choice["message"]["content"],
+                        "model": model,
+                        "tokens": data.get("usage", {}).get("total_tokens", 0)
+                    }
+                else:
+                    error = await resp.text()
+                    raise Exception(f"LM Studio error ({resp.status}): {error}")
+        
         except Exception as e:
-            logger.error(f"LM Studio generation failed: {e}")
+            self._errors += 1
+            logger.error(f"LM Studio generation error: {e}")
             raise
-
-    def chat(
+    
+    async def generate_stream(
         self,
-        messages: list,
+        prompt: str,
         model: Optional[str] = None,
-        max_tokens: int = 1024,
-        temperature: float = 0.7,
-        **kwargs,
-    ) -> str:
+        config: Optional[LMStudioConfig] = None,
+        system: Optional[str] = None
+    ) -> AsyncIterator[str]:
+        """
+        Generate streaming response using LM Studio.
+        
+        Args:
+            prompt: User prompt
+            model: Model name
+            config: Model configuration
+            system: System prompt
+            
+        Yields:
+            Token strings as they are generated
+        """
+        model = model or self.default_model
+        config = config or LMStudioConfig(name=model)
+        
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+        
+        payload = {
+            "model": model,
+            "messages": messages,
+            "temperature": config.temperature,
+            "max_tokens": config.max_tokens,
+            "top_p": config.top_p,
+            "stream": True
+        }
+        
+        try:
+            session = await self._get_session()
+            
+            async with session.post(
+                f"{self.base_url}/v1/chat/completions",
+                json=payload
+            ) as resp:
+                if resp.status == 200:
+                    async for line in resp.content:
+                        if line and line.strip():
+                            try:
+                                # Skip data: [DONE] line
+                                if line.strip() == b"data: [DONE]":
+                                    break
+                                
+                                # Parse JSON response
+                                if line.startswith(b"data: "):
+                                    chunk = json.loads(line[6:])  # Remove "data: " prefix
+                                    if chunk.get("choices") and chunk["choices"][0].get("delta").get("content"):
+                                        yield chunk["choices"][0]["delta"]["content"]
+                            except json.JSONDecodeError:
+                                logger.warning(f"Failed to decode chunk: {line}")
+                else:
+                    error = await resp.text()
+                    raise Exception(f"LM Studio streaming error ({resp.status}): {error}")
+        
+        except Exception as e:
+            self._errors += 1
+            logger.error(f"LM Studio streaming error: {e}")
+            raise
+    
+    async def chat(
+        self,
+        messages: List[Dict[str, str]],
+        model: Optional[str] = None,
+        config: Optional[LMStudioConfig] = None
+    ) -> Dict[str, Any]:
         """
         Chat completion using LM Studio.
-
+        
         Args:
             messages: List of message dicts with 'role' and 'content'
             model: Model name
-            max_tokens: Maximum tokens to generate
-            temperature: Sampling temperature
-            **kwargs: Additional parameters
-
+            config: Model configuration
+            
         Returns:
-            Chat response content
+            Response dict
         """
+        model = model or self.default_model
+        config = config or LMStudioConfig(name=model)
+        
+        payload = {
+            "model": model,
+            "messages": messages,
+            "temperature": config.temperature,
+            "max_tokens": config.max_tokens,
+            "top_p": config.top_p
+        }
+        
         try:
-            model = model or self.model_name
-
-            response = self.client.chat.completions.create(
-                model=model,
-                messages=messages,
-                max_tokens=max_tokens,
-                temperature=temperature,
-                **kwargs,
-            )
-
-            return response.choices[0].message.content.strip()
-
+            session = await self._get_session()
+            
+            async with session.post(
+                f"{self.base_url}/v1/chat/completions",
+                json=payload
+            ) as resp:
+                if resp.status == 200:
+                    data = await resp.json()
+                    choice = data["choices"][0]
+                    
+                    # Update metrics
+                    self._request_count += 1
+                    self._total_latency += data.get("usage", {}).get("total_tokens", 0)
+                    self._total_tokens += data.get("usage", {}).get("total_tokens", 0)
+                    
+                    return {
+                        "response": choice["message"]["content"],
+                        "model": model,
+                        "tokens": data.get("usage", {}).get("total_tokens", 0)
+                    }
+                else:
+                    error = await resp.text()
+                    raise Exception(f"LM Studio chat error ({resp.status}): {error}")
+        
         except Exception as e:
-            logger.error(f"LM Studio chat failed: {e}")
+            self._errors += 1
+            logger.error(f"LM Studio chat error: {e}")
             raise
-
-    def list_models(self) -> list:
-        """
-        List available models in LM Studio.
-
-        Returns:
-            List of model names
-        """
+    
+    async def list_models(self) -> List[str]:
+        """Get available models"""
         try:
-            models = self.client.models.list()
-            return [model.id for model in models.data]
+            session = await self._get_session()
+            
+            async with session.get(f"{self.base_url}/v1/models") as resp:
+                if resp.status == 200:
+                    data = await resp.json()
+                    return [m["id"] for m in data.get("data", [])]
+                else:
+                    return []
+        
         except Exception as e:
-            logger.error(f"Failed to list LM Studio models: {e}")
+            logger.error(f"Error listing models: {e}")
             return []
-
+    
+    def get_stats(self) -> Dict[str, Any]:
+        """Get performance statistics"""
+        avg_latency = self._total_latency / self._request_count if self._request_count > 0 else 0
+        avg_tokens_per_sec = self._total_tokens / self._total_latency if self._total_latency > 0 else 0
+        
+        return {
+            "total_requests": self._request_count,
+            "total_tokens": self._total_tokens,
+            "avg_latency": avg_latency,
+            "avg_tokens_per_second": avg_tokens_per_sec,
+            "errors": self._errors,
+            "error_rate": self._errors / self._request_count if self._request_count > 0 else 0
+        }
+    
     def is_available(self) -> bool:
-        """
-        Check if LM Studio server is available.
-
-        Returns:
-            True if server responds, False otherwise
-        """
+        """Check if LM Studio server is available"""
         try:
-            self.list_models()
-            return True
+            models = asyncio.run(self.list_models())
+            return len(models) > 0
         except:
             return False
+
+
+# ============================================================================
+# CONVENIENCE FUNCTIONS
+# ============================================================================
+
+async def create_lm_studio_connector(
+    base_url: str = "http://localhost:1234",
+    default_model: str = "qwen2.5-7b-instruct"
+) -> LMStudioConnector:
+    """
+    Factory function to create LM Studio connector.
+    
+    Args:
+        base_url: LM Studio server URL
+        default_model: Default model
+        
+    Returns:
+        Initialized LMStudioConnector
+    """
+    connector = LMStudioConnector(base_url=base_url, default_model=default_model)
+    
+    # Verify connection
+    models = await connector.list_models()
+    if not models:
+        logger.warning("No models found in LM Studio. You may need to load models.")
+    else:
+        logger.info(f"LM Studio connected. Available models: {models}")
+    
+    return connector
+
+
+# ============================================================================
+# TESTING
+# ============================================================================
+
+if __name__ == "__main__":
+    async def test_lm_studio():
+        """Test LM Studio connector"""
+        
+        print("Testing LM Studio Connector...")
+        
+        # Create connector
+        connector = await create_lm_studio_connector()
+        
+        try:
+            # Test model listing
+            print("\n1. Listing models...")
+            models = await connector.list_models()
+            for model in models:
+                print(f"  - {model}")
+            
+            # Test generation
+            print("\n2. Testing generation...")
+            result = await connector.generate(
+                prompt="What is 2+2? Answer in one word.",
+                model="qwen2.5-7b-instruct"
+            )
+            print(f"  Response: {result['response']}")
+            print(f"  Tokens: {result['tokens']}")
+            
+            # Test streaming
+            print("\n3. Testing streaming...")
+            print("  Response: ", end='')
+            async for token in connector.generate_stream(
+                prompt="Count from 1 to 3",
+                model="qwen2.5-7b-instruct"
+            ):
+                print(token, end='', flush=True)
+            print()
+            
+            # Test chat
+            print("\n4. Testing chat...")
+            messages = [
+                {"role": "user", "content": "Hello!"},
+                {"role": "assistant", "content": "Hi! How can I help?"},
+                {"role": "user", "content": "What's your name?"}
+            ]
+            result = await connector.chat(messages, model="qwen2.5-7b-instruct")
+            print(f"  Response: {result['response']}")
+            
+            # Stats
+            print("\n5. Performance stats:")
+            stats = connector.get_stats()
+            for key, value in stats.items():
+                print(f"  {key}: {value}")
+        
+        finally:
+            await connector.close()
+        
+        print("\nAll tests completed! ✅")
+    
+    asyncio.run(test_lm_studio())

@@ -77,15 +77,17 @@ class SpeechToText:
             raise
 
     def transcribe(
-        self, audio: np.ndarray, language: str = "en", sample_rate: int = 16000
+        self, audio: np.ndarray, language: str = "en", sample_rate: int = 16000,
+        context: Optional[Dict[str, Any]] = None
     ) -> str:
         """
-        Transcribe audio to text.
+        Transcribe audio to text with context awareness.
 
         Args:
             audio: Audio data as numpy array (int16 or float32)
             language: Language code (default: "en")
             sample_rate: Audio sample rate (default: 16000 Hz)
+            context: Additional context for transcription (emotion, posture, etc.)
 
         Returns:
             Transcribed text string
@@ -97,6 +99,12 @@ class SpeechToText:
         if len(audio) == 0:
             logger.warning("Empty audio provided to STT")
             return ""
+
+        # Log context if provided
+        if context:
+            logger.info(f"STT Context: {context}")
+            # Could use context to adjust transcription parameters
+            # For example: adjust VAD sensitivity based on emotion
 
         # Ensure audio is float32 for GPU processing
         if audio.dtype != np.float32:
@@ -113,19 +121,27 @@ class SpeechToText:
             else:
                 audio_float = audio
 
+            # Adjust VAD parameters based on context
+            vad_params = dict(
+                threshold=0.5,
+                min_speech_duration_ms=250,
+                max_speech_duration_s=float("inf"),
+                min_silence_duration_ms=400,
+                speech_pad_ms=400,
+            )
+            
+            # If context suggests high emotion, be more sensitive to speech
+            if context and context.get("emotion", "").lower() in ["angry", "excited", "stressed"]:
+                vad_params["threshold"] = 0.3  # More sensitive
+                vad_params["min_speech_duration_ms"] = 150  # Shorter speech segments
+            
             # Run transcription
             segments, info = self.model.transcribe(
                 audio_float,
                 language=language,
                 beam_size=5,
                 vad_filter=True,  # Use built-in VAD filtering
-                vad_parameters=dict(
-                    threshold=0.5,
-                    min_speech_duration_ms=250,
-                    max_speech_duration_s=float("inf"),
-                    min_silence_duration_ms=400,
-                    speech_pad_ms=400,
-                ),
+                vad_parameters=vad_params,
             )
 
             # Collect all segments into a single string

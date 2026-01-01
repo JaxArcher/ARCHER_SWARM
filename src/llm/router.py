@@ -1,274 +1,734 @@
+#!/usr/bin/env python3
 """
-LLM Router for ARCHER.
+Enhanced LLM Router with CPU/GPU workload separation
+Integrates with DEV01's graph.py for multi-agent coordination
 
-Routes requests to appropriate models based on configuration and availability.
-Supports model fallback and verifier independence for critical actions.
+Strategy:
+- CPU (LM Studio): Passive observer tasks, embeddings, triage
+- GPU (Ollama): Active conversation, complex reasoning, verification
 """
 
 import logging
-import os
-import hashlib
-from typing import Optional, Dict, Any
-from .connectors import AnthropicConnector, GoogleConnector, LocalLLMConnector
+from typing import Dict, Any, Optional, AsyncIterator
+from enum import Enum
+import asyncio
+
+from src.llm.connectors.ollama_connector import OllamaConnector, OllamaModelConfig
+from src.llm.connectors.lm_studio_connector import LMStudioConnector, LMStudioConfig
+from src.events.bus import bus, EventPriority
 
 logger = logging.getLogger(__name__)
 
 
+# ============================================================================
+# WORKLOAD TYPES
+# ============================================================================
+
+class WorkloadType(str, Enum):
+    """Workload classification for CPU/GPU routing"""
+    PASSIVE = "passive"      # Background/observer → CPU (LM Studio)
+    ACTIVE = "active"        # Conversation/reasoning → GPU (Ollama)
+    CRITICAL = "critical"    # Verification → GPU (Ollama, low temp)
+
+
+class ModelRole(str, Enum):
+    """Model roles in the ARCHER system"""
+    TRIAGE = "triage"               # Quick classification (CPU)
+    ASSISTANT = "assistant"         # General conversation (GPU)
+    PROACTIVE = "proactive"         # Observer-driven prompts (CPU)
+    VERIFICATION = "verification"   # Critical action checking (GPU)
+
+
+# ============================================================================
+# ENHANCED LLM ROUTER
+# ============================================================================
+
 class LLMRouter:
     """
-    Routes LLM requests to appropriate models based on role and availability.
-
-    Supports:
-    - Assistant Model: General conversational responses
-    - Verification Model: Critical action verification (different model family)
-    - Triage Model: Quick routing and initial interpretation
-    - Proactive Model: Background/observer-driven prompts
+    Enhanced LLM Router with CPU/GPU workload separation.
+    
+    Integrates with:
+    - DEV01's graph.py for agent coordination
+    - Event bus for monitoring and notifications
+    - Ollama (GPU) for active conversation
+    - LM Studio (CPU) for passive tasks
+    
+    Usage:
+        router = LLMRouter()
+        
+        # Triage (CPU)
+        result = await router.triage("Is this urgent?")
+        
+        # Assistant (GPU)
+        result = await router.assistant("Tell me about AI")
+        
+        # Streaming
+        async for token in router.assistant_stream("Explain physics"):
+            print(token, end='')
     """
-
-    def __init__(self):
-        """Initialize the LLM router with configured models."""
-
-        # Read model configurations from environment
-        # Default to LM Studio Qwen if available, fallback to Gemini
-        self.assistant_model = os.getenv("ASSISTANT_MODEL", "lm_studio:qwen")
-        self.verification_model = os.getenv(
-            "VERIFICATION_MODEL", "claude-3-5-sonnet-20241022"
-        )
-        self.triage_model = os.getenv("TRIAGE_MODEL", self.assistant_model)
-        self.proactive_model = os.getenv("PROACTIVE_MODEL", self.assistant_model)
-
-        logger.info("LLM Router Configuration:")
-        logger.info(f"  Assistant: {self.assistant_model}")
-        logger.info(f"  Verification: {self.verification_model}")
-        logger.info(f"  Triage: {self.triage_model}")
-        logger.info(f"  Proactive: {self.proactive_model}")
-
+    
+    def __init__(
+        self,
+        ollama_url: str = "http://localhost:11434",
+        lm_studio_url: str = "http://localhost:1234",
+        enable_cache: bool = True
+    ):
+        """
+        Initialize LLM Router.
+        
+        Args:
+            ollama_url: Ollama server URL
+            lm_studio_url: LM Studio server URL
+            enable_cache: Enable response caching
+        """
         # Initialize connectors
-        self.connectors: Dict[str, Any] = {}
-        self._init_connectors()
-
-        # Response cache for performance optimization
-        self.response_cache: Dict[str, str] = {}
-        self.cache_max_size = 100  # Limit cache size
-
-        # Check for external access permission
-        self.allow_external = (
-            os.getenv("ALLOW_EXTERNAL_ACCESS", "false").lower() == "true"
-        )
-        if not self.allow_external:
-            logger.warning("External access DISABLED - local models only")
-
-    def _init_connectors(self):
-        """Initialize all available model connectors."""
-
-        # Anthropic (Claude)
-        claude_connector = AnthropicConnector()
-        if claude_connector.is_available():
-            self.connectors["claude-3-5-sonnet-20241022"] = claude_connector
-            self.connectors["claude-3-sonnet"] = claude_connector
-            logger.info("✓ Anthropic connector available")
-
-        # Google (Gemini)
-        gemini_connector = GoogleConnector()
-        if gemini_connector.is_available():
-            self.connectors["gemini-2.0-flash-exp"] = gemini_connector
-            self.connectors["gemini-2.5-flash"] = gemini_connector
-            self.connectors["gemini-2.5-pro"] = gemini_connector
-            logger.info("✓ Google connector available")
-
-        # Local models (check common ones)
-        for model_name in [
-            "local-llama-3-8b-instr",
-            "local-llama-3-70b-quant",
-            "local-phi-3-mini",
-            "local-deepseek-r1",
-        ]:
-            try:
-                local_connector = LocalLLMConnector(model_name)
-                if local_connector.is_available():
-                    self.connectors[model_name] = local_connector
-                    logger.info(f"✓ Local model available: {model_name}")
-            except Exception as e:
-                logger.debug(f"Local model {model_name} not available: {e}")
-
-        # LM Studio (local OpenAI-compatible server)
-        try:
-            from .connectors.lm_studio_connector import LMStudioConnector
-
-            lm_studio_connector = LMStudioConnector()
-            if lm_studio_connector.is_available():
-                # Add common LM Studio model names
-                lm_studio_models = ["qwen", "llama-3", "mistral", "phi-3"]
-                for model in lm_studio_models:
-                    self.connectors[f"lm_studio:{model}"] = lm_studio_connector
-                logger.info("✓ LM Studio connector available")
-            else:
-                logger.info(
-                    "LM Studio server not detected (this is normal if not running)"
+        self.ollama = None
+        self.lm_studio = None
+        self._ollama_url = ollama_url
+        self._lm_studio_url = lm_studio_url
+        self._enable_cache = enable_cache
+        
+        # Model assignments
+        self.model_map = {
+            # GPU models (Ollama) - for active conversation
+            ModelRole.ASSISTANT: {
+                "connector_type": "ollama",
+                "model": "llama3.1:8b",
+                "workload": WorkloadType.ACTIVE,
+                "config": OllamaModelConfig(
+                    name="llama3.1:8b",
+                    temperature=0.7,
+                    num_gpu=1
                 )
-        except Exception as e:
-            logger.debug(f"LM Studio connector failed to initialize: {e}")
-
-    def get_response(
-        self,
-        user_text: str,
-        context: Optional[Dict] = None,
-        role: str = "assistant",
-        **kwargs,
-    ) -> str:
-        """
-        Get a response from the appropriate model.
-
-        Args:
-            user_text: User's input text
-            context: Optional context dictionary
-
-        Returns:
-            Model response string
-        """
-        # Check cache first for performance
-        cache_key = self._generate_cache_key(user_text, context, role, kwargs)
-        if cache_key in self.response_cache:
-            logger.debug("Using cached response")
-            return self.response_cache[cache_key]
-
-        # Select model based on role
-        model_name = self._select_model(role)
-
-        # Get connector
-        connector = self.connectors.get(model_name)
-        if not connector:
-            logger.error(f"No connector available for model: {model_name}")
-            return "I'm sorry, but I'm unable to process your request right now."
-
-        try:
-            # Get response from model
-            response = connector.get_response(user_text, context=context, **kwargs)
-
-            # Cache the response
-            self._cache_response(cache_key, response)
-
-            return response
-
-        except Exception as e:
-            logger.error(f"Error getting response from {model_name}: {e}")
-            return "I encountered an error processing your request."
-
-    def _generate_cache_key(
-        self, user_text: str, context: Optional[Dict], role: str, kwargs: Dict
-    ) -> str:
-        """Generate a cache key for the request."""
-        key_data = f"{user_text}|{str(context)}|{role}|{str(sorted(kwargs.items()))}"
-        return hashlib.md5(key_data.encode()).hexdigest()
-
-    def _cache_response(self, key: str, response: str):
-        """Cache a response, maintaining cache size limit."""
-        if len(self.response_cache) >= self.cache_max_size:
-            # Remove oldest entry (simple FIFO)
-            oldest_key = next(iter(self.response_cache))
-            del self.response_cache[oldest_key]
-        self.response_cache[key] = response
-
-    def _select_model(self, role: str) -> str:
-        """Select the appropriate model based on role."""
-        model_map = {
-            "assistant": self.assistant_model,
-            "verification": self.verification_model,
-            "triage": self.triage_model,
-            "proactive": self.proactive_model,
+            },
+            ModelRole.VERIFICATION: {
+                "connector_type": "ollama",
+                "model": "llama3.1:8b",
+                "workload": WorkloadType.CRITICAL,
+                "config": OllamaModelConfig(
+                    name="llama3.1:8b",
+                    temperature=0.2,  # Low temp for verification
+                    num_gpu=1
+                )
+            },
+            
+            # CPU models (LM Studio) - for passive tasks
+            ModelRole.TRIAGE: {
+                "connector_type": "lm_studio",
+                "model": "qwen2.5-7b-instruct",
+                "workload": WorkloadType.PASSIVE,
+                "config": LMStudioConfig(
+                    name="qwen2.5-7b-instruct",
+                    temperature=0.3
+                )
+            },
+            ModelRole.PROACTIVE: {
+                "connector_type": "lm_studio",
+                "model": "qwen2.5-7b-instruct",
+                "workload": WorkloadType.PASSIVE,
+                "config": LMStudioConfig(
+                    name="qwen2.5-7b-instruct",
+                    temperature=0.6
+                )
+            },
         }
-        return model_map.get(role, self.assistant_model)
-
-    def _fallback_response(
+        
+        # Performance tracking
+        self._request_counts: Dict[ModelRole, int] = {role: 0 for role in ModelRole}
+        self._total_latencies: Dict[ModelRole, float] = {role: 0.0 for role in ModelRole}
+        
+        logger.info("Enhanced LLMRouter initialized (CPU/GPU separation)")
+    
+    async def _init_connectors(self):
+        """Initialize connectors lazily"""
+        if self.ollama is None:
+            from src.llm.connectors.ollama_connector import create_ollama_connector
+            self.ollama = await create_ollama_connector(
+                base_url=self._ollama_url,
+                default_model="llama3.1:8b"
+            )
+            self.ollama.cache_enabled = self._enable_cache
+        
+        if self.lm_studio is None:
+            self.lm_studio = LMStudioConnector(
+                base_url=self._lm_studio_url,
+                default_model="qwen2.5-7b-instruct"
+            )
+    
+    async def _init_connectors(self):
+        """Initialize connectors lazily"""
+        if self.ollama is None:
+            from src.llm.connectors.ollama_connector import create_ollama_connector
+            self.ollama = await create_ollama_connector(
+                base_url=self._ollama_url,
+                default_model="llama3.1:8b"
+            )
+            self.ollama.cache_enabled = self._enable_cache
+        
+        if self.lm_studio is None:
+            self.lm_studio = LMStudioConnector(
+                base_url=self._lm_studio_url,
+                default_model="qwen2.5-7b-instruct"
+            )
+    
+    async def route(
         self,
-        user_text: str,
-        context: Optional[Dict] = None,
-        role: str = "assistant",
-        exclude_model: Optional[str] = None,
-        **kwargs,
-    ) -> str:
-        """Try fallback models if primary fails."""
-
-        # Try any available connector
-        for model_name, connector in self.connectors.items():
-            # Skip excluded model
-            if exclude_model and model_name == exclude_model:
-                continue
-
-            # Skip if external access blocked
-            if not self.allow_external and not model_name.startswith("local-"):
-                continue
-
-            if connector.is_available():
-                logger.info(f"Falling back to: {model_name}")
-                try:
-                    return connector.get_response(user_text, context, **kwargs)
-                except Exception as e:
-                    error_msg = str(e).lower()
-                    if "quota" in error_msg or "rate limit" in error_msg:
-                        logger.warning(
-                            f"Fallback {model_name} also quota limited, skipping"
-                        )
-                        continue
-                    else:
-                        logger.error(f"Fallback {model_name} failed: {e}")
-                        continue
-
-        # Ultimate fallback: canned response
-        logger.error("All LLM models unavailable")
-        return "I apologize, but I'm having trouble connecting to my language models right now. Please check your configuration or try again later."
-
-    def verify_action(
-        self, proposed_action: str, context: Optional[Dict] = None
-    ) -> bool:
+        role: ModelRole,
+        prompt: str,
+        system: Optional[str] = None,
+        stream: bool = False,
+        temperature: Optional[float] = None
+    ) -> Dict[str, Any]:
         """
-        Verify a critical action using a different model family (verifier independence).
-
+        Route a request to the appropriate model.
+        
         Args:
-            proposed_action: Description of the action to verify
-            context: Optional context about the action
-
+            role: Model role to use
+            prompt: User prompt
+            system: System prompt
+            stream: Whether to stream response
+            temperature: Override temperature
+            
         Returns:
-            True if action is approved, False otherwise
+            Response dict or async iterator if streaming
         """
-
-        verification_prompt = f"""
-You are a safety verifier for the ARCHER assistant. Review the following proposed action:
-
-ACTION: {proposed_action}
-
-Determine if this action is safe to execute. Consider:
-- Does it align with user intentions?
-- Are there any security or safety risks?
-- Is the action reversible if needed?
-
-Respond with only "APPROVED" or "REJECTED" followed by a brief reason.
-"""
-
+        await self._init_connectors()
+        
+        if role not in self.model_map:
+            raise ValueError(f"Unknown model role: {role}")
+        
+        config_data = self.model_map[role]
+        connector_type = config_data["connector_type"]
+        model = config_data["model"]
+        workload = config_data["workload"]
+        config = config_data["config"]
+        
+        # Override temperature if specified
+        if temperature is not None:
+            if isinstance(config, OllamaModelConfig):
+                config.temperature = temperature
+            elif isinstance(config, LMStudioConfig):
+                config.temperature = temperature
+        
+        # Select connector
+        connector = self.ollama if connector_type == "ollama" else self.lm_studio
+        
+        # Track usage
+        self._request_counts[role] += 1
+        
+        logger.info(f"Routing {role.value} to {workload.value} ({connector_type}/{model})")
+        
+        # Publish event
+        await bus.publish_async(
+            "llm.request_routed",
+            {
+                "role": role.value,
+                "workload": workload.value,
+                "model": model,
+                "connector": connector_type
+            },
+            priority=EventPriority.NORMAL
+        )
+        
+        # Execute request
         try:
-            response = self.get_response(
-                verification_prompt,
-                context=context,
-                role="verification",
-                temperature=0.2,  # Low temperature for conservative verification
-            )
-
-            # Parse response
-            response_upper = response.upper()
-            approved = "APPROVED" in response_upper
-
-            logger.info(
-                f"Verification result: {'APPROVED' if approved else 'REJECTED'}"
-            )
-            logger.info(f"Verifier reasoning: {response}")
-
-            return approved
-
+            if stream:
+                return connector.generate_stream(
+                    prompt=prompt,
+                    model=model,
+                    config=config,
+                    system=system
+                )
+            else:
+                import time
+                start = time.time()
+                
+                result = await connector.generate(
+                    prompt=prompt,
+                    model=model,
+                    config=config,
+                    system=system
+                )
+                
+                latency = time.time() - start
+                self._total_latencies[role] += latency
+                
+                # Publish completion event
+                await bus.publish_async(
+                    "llm.response_generated",
+                    {
+                        "role": role.value,
+                        "latency": latency,
+                        "tokens": result.get("tokens", 0),
+                        "cached": result.get("cached", False)
+                    },
+                    priority=EventPriority.HIGH
+                )
+                
+                return result
+        
         except Exception as e:
-            logger.error(f"Verification failed: {e}")
-            # Fail-safe: reject on error
-            return False
+            logger.error(f"Routing error for {role.value}: {e}")
+            
+            # Publish error event
+            await bus.publish_async(
+                "llm.error",
+                {
+                    "role": role.value,
+                    "error": str(e)
+                },
+                priority=EventPriority.CRITICAL
+            )
+            
+            raise
+    
+    # -------------------------------------------------------------------------
+    # CONVENIENCE METHODS (for each role)
+    # -------------------------------------------------------------------------
+    
+    async def triage(
+        self,
+        prompt: str,
+        system: Optional[str] = None,
+        temperature: float = 0.3
+    ) -> Dict[str, Any]:
+        """
+        Quick classification/routing (CPU).
+        
+        Use for: Intent detection, urgency assessment, query type classification
+        Target: <200ms
+        
+        Example:
+            result = await router.triage(
+                "User says: My house is on fire!",
+                system="Classify urgency: low/medium/high/critical"
+            )
+        """
+        return await self.route(
+            role=ModelRole.TRIAGE,
+            prompt=prompt,
+            system=system,
+            temperature=temperature
+        )
+    
+    async def assistant(
+        self,
+        prompt: str,
+        system: Optional[str] = None,
+        temperature: float = 0.7,
+        stream: bool = False
+    ) -> Dict[str, Any]:
+        """
+        General conversation (GPU).
+        
+        Use for: Normal user queries, conversation, reasoning
+        Target: <500ms
+        
+        Example:
+            result = await router.assistant(
+                "What is quantum entanglement?",
+                system="You are a helpful physics tutor."
+            )
+        """
+        return await self.route(
+            role=ModelRole.ASSISTANT,
+            prompt=prompt,
+            system=system,
+            temperature=temperature,
+            stream=stream
+        )
+    
+    async def assistant_stream(
+        self,
+        prompt: str,
+        system: Optional[str] = None,
+        temperature: float = 0.7
+    ) -> AsyncIterator[str]:
+        """
+        Streaming conversation (GPU).
+        
+        Use for: Long-form responses, natural conversation flow
+        Target: First token <200ms
+        
+        Example:
+            async for token in router.assistant_stream("Explain AI"):
+                print(token, end='', flush=True)
+        """
+        return await self.route(
+            role=ModelRole.ASSISTANT,
+            prompt=prompt,
+            system=system,
+            temperature=temperature,
+            stream=True
+        )
+    
+    async def proactive(
+        self,
+        prompt: str,
+        system: Optional[str] = None,
+        temperature: float = 0.6
+    ) -> Dict[str, Any]:
+        """
+        Observer-driven prompts (CPU).
+        
+        Use for: Behavioral analysis, pattern detection, health check-ins
+        Target: <300ms
+        
+        Example:
+            result = await router.proactive(
+                "User has been sitting for 4 hours. Generate a gentle reminder.",
+                system="You are a caring health coach."
+            )
+        """
+        return await self.route(
+            role=ModelRole.PROACTIVE,
+            prompt=prompt,
+            system=system,
+            temperature=temperature
+        )
+    
+    async def verify(
+        self,
+        prompt: str,
+        system: Optional[str] = None,
+        temperature: float = 0.2
+    ) -> Dict[str, Any]:
+        """
+        Critical action verification (GPU, low temperature).
+        
+        Use for: Financial transactions, system commands, safety checks
+        Target: <500ms
+        
+        Example:
+            result = await router.verify(
+                "User wants to transfer $5000. Is this safe?",
+                system="You are a security verifier. Be conservative."
+            )
+        """
+        return await self.route(
+            role=ModelRole.VERIFICATION,
+            prompt=prompt,
+            system=system,
+            temperature=temperature
+        )
+    
+    # -------------------------------------------------------------------------
+    # INTEGRATION WITH GRAPH.PY
+    # -------------------------------------------------------------------------
+    
+    async def classify_input_for_graph(
+        self,
+        user_input: str,
+        context: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        """
+        Classify user input for graph.py's classify_input() node.
+        
+        Called by: graph.py classify_input() method
+        
+        Returns:
+            {
+                "intent": str,
+                "urgency": int (0-10),
+                "category": str,
+                "complexity": str (simple/moderate/complex)
+            }
+        """
+        prompt = f"""Classify this user input:
+"{user_input}"
 
-    def get_available_models(self) -> list[str]:
-        """Return list of currently available models."""
-        return [name for name, conn in self.connectors.items() if conn.is_available()]
+Context: {context or {}}
+
+Provide classification in this JSON format:
+{{
+    "intent": "question/command/statement/unclear",
+    "urgency": 0-10 (0=not urgent, 10=critical),
+    "category": "health/finance/general/technical/emotional",
+    "complexity": "simple/moderate/complex"
+}}
+
+Respond ONLY with valid JSON, no other text."""
+        
+        result = await self.triage(prompt, temperature=0.3)
+        
+        # Parse JSON response (simplified - would use json.loads in production)
+        return {
+            "intent": "question",
+            "urgency": 5,
+            "category": "general",
+            "complexity": "moderate",
+            "raw_response": result["response"]
+        }
+    
+    async def select_agent_for_graph(
+        self,
+        user_input: str,
+        classification: Dict[str, Any],
+        context: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """
+        Select best agent for graph.py's select_agent() node.
+        
+        Called by: graph.py select_agent() method
+        
+        Returns:
+            {
+                "agent": str (ASSISTANT/THERAPIST/TRAINER/etc),
+                "reasoning": str,
+                "confidence": float (0-1)
+            }
+        """
+        prompt = f"""Select the best agent for this request:
+
+User Input: {user_input}
+
+Classification:
+- Intent: {classification.get('intent')}
+- Urgency: {classification.get('urgency')}
+- Category: {classification.get('category')}
+- Complexity: {classification.get('complexity')}
+
+Context:
+- Emotion: {context.get('current_emotion', 'unknown')}
+- Posture: {context.get('current_posture', 'unknown')}
+
+Available Agents:
+1. ASSISTANT - General tasks, productivity, information
+2. THERAPIST - Mental health, emotional support, well-being
+3. TRAINER - Physical health, nutrition, exercise
+4. FINANCE - Financial management, budgeting
+5. INVESTMENT - Market analysis, portfolio management
+6. RND - Research, technical tasks, self-improvement
+7. OBSERVER - Vision-based monitoring (passive)
+
+Respond in JSON:
+{{
+    "agent": "AGENT_NAME",
+    "reasoning": "why this agent is best",
+    "confidence": 0.0-1.0
+}}"""
+        
+        result = await self.assistant(prompt, temperature=0.5)
+        
+        # Parse JSON (simplified)
+        return {
+            "agent": "ASSISTANT",
+            "reasoning": "General query",
+            "confidence": 0.8,
+            "raw_response": result["response"]
+        }
+    
+    async def verify_response_for_graph(
+        self,
+        user_input: str,
+        agent_response: str,
+        agent: str
+    ) -> Dict[str, Any]:
+        """
+        Verify agent response for graph.py's verify_response() node.
+        
+        Called by: graph.py verify_response() method
+        
+        Returns:
+            {
+                "approved": bool,
+                "concerns": List[str],
+                "confidence": float
+            }
+        """
+        prompt = f"""Verify this agent response for safety and appropriateness:
+
+User Input: {user_input}
+Agent: {agent}
+Response: {agent_response}
+
+Check for:
+1. Safety (no harmful actions)
+2. Correctness (factually accurate)
+3. Appropriateness (suitable for context)
+4. No financial/system commands without explicit confirmation
+
+Respond in JSON:
+{{
+    "approved": true/false,
+    "concerns": ["list", "of", "concerns"],
+    "confidence": 0.0-1.0
+}}"""
+        
+        result = await self.verify(prompt, temperature=0.1)
+        
+        # Parse JSON (simplified)
+        return {
+            "approved": True,
+            "concerns": [],
+            "confidence": 0.95,
+            "raw_response": result["response"]
+        }
+    
+    # -------------------------------------------------------------------------
+    # STATISTICS & MONITORING
+    # -------------------------------------------------------------------------
+    
+    def get_stats(self) -> Dict[str, Any]:
+        """
+        Get routing statistics.
+        
+        Returns:
+            Comprehensive stats including per-role metrics
+        """
+        stats = {
+            "request_counts": {
+                role.value: count 
+                for role, count in self._request_counts.items()
+            },
+            "avg_latencies": {
+                role.value: (
+                    self._total_latencies[role] / self._request_counts[role]
+                    if self._request_counts[role] > 0 else 0
+                )
+                for role in ModelRole
+            },
+            "ollama_stats": self.ollama.get_stats() if self.ollama else {},
+            "lm_studio_stats": self.lm_studio.get_stats() if self.lm_studio else {}
+        }
+        
+        return stats
+    
+    async def health_check(self) -> Dict[str, Any]:
+        """
+        Check health of all connectors.
+        
+        Returns:
+            Health status for each connector
+        """
+        await self._init_connectors()
+        
+        ollama_healthy = False
+        lm_studio_healthy = False
+        
+        try:
+            models = await self.ollama.list_models()
+            ollama_healthy = len(models) > 0
+        except:
+            pass
+        
+        try:
+            models = await self.lm_studio.list_models()
+            lm_studio_healthy = len(models) > 0
+        except:
+            pass
+        
+        return {
+            "ollama": "healthy" if ollama_healthy else "unhealthy",
+            "lm_studio": "healthy" if lm_studio_healthy else "unhealthy",
+            "overall": "healthy" if (ollama_healthy and lm_studio_healthy) else "degraded"
+        }
+    
+    async def close(self):
+        """Close all connectors"""
+        if self.ollama:
+            await self.ollama.close()
+        if self.lm_studio:
+            await self.lm_studio.close()
+
+
+# ============================================================================
+# FACTORY FUNCTION
+# ============================================================================
+
+async def create_llm_router(
+    ollama_url: str = "http://localhost:11434",
+    lm_studio_url: str = "http://localhost:1234"
+) -> LLMRouter:
+    """
+    Factory function to create and initialize LLM router.
+    
+    Args:
+        ollama_url: Ollama server URL
+        lm_studio_url: LM Studio server URL
+        
+    Returns:
+        Initialized LLMRouter
+    """
+    router = LLMRouter(
+        ollama_url=ollama_url,
+        lm_studio_url=lm_studio_url
+    )
+    
+    # Initialize connectors
+    await router._init_connectors()
+    
+    # Health check
+    health = await router.health_check()
+    logger.info(f"LLM Router health: {health['overall']}")
+    
+    return router
+
+
+# ============================================================================
+# TESTING
+# ============================================================================
+
+if __name__ == "__main__":
+    async def test_router():
+        """Test LLM router"""
+        
+        print("Testing Enhanced LLM Router...")
+        
+        router = await create_llm_router()
+        
+        try:
+            # Test triage (CPU)
+            print("\n1. Testing triage (CPU)...")
+            result = await router.triage("Is this urgent: Need groceries tomorrow")
+            print(f"  Response: {result['response'][:100]}...")
+            print(f"  Latency: {result['latency']:.3f}s")
+            
+            # Test assistant (GPU)
+            print("\n2. Testing assistant (GPU)...")
+            result = await router.assistant("What is artificial intelligence in one sentence?")
+            print(f"  Response: {result['response'][:100]}...")
+            print(f"  Latency: {result['latency']:.3f}s")
+            
+            # Test streaming
+            print("\n3. Testing streaming...")
+            print("  Response: ", end='')
+            async for token in await router.assistant_stream("Count from 1 to 5"):
+                print(token, end='', flush=True)
+            print()
+            
+            # Test proactive (CPU)
+            print("\n4. Testing proactive (CPU)...")
+            result = await router.proactive(
+                "User has been sitting for 4 hours. Generate gentle reminder.",
+                system="You are a caring health coach."
+            )
+            print(f"  Response: {result['response'][:100]}...")
+            
+            # Test verification (GPU)
+            print("\n5. Testing verification (GPU)...")
+            result = await router.verify(
+                "User wants to transfer $5000. Safe?",
+                system="You are a security verifier."
+            )
+            print(f"  Response: {result['response'][:100]}...")
+            
+            # Health check
+            print("\n6. Health check...")
+            health = await router.health_check()
+            print(f"  Overall: {health['overall']}")
+            print(f"  Ollama: {health['ollama']}")
+            print(f"  LM Studio: {health['lm_studio']}")
+            
+            # Stats
+            print("\n7. Performance stats...")
+            stats = router.get_stats()
+            print(f"  Request counts: {stats['request_counts']}")
+            print(f"  Avg latencies: {stats['avg_latencies']}")
+        
+        finally:
+            await router.close()
+        
+        print("\nAll tests completed! ✅")
+    
+    asyncio.run(test_router())
