@@ -1,8 +1,72 @@
-# ARCHER Agent Personalities Module 02
+# ARCHER Backend - LLM Integration & Agent Personalities Module 02
 
-## Overview
+## 🚀 ARCHER Backend (NEW - LLM Integration)
+
+### Quick Start
+
+**Start the backend:**
+```bash
+cd backend
+uvicorn main:app --host 0.0.0.0 --port 8002
+```
+
+**Test with curl:**
+```bash
+# Basic conversation
+curl -X POST http://localhost:8002/agent/invoke \
+  -H "Content-Type: application/json" \
+  -d '{"messages": [{"role": "user", "content": "What is the capital of France?"}]}'
+
+# PC control intent
+curl -X POST http://localhost:8002/agent/invoke \
+  -H "Content-Type: application/json" \
+  -d '{"messages": [{"role": "user", "content": "Open YouTube"}]}'
+```
+
+### Configuration
+
+Edit `.env` file for LLM settings:
+```bash
+# Ollama (GPU) - Primary
+OLLAMA_URL=http://localhost:11434
+OLLAMA_MODEL=llama3:8b
+
+# LM Studio (CPU) - Fallback
+LMSTUDIO_URL=http://localhost:1234/v1
+LMSTUDIO_MODEL=llama-3.2-1b-instruct
+```
+
+### Key Features
+
+- ✅ **Ollama (GPU) primary** - Fast conversation responses
+- ✅ **LM Studio (CPU) fallback** - Automatic fallback when Ollama unavailable
+- ✅ **PC control intent detection** - Open URLs, launch apps, control volume
+- ✅ **GUI compatible** - Returns `{final_response, control_plan}` format
+- ✅ **Health monitoring** - `/health` endpoint for status checks
+
+### Endpoints
+
+**POST /agent/invoke** - Main conversation endpoint
+**GET /health** - Health check endpoint
+**GET /** - Root status endpoint
+
+### Testing
+
+```bash
+# Run demo
+python3 demo_backend.py
+
+# Run integration tests
+python3 test_integration.py
+python3 test_agent_invoke.py
+```
+
+## 🎯 Agent Personalities Module 02
+
+### Overview
 
 This module implements 5 distinct agent personalities for the ARCHER SWARM system as specified in the development plan (Sheet 4 & Sheet 6).
+=======
 
 ## Components
 
