@@ -67,11 +67,11 @@ class TTSConfig:
 
 
 class TTSManager:
-    """TTS Manager with F5-TTS as primary."""
+    """TTS Manager with Chatterbox as primary (Docker-based)."""
     
     def __init__(self):
         self.config = TTSConfig()
-        self.current_engine = TTSEngine.CHATTERBOX  # F5-TTS as primary
+        self.current_engine = TTSEngine.CHATTERBOX  # Chatterbox as primary
         self._engine_instances = {}
         self._lock = threading.Lock()
         
@@ -205,44 +205,81 @@ class TTSManager:
             logger.error(f"Coqui TTS failed: {e}")
             return False
     
-    
     def _speak_chatterbox(self, text: str, voice: Optional[str] = None) -> bool:
         """Speak using Chatterbox TTS via Docker container."""
         try:
+            logger.info(f"🎤 _speak_chatterbox called with text: '{text[:50]}...'")
             import requests
+            
+            logger.info("📡 Sending request to Chatterbox...")
             response = requests.post(
                 'http://localhost:5500/tts',
                 json={'text': text},
                 timeout=120
             )
+            
+            logger.info(f"📥 Chatterbox response: {response.status_code}")
+            
             if response.status_code == 200:
-                logger.info("? Chatterbox TTS synthesis completed")
-                # Play the audio
+                logger.info("✅ Chatterbox TTS synthesis completed")
+                
+                # Play the audio in a separate thread to avoid blocking GUI
                 import tempfile, os
                 with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
                     f.write(response.content)
                     temp_path = f.name
-                import sounddevice as sd
-                import soundfile as sf
-                data, fs = sf.read(temp_path)
-                sd.play(data, fs)
-                sd.wait()
+                
+                logger.info(f"💾 Audio saved to: {temp_path} ({len(response.content)} bytes)")
+                
+                # Play audio in background thread
+                def play_audio():
+                    logger.info(f"🎵 play_audio thread started, temp_path: {temp_path}")
+                    try:
+                        import sounddevice as sd
+                        import soundfile as sf
+                        logger.info("📦 Importing sounddevice and soundfile successful")
+                        
+                        data, fs = sf.read(temp_path)
+                        logger.info(f"📖 Audio file read: {len(data)} samples at {fs}Hz")
+                        
+                        sd.play(data, fs)
+                        logger.info("▶️ Audio playback started")
+                        
+                        sd.wait()  # Wait in background thread, not main GUI thread
+                        logger.info("✅ Audio playback completed")
+                    except Exception as playback_error:
+                        logger.error(f"❌ Audio playback failed: {playback_error}", exc_info=True)
+                    finally:
+                        # Clean up temp file after playback
+                        try:
+                            os.unlink(temp_path)
+                            logger.info(f"🗑️ Temp file deleted: {temp_path}")
+                        except Exception as e:
+                            logger.error(f"Failed to delete temp file: {e}")
+                
+                # Start playback in background thread
+                logger.info("🚀 Starting audio playback thread...")
+                audio_thread = threading.Thread(target=play_audio, daemon=True)
+                audio_thread.start()
+                logger.info(f"🧵 Thread started: {audio_thread.name}, alive: {audio_thread.is_alive()}")
+                    
                 return True
             else:
                 logger.error(f"Chatterbox returned status {response.status_code}")
                 return False
         except Exception as e:
-            logger.error(f"Chatterbox TTS failed: {e}")
+            logger.error(f"Chatterbox TTS failed: {e}", exc_info=True)
             return False
 
     def get_engine_info(self) -> Dict[str, Any]:
         """Get engine information."""
         return {
             "current_engine": self.current_engine.value,
-            "f5_tts_available": True,  # F5-TTS is primary
-            "coqui_tts_available": False,
-            "index_tts_available": False,  # IndexTTS disabled
-            "available_engines": ["f5", "coqui"],
+            "chatterbox_tts_available": True,  # Primary Docker-based
+            "coqui_tts_available": True,      # Fallback available
+            "f5_tts_available": False,        # Temporarily disabled due to conflicts
+            "index_tts_available": True,      # Available via Docker
+            "available_engines": ["chatterbox", "coqui", "index_tts"],
         }
     
     def switch_engine(self, engine: TTSEngine) -> bool:
@@ -261,10 +298,3 @@ def get_tts_manager() -> TTSManager:
     if _tts_manager is None:
         _tts_manager = TTSManager()
     return _tts_manager
-
-
-
-
-
-
-

@@ -1,0 +1,31 @@
+# ARCHER Minimal Requirements - Core + GUI + LLM
+# This file contains only the essential dependencies needed for ARCHER to launch
+# with GUI-LLM integration. Additional components can be added incrementally.
+
+# ===== CORE SYSTEM =====
+python-dotenv>=1.0.0        # Environment variables
+colorama>=0.4.6           # Colored terminal output
+psutil>=5.9.0             # System performance monitoring
+
+# ===== LLM INTEGRATION (Primary Focus) =====
+httpx>=0.25.0             # Async HTTP client for Ollama/LM Studio
+fastapi>=0.104.0          # FastAPI for backend API
+uvicorn>=0.24.0           # ASGI server for FastAPI
+
+# ===== GUI SYSTEM =====
+PyQt6==6.5.0               # Desktop GUI framework
+
+# ===== VOICE PROCESSING (Minimal) =====
+sounddevice>=0.4.6        # Audio I/O
+numpy>=1.24.0             # Numerical computing
+
+# ===== ML CORE (Minimal) =====
+torch>=2.0.0              # PyTorch for ML
+speechbrain>=0.5.16       # Speech processing
+
+# ===== TESTING =====
+pytest>=7.4.0             # Testing framework
+pytest-asyncio>=0.21.0    # Async testing
+
+# Note: torchaudio will be installed automatically with torch
+# Note: Vision system dependencies are intentionally excluded to avoid conflicts

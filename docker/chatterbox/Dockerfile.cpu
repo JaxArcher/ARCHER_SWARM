@@ -1,0 +1,11 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y build-essential git && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir chatterbox-tts flask
+
+COPY docker/chatterbox/server_cpu.py server.py
+
+EXPOSE 5500
+CMD ["python", "server.py"]

@@ -31,19 +31,46 @@ except ImportError:
     logging.warning("torchaudio not available, compatibility fix not applied")
 
 # Initialize response handler early
-import src.response_handler
+from src.response_handler import ResponseHandler
 
 from src.voice.voice_pipeline import VoicePipeline
-from src.vision.observer import Observer
+
+# Define logger for optional imports
+logger = logging.getLogger(__name__)
+
+# Optional vision import (only if enabled)
+try:
+    from src.vision.observer import Observer
+    logger.info("Vision observer available")
+except ImportError as e:
+    Observer = None
+    logger.info(f"Vision observer disabled: {e}")
+
 from src.memory.semantic_memory import SemanticMemory
 from src.llm.router import LLMRouter
 from src.agents import TherapistAgent, TrainerAgent, ProfileLearner
-from src.agents.stock_expert import StockExpertAgent
 from src.agents.rnd_agent import RNDAgent
 from src.agents.assistant import AssistantAgent
 from src.agents.investment_markets_agent import InvestmentMarketsAgent
 from src.agents.personality_engine import PersonalityEngine
+
+# Optional agents that require pandas/other heavy dependencies
+try:
+    from src.agents.stock_expert import StockExpertAgent
+    logger.info("Stock expert available")
+except ImportError as e:
+    StockExpertAgent = None
+    logger.info(f"Stock expert disabled: {e}")
+
+try:
+    from src.agents.investment_markets_agent import InvestmentMarketsAgent
+    logger.info("Investment markets agent available")
+except ImportError as e:
+    InvestmentMarketsAgent = None
+    logger.info(f"Investment markets agent disabled: {e}")
 from src.events.bus import bus
+from src.monitoring.gpu_monitor import GPUMonitor
+from src.monitoring.system_monitor import SystemMonitor
 
 
 class PIIRedactionFilter(logging.Filter):
@@ -161,10 +188,23 @@ def main():
         profile_learner = ProfileLearner(memory)
         therapist = TherapistAgent(llm, memory)
         trainer = TrainerAgent(llm, memory)
-        stock_expert = StockExpertAgent(llm, memory)
+        
+        # Stock expert is optional
+        if StockExpertAgent is not None:
+            stock_expert = StockExpertAgent(llm, memory)
+        else:
+            stock_expert = None
+            logger.info("Stock expert not available (missing dependencies)")
+        
         rnd_agent = RNDAgent(llm, memory)
         assistant = AssistantAgent(llm, memory)
-        investment_agent = InvestmentMarketsAgent(llm, memory)
+        
+        # Investment markets agent is optional
+        if InvestmentMarketsAgent is not None:
+            investment_agent = InvestmentMarketsAgent(llm, memory)
+        else:
+            investment_agent = None
+            logger.info("Investment markets agent not available (missing dependencies)")
         
         # Personality Engine
         personality_engine = PersonalityEngine()
@@ -175,8 +215,10 @@ def main():
         logger.info("✓ Agents initialized")
 
         # Start background monitoring for agents that need it
-        stock_expert.start_monitoring()
-        investment_agent.start_monitoring()
+        if stock_expert is not None:
+            stock_expert.start_monitoring()
+        if investment_agent is not None:
+            investment_agent.start_monitoring()
 
         # Subscribe agents to events
         bus.subscribe(
@@ -246,6 +288,14 @@ def main():
         pipeline_thread.start()
         logger.info("VoicePipeline started in background thread")
 
+        # Start monitoring systems (as recommended in containerization plan)
+        try:
+            from src.monitoring import start_monitoring
+            gpu_monitor, system_monitor = start_monitoring()
+            logger.info("Monitoring systems started")
+        except Exception as e:
+            logger.warning(f"Monitoring systems failed to start: {e}")
+
         # Launch GUI if enabled
         gui_enabled = os.getenv("ENABLE_GUI", "true").lower() == "true"
         if gui_enabled:
@@ -275,11 +325,21 @@ def main():
 
                 app.setFont(QFont("Arial", 10))  # Use system font as fallback
 
+                # Initialize response handler for GUI-LLM integration
+                response_handler_instance = ResponseHandler()
+                logger.info("Response handler initialized for GUI-LLM integration")
+
                 # Create and show main window
                 main_window = ARCHERGUI()
                 print("GUI created successfully")
                 main_window.show()
                 print("GUI shown")
+
+                # Connect GUI signal to event system (GUI-LLM Integration)
+                main_window.user_input_submitted.connect(
+                    lambda text: bus.publish("user.input", {"text": text})
+                )
+                logger.info("Connected GUI signals to ARCHER event bus")
 
                 logger.info("GUI launched successfully")
                 logger.info("ARCHER is now running with full voice and GUI interface")

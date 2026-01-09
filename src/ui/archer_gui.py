@@ -249,19 +249,14 @@ class ARCHERGUI(QMainWindow):
         # Create orb animation widget
         self.orb_animation = OrbAnimation()
         
-        # Replace the basic quadrant 2 with orb animation
-        # Find and replace the vision status quadrant with orb
-        for i in range(self.quadrants_layout.count()):
-            widget = self.quadrants_layout.itemAt(i).widget()
-            if widget and hasattr(widget, 'findChild'):
-                # This is a simplified approach - in a real implementation,
-                # we would need to properly integrate the orb into the quadrant layout
-                pass
+        # Orb animation integration (simplified - no quadrant replacement)
+        # Note: Full orb integration would require proper quadrant layout management
+        # self.orb_animation.setMinimumSize(300, 300)  # Commented out as orb is in stub mode
         
         # For now, we'll add the orb as a separate element
         # This will be refined in the next iteration
-        self.orb_animation.setMinimumSize(300, 300)
-        self.orb_animation.setMaximumSize(400, 400)
+        # self.orb_animation.setMinimumSize(300, 300)
+        # self.orb_animation.setMaximumSize(400, 400)
     
     def _create_response_quadrant(self):
         """Create response display quadrant"""
@@ -389,17 +384,22 @@ class ARCHERGUI(QMainWindow):
         # Subscribe to assistant responses
         from src.events.bus import bus
         bus.subscribe("assistant.response", self.add_response)
+        bus.subscribe("assistant.response_token", self.add_response_token)
+        bus.subscribe("gui.orb_state", self._handle_orb_state_change)
     
     def _on_input_submitted(self):
         """Handle user input submission"""
         user_input = self.input_field.text().strip()
         if user_input:
-            # Emit signal for processing
-            self.user_input_submitted.emit(user_input)
-            
             # Add to response area
             self.response_area.append(f"You: {user_input}")
             self.response_area.append("")
+            
+            # Set orb to listening state
+            self.set_orb_state("listening")
+            
+            # Emit signal for processing
+            self.user_input_submitted.emit(user_input)
             
             # Clear input
             self.input_field.clear()
@@ -421,6 +421,28 @@ class ARCHERGUI(QMainWindow):
         self.response_area.verticalScrollBar().setValue(
             self.response_area.verticalScrollBar().maximum()
         )
+        # Reset orb to idle after response is complete
+        import asyncio
+        asyncio.create_task(self._reset_orb_after_delay())
+    
+    def add_response_token(self, data):
+        """Add streaming token to response display"""
+        token = data.get("token", "")
+        if token and hasattr(self, 'response_area'):
+            # Get current cursor position
+            cursor = self.response_area.textCursor()
+            cursor.movePosition(cursor.End)
+            cursor.insertText(token)
+            
+            # Auto-scroll to bottom
+            self.response_area.verticalScrollBar().setValue(
+                self.response_area.verticalScrollBar().maximum()
+            )
+    
+    def _handle_orb_state_change(self, data):
+        """Handle orb state changes from event bus"""
+        state = data.get("state", "idle")
+        self.set_orb_state(state)
     
     def set_orb_state(self, state):
         """
@@ -443,6 +465,12 @@ class ARCHERGUI(QMainWindow):
             
             if state in state_messages:
                 self.update_status(state_messages[state])
+    
+    async def _reset_orb_after_delay(self, delay=3):
+        """Reset orb to idle state after delay"""
+        import asyncio
+        await asyncio.sleep(delay)
+        self.set_orb_state("idle")
     
     def get_orb_state(self):
         """Get current orb state"""
@@ -470,6 +498,17 @@ class ARCHERGUI(QMainWindow):
             self.transcription_area.clear()
     
     def update_quadrant_status(self, quadrant, status, color):
+        """Update quadrant status (stub implementation)"""
+        # This would update the specific quadrant's status in a real implementation
+        pass
+
+    def _reset_orb_after_delay(self, delay=3):
+        """Reset orb to idle state after delay"""
+        import asyncio
+        async def reset_task():
+            await asyncio.sleep(delay)
+            self.set_orb_state("idle")
+        asyncio.create_task(reset_task())
         """Update quadrant status"""
         # Implementation would update specific quadrant
         # This is a simplified version

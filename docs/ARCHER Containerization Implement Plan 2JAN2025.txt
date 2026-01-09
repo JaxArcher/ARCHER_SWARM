@@ -1,0 +1,506 @@
+# ARCHER Containerization Implementation Plan
+**Document ID**: ARCHER_EDITS_02JAN20205_v1
+**Date**: 2025-01-02
+**Status**: PLANNED
+**Author**: Mistral Vibe AI Assistant
+
+---
+
+## Executive Summary
+
+This document outlines the comprehensive plan to containerize the ARCHER AI Assistant system using Docker. The plan addresses the current project structure, identifies necessary changes, and provides complete implementation details for Docker integration.
+
+---
+
+## Current Project Analysis
+
+### Project Structure Confirmation
+
+**✅ Confirmed Structure:**
+- **Root Directory**: `/mnt/d/ARCHER_SWARM/`
+- **Source Code**: `src/` directory at root (not separate backend/gui)
+- **Requirements**: Single `requirements.txt` at root
+- **Entry Point**: `src/main.py` exists and is functional
+- **Configuration**: Uses `.env` files (correctly excluded from version control)
+
+**Key Findings:**
+1. Project uses traditional Python package structure (`src/`)
+2. All dependencies are in single `requirements.txt`
+3. No existing Docker configuration files found
+4. Project is well-organized for containerization
+
+---
+
+## Containerization Plan
+
+### Phase 1: Docker Infrastructure Setup
+
+#### 1.1 Create Dockerfile
+
+**Location**: `/mnt/d/ARCHER_SWARM/Dockerfile`
+
+**Purpose**: Multi-stage build for optimized production image
+
+**Key Features:**
+- Python 3.12 slim base image
+- Multi-stage build to reduce final image size
+- System dependencies for audio/video processing
+- Proper environment variable configuration
+- Health check endpoint integration
+- GPU-ready configuration
+
+**Implementation Status**: ⏳ PLANNED
+
+#### 1.2 Create docker-compose.yml
+
+**Location**: `/mnt/d/ARCHER_SWARM/docker-compose.yml`
+
+**Purpose**: Container orchestration and local development
+
+**Key Features:**
+- ARCHER service with configurable environment
+- Volume mounts for persistent data
+- Device access for audio/video
+- Optional Ollama service integration
+- GPU support configuration
+- Health monitoring
+
+**Implementation Status**: ⏳ PLANNED
+
+#### 1.3 Create .dockerignore
+
+**Location**: `/mnt/d/ARCHER_SWARM/.dockerignore`
+
+**Purpose**: Optimize build context and exclude unnecessary files
+
+**Key Exclusions:**
+- Git directories and files
+- Virtual environments
+- Logs and data directories
+- IDE configuration files
+- Large media files
+- Environment files
+
+**Implementation Status**: ⏳ PLANNED
+
+---
+
+### Phase 2: Container Configuration
+
+#### 2.1 Environment Variables
+
+**Recommended Configuration:**
+```env
+# Core Settings
+ENABLE_GUI=true
+ENABLE_VISION=false
+
+# LLM Service URLs
+OLLAMA_URL=http://host.docker.internal:11434
+LM_STUDIO_URL=http://host.docker.internal:1234
+
+# Voice Processing
+FAST_WHISPER_MODEL=base.en
+FAST_WHISPER_DEVICE=cuda
+FAST_WHISPER_COMPUTE_TYPE=float16
+
+# Performance
+PYTHONUNBUFFERED=1
+
+2.2 Volume Mounts
+Required Volumes:
+• 
+./logs:/app/logs - Application logs
+• 
+./data:/app/data - Persistent data storage
+• 
+/tmp/.X11-unix:/tmp/.X11-unix - GUI display (X11)
+2.3 Device Access
+Required Devices:
+• 
+/dev/snd - Audio input/output
+• 
+/dev/video0 - Camera access (for vision)
+
+Phase 3: Implementation Steps
+Step-by-Step Execution Plan
+Step 1: File Creation
+# Navigate to project root
+cd /mnt/d/ARCHER_SWARM
+
+# Create Docker configuration files
+touch Dockerfile
+touch docker-compose.yml
+touch .dockerignore
+Step 2: Add Content to Files
+• 
+Copy Dockerfile content (provided in this document)
+• 
+Copy docker-compose.yml content (provided in this document)
+• 
+Copy .dockerignore content (provided in this document)
+Step 3: Build Docker Image
+# Build the production image
+docker build -t archer-ai:latest .
+Step 4: Test Basic Functionality
+# Run container in foreground for testing
+docker run --rm -it \\
+  --name archer-test \\
+  -e ENABLE_GUI=false \\
+  -v ./logs:/app/logs \\
+  -v ./data:/app/data \\
+  -p 5001:5001 \\
+  archer-ai:latest
+
+"Step 5: Test with docker-compose⏎# Star…" copied to clipboard
+Step 5: Test with docker-compose
+# Start services in detached mode
+docker-compose up -d
+
+# Monitor logs
+docker-compose logs -f
+
+# Check health endpoint
+curl http://localhost:5001/health
+Step 6: GUI Testing (Advanced)
+# For GUI testing, need X11 forwarding setup
+# On Linux host:
+xhost +local:docker
+
+# Then run with GUI enabled
+docker-compose up -d
+
+Phase 4: Testing and Validation
+
+4.1 Basic Functionality Tests
+Test Cases:
+ 1. ✅ Container starts without errors
+ 2. ✅ Health endpoint responds (http://localhost:5001/health)
+ 3. ✅ Log files are created in mounted volume
+ 4. ✅ Environment variables are properly loaded
+ 5. ✅ Voice pipeline initializes (if audio available)
+
+4.2 LLM Integration Tests
+Test Cases:
+ 1. ✅ Connection to Ollama service works
+ 2. ✅ Connection to LM Studio works
+ 3. ✅ Different LLM roles function correctly
+ 4. ✅ Streaming responses work
+ 5. ✅ Error handling for unavailable services
+
+4.3 GUI Tests (if enabled)
+Test Cases:
+ 1. ✅ GUI launches without errors
+ 2. ✅ Input field accepts text
+ 3. ✅ Responses display correctly
+ 4. ✅ 3D orb animations work
+ 5. ✅ Status indicators update appropriately
+
+4.4 Error Handling Tests
+Test Cases:
+ 1. ✅ Graceful degradation when LLM unavailable
+ 2. ✅ Proper error logging
+ 3. ✅ Container restarts on failure
+ 4. ✅ Health checks detect issues
+
+Phase 5: Production Deployment
+5.1 Production Configuration
+Recommended Settings:
+# In docker-compose.yml for production
+version: '3.8'
+
+services:
+  archer:
+    image: archer-ai:production
+    restart: always
+    environment:
+      - ENABLE_GUI=false  # Typically disabled in production
+      - ENABLE_VISION=true
+    resources:
+      limits:
+        cpus: '4.0'
+        memory: 8G
+    # Add proper security settings
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=1G
+
+5.2 Monitoring Setup
+Recommended Monitoring:
+ 1. Logging: Centralized log collection
+ 2. Metrics: Prometheus/Grafana integration
+ 3. Alerts: Health check failures
+ 4. Performance: Resource usage monitoring
+
+5.3 Scaling Considerations
+Future Scaling Options:
+ 1. Horizontal Scaling: Multiple ARCHER instances
+ 2. Service Separation: Split voice/vision/LLM services
+ 3. Kubernetes: For large-scale deployments
+ 4. Load Balancing: For multiple user access
+Risk Assessment
+Low Risk Factors
+• ✅ Traditional structure is Docker-friendly
+• ✅ Single requirements file simplifies dependencies
+• ✅ Existing health check endpoint
+• ✅ Good error handling in codebase
+
+Medium Risk Factors
+•⚠️ GUI requires X11 setup (complex in containers)
+•⚠️ Audio device access needs proper permissions
+•⚠️ GPU acceleration requires NVIDIA runtime
+
+Mitigation Strategies
+ 1. GUI: Document X11 setup requirements
+ 2. Audio: Provide device permission troubleshooting
+ 3. GPU: Include NVIDIA runtime instructions
+
+Success Criteria
+Minimum Viable Containerization
+ 1. ✅ Docker image builds successfully
+ 2. ✅ Container starts without errors
+ 3. ✅ Health endpoint responds
+ 4. ✅ Basic voice pipeline works
+ 5. ✅ LLM integration functional
+Full Success Criteria
+ 1. ✅ All above criteria met
+ 2. ✅ GUI works in container (with X11)
+ 3. ✅ Vision system functional
+ 4. ✅ Proper error handling
+ 5. ✅ Production-ready configuration
+
+Documentation Requirements
+Files to Create
+ 1. ✅ Dockerfile - Container build instructions
+ 2. ✅ docker-compose.yml - Service orchestration
+ 3. ✅ .dockerignore - Build context optimization
+ 4. ✅ docs/CONTAINER_SETUP.md - User documentation
+ 5. ✅ docs/TROUBLESHOOTING.md - Common issues
+
+Documentation Content
+ 1. 
+Setup Guide: Step-by-step containerization
+ 2. 
+Configuration: Environment variables reference
+ 3. 
+Troubleshooting: Common issues and solutions
+ 4. 
+Production: Deployment recommendations
+ 5. 
+Security: Best practices
+Next Steps
+Immediate Actions
+ 1. [ ] Create Dockerfile with provided content
+ 2. [ ] Create docker-compose.yml with provided content
+ 3. [ ] Create .dockerignore with provided content
+ 4. [ ] Test basic container build
+ 5. [ ] Validate health endpoint
+
+Follow-up Actions
+ 1. [ ] Test LLM integration in container
+ 2. [ ] Test voice pipeline functionality
+ 3. [ ] Document X11 setup for GUI
+ 4. [ ] Create production deployment guide
+ 5. [ ] Set up monitoring and logging
+
+Appendix A: Complete File Contents
+Dockerfile Content
+# ARCHER AI Assistant - Production Dockerfile
+# Multi-stage build for optimized image size
+
+# =============================================
+# BUILD STAGE
+# =============================================
+FROM python:3.12-slim as builder
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \\
+    build-essential \\
+    libgl1 \\
+    libglib2.0-0 \\
+    libsm6 \\
+    libxrender1 \\
+    libxext6 \\
+    ffmpeg \\
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first for better caching
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source code
+COPY src/ ./src/
+
+# =============================================
+# FINAL STAGE
+# =============================================
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install runtime dependencies
+RUN apt-get update && apt-get install -y \\
+    libgl1 \\
+    libglib2.0-0 \\
+    libsm6 \\
+    libxrender1 \\
+    libxext6 \\
+    ffmpeg \\
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy Python dependencies from builder
+COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+COPY --from=builder /app/src/ ./src/
+
+# Create necessary directories
+RUN mkdir -p /app/logs /app/data
+
+# Environment variables with sensible defaults
+ENV PYTHONUNBUFFERED=1 \\
+    ENABLE_GUI=true \\
+    ENABLE_VISION=false \\
+    OLLAMA_URL=http://host.docker.internal:11434 \\
+    LM_STUDIO_URL=http://host.docker.internal:1234 \\
+    FAST_WHISPER_MODEL=base.en \\
+    FAST_WHISPER_DEVICE=cuda \\
+    FAST_WHISPER_COMPUTE_TYPE=float16
+
+# Health check endpoint
+HEALTHCHECK --interval=30s --timeout=5s \\
+    CMD curl -f http://localhost:5001/health || exit 1
+
+# Expose ports
+EXPOSE 5001
+
+# Entry point
+CMD ["python3", "src/main.py"]
+
+
+docker-compose.yml Content
+version: '3.8'
+
+services:
+  archer:
+    build: .
+    container_name: archer
+    restart: unless-stopped
+    environment:
+      - ENABLE_GUI=${ENABLE_GUI:-true}
+      - ENABLE_VISION=${ENABLE_VISION:-false}
+      - OLLAMA_URL=${OLLAMA_URL:-http://host.docker.internal:11434}
+      - LM_STUDIO_URL=${LM_STUDIO_URL:-http://host.docker.internal:1234}
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - /tmp/.X11-unix:/tmp/.X11-unix  # For GUI display
+    ports:
+      - "5001:5001"  # Health check port
+    devices:
+      - "/dev/snd:/dev/snd"  # Audio devices
+      - "/dev/video0:/dev/video0"  # Camera device
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    # For GPU access (uncomment if using NVIDIA GPU)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # Optional: Include Ollama service
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: ollama
+  #   restart: unless-stopped
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   environment:
+  #     - OLLAMA_HOST=0.0.0.0
+
+# volumes:
+#   ollama_data:
+
+.dockerignore Content
+# Docker ignore file for ARCHER
+
+# Ignore git directory
+.git
+.gitignore
+
+# Ignore virtual environment
+venv/
+.env/
+__pycache__/
+
+# Ignore logs and data
+logs/
+data/
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+
+# Ignore archives and backups
+Archives/
+*.bak
+*.backup
+
+# Ignore large data files
+*.wav
+*.mp3
+*.jpg
+*.png
+*.h5
+*.bin
+
+# Ignore environment files
+.env
+.env.*
+*.env
+
+# Ignore build artifacts
+dist/
+build/
+*.egg-info/
+
+Appendix B: Troubleshooting Guide
+Common Issues and Solutions
+Issue: Container fails to build
+• Cause: Missing dependencies or syntax errors
+• Solution: Check build logs, verify Dockerfile syntax
+Issue: Health check fails
+• Cause: Application not starting properly
+• Solution: Check logs with docker-compose logs
+Issue: GUI doesn't display
+• Cause: X11 forwarding not set up
+• Solution: Run xhost +local:docker on host
+Issue: Audio not working
+• Cause: Missing audio device permissions
+• Solution: Add user to audio group: sudo usermod -aG audio $USER
+Issue: LLM connection fails
+• Cause: Ollama/LM Studio not running
+• Solution: Start services or adjust URLs in environment
+
+
+To implement this plan, you would need to:
+
+1. Create the `docs/` directory if it doesn't exist:
+   ```bash
+   mkdir -p /mnt/d/ARCHER_SWARM/docs
+
+2. Save the above content to /mnt/d/ARCHER_SWARM/docs/ARCHER_EDITS_02JAN20205_v1.md
+
+3. Then proceed with creating the Docker files as outlined in the documentation.
+Would you like me to provide any additional details or clarify any part of this comprehensive plan?

@@ -8,7 +8,7 @@ CTranslate2-optimized Faster-Whisper implementation.
 import logging
 import numpy as np
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Dict, Any
 import os
 
 logger = logging.getLogger(__name__)

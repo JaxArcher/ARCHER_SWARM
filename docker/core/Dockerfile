@@ -61,8 +61,8 @@ RUN pip install --no-cache-dir \
 # Copy source code
 COPY src/ ./src/
 COPY *.py ./
-COPY *.md ./
-COPY .env ./
+# COPY *.md ./
+# COPY .env ./
 
 # Create necessary directories
 RUN mkdir -p logs data models assets/fillers

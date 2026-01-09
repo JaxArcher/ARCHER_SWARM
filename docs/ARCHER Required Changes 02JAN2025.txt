@@ -1,0 +1,117 @@
+Required Changes
+Plan for GUI-LLM Integration
+
+1. Connect GUI Signal to Event System
+File: src/main.py (in the GUI launch section)
+Changes needed:
+Connect the user_input_submitted signal to emit a user.input event
+This bridges the Qt signal system with the ARCHER event bus
+
+2. Enhance Response Handler for Full LLM Integration
+File: src/response_handler.py
+Changes needed:
+Replace placeholder _generate_response() method with actual LLM calls
+Use the LLMRouter to route requests appropriately
+Handle both regular and streaming responses
+Add proper error handling and fallback mechanisms
+
+3. Connect LLM Responses to GUI Display
+File: src/response_handler.py and src/ui/archer_gui.py
+Changes needed:
+Ensure assistant.response events are properly formatted for GUI display
+Handle streaming responses by updating GUI incrementally
+Add response formatting and display logic
+
+4. Add Configuration and Error Handling
+Files: src/response_handler.py and src/main.py
+Changes needed:
+Add configuration for LLM timeout and retry logic
+Implement graceful degradation when LLM services are unavailable
+Add comprehensive logging for debugging
+
+5. Update GUI Status Indicators
+File: src/ui/archer_gui.py
+Changes needed:
+Update orb state during LLM processing (thinking → speaking)
+Show processing status in GUI
+Handle errors gracefully with user-friendly messages
+
+Implementation Plan
+Here are the specific code changes needed:
+1. Connect GUI Signal to Event System (in src/main.py)
+# After creating the GUI window, connect the signal
+main_window.user_input_submitted.connect(
+    lambda text: bus.publish("user.input", {"text": text})
+)
+2. Enhance Response Handler (in src/response_handler.py)
+async def _generate_response(self, user_input):
+    """Generate response using LLM router"""
+    try:
+        # Use assistant role for general queries
+        result = await self.llm.assistant(user_input)
+
+        # Return the LLM response
+        return result.get("response", "I couldn't generate a response.")
+
+    except Exception as e:
+        logger.error(f"LLM generation failed: {e}")
+        return "Sorry, I'm having trouble processing your request right now."
+3. Add Streaming Support (in src/response_handler.py)
+async def _generate_streaming_response(self, user_input):
+    """Generate streaming response using LLM router"""
+    try:
+        # Use streaming assistant
+        async for token in await self.llm.assistant_stream(user_input):
+            # Emit each token as it arrives
+            bus.publish("assistant.response_token", {"token": token})
+
+    except Exception as e:
+        logger.error(f"Streaming LLM generation failed: {e}")
+        bus.publish("assistant.response", {
+            "text": "Sorry, I'm having trouble processing your request right now."
+        })
+4. Update GUI to Handle Streaming (in src/ui/archer_gui.py)
+def _connect_signals(self):
+    """Connect UI signals"""
+    # Connect input field
+    self.input_field.returnPressed.connect(self._on_input_submitted)
+
+    # Subscribe to assistant responses
+    from src.events.bus import bus
+    bus.subscribe("assistant.response", self.add_response)
+    bus.subscribe("assistant.response_token", self.add_response_token)
+
+def add_response_token(self, data):
+    """Add streaming token to response display"""
+    token = data.get("token", "")
+    if token and hasattr(self, 'response_area'):
+        # Get current cursor position
+        cursor = self.response_area.textCursor()
+        cursor.movePosition(cursor.End)
+        cursor.insertText(token)
+
+        # Auto-scroll to bottom
+        self.response_area.verticalScrollBar().setValue(
+            self.response_area.verticalScrollBar().maximum()
+        )
+Expected Outcome
+After implementing these changes:
+ 1. User Experience: Users can type in the GUI input field and get LLM responses displayed in the response area
+ 2. Real-time Feedback: The 3D orb will show "thinking" state during processing and "speaking" during response
+ 3. Streaming Support: Long responses will appear incrementally for better user experience
+ 4. Error Handling: Graceful degradation when LLM services are unavailable
+ 5. Event Integration: Full integration with ARCHER's event system for monitoring and logging
+
+Testing Requirements
+ 1. Test with both Ollama and LM Studio connectors
+ 2. Verify streaming responses work correctly
+ 3. Test error conditions (LLM unavailable, network issues)
+ 4. Verify GUI status indicators update appropriately
+ 5. Test with various input types (questions, commands, conversations)
+
+Risk Assessment
+• Low Risk: The changes are additive and don't break existing functionality
+• Backward Compatible: Existing voice pipeline continues to work
+• Graceful Degradation: System falls back to placeholder responses if LLM fails
+
+

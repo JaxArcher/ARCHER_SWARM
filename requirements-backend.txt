@@ -1,0 +1,27 @@
+# ARCHER Backend Container Requirements
+# Minimal dependencies for FastAPI backend that routes to Ollama/LM Studio
+# Does NOT include: audio packages, torch, GUI, or heavy ML frameworks
+
+# ===== CORE API =====
+fastapi==0.110.0
+uvicorn==0.29.0
+httpx==0.27.0
+aiohttp==3.9.3
+
+# ===== CONFIGURATION =====
+python-dotenv==1.0.1
+pydantic==2.6.4
+
+# ===== UTILITIES =====
+numpy==1.26.4
+psutil==5.9.8
+
+# ===== OPTIONAL: Event Bus (if using) =====
+# pika==1.3.2
+# redis==5.0.3
+
+# Note: This container does NOT handle:
+# - Audio I/O (pyaudio, sounddevice) - runs on host
+# - LLM inference (torch) - handled by Ollama/LM Studio
+# - GUI (PyQt6) - runs on host
+# - TTS/STT - separate containers (Chatterbox, etc.)

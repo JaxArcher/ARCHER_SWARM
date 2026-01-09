@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  archer-backend:
+    image: python:3.12-slim
+    container_name: archer-backend
+    restart: unless-stopped
+    environment:
+      - ARCHER_BACKEND_PORT=8000
+      - PYTHONPATH=/archer
+    volumes:
+      - ./backend:/archer/backend
+      - ./src:/archer/src
+      - ./requirements.txt:/archer/requirements.txt
+      - ./backend/main.py:/archer/backend/main.py
+    working_dir: /archer
+    ports:
+      - "8000:8000"
+    command: ["bash", "-c", "pip install -r requirements.txt && python3 backend/main.py"]

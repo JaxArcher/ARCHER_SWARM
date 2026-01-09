@@ -41,7 +41,7 @@ if _HAS_MEM0:
     except Exception:
         MEM = None
 
-app = FastAPI(title="ARCHER Backend", version="0.2")
+# App will be created after lifespan function is defined
 
 # ---------------- Models ----------------
 class ChatMessage(BaseModel):
@@ -316,16 +316,34 @@ def _seed_demo_reminder():
 
 _seed_demo_reminder()
 
-# ---------------- Routes ----------------
-@app.on_event("startup")
-async def startup():
+# ---------------- Lifespan Events (replacing deprecated on_event) ----------------
+from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup
+    global llm_router, parallel_verifier
     logger.info("ARCHER Backend starting...")
     logger.info(f"Ollama URL: {OLLAMA_URL}, Model: {OLLAMA_MODEL}")
     logger.info(f"LM Studio URL: {LMSTUDIO_URL}, Model: {LMSTUDIO_MODEL}")
 
-@app.on_event("shutdown")
-async def shutdown():
+    # Initialize LLM router
+    llm_router = await create_llm_router(
+        ollama_url=OLLAMA_URL, lm_studio_url=LMSTUDIO_URL
+    )
+    parallel_verifier = ParallelVerifier(llm_router)
+    logger.info("LLM Router and Parallel Verifier initialized")
+    
+    yield
+    
+    # Shutdown
     await llm_client.close()
+
+
+# Create the FastAPI app with lifespan
+app = FastAPI(title="ARCHER Backend", version="0.2", lifespan=lifespan)
+
+# ---------------- Routes ----------------
 
 @app.get("/")
 async def root():
@@ -408,7 +426,37 @@ def proactive_ping() -> dict:
     """Optional endpoint for periodic pings"""
     return {"status": "ok"}
 
+# Initialize parallel verifier
+try:
+    from src.llm.parallel_verifier import ParallelVerifier, VerificationResult
+    from src.llm.router import LLMRouter, create_llm_router
+except ImportError as e:
+    import sys
+    import os
+    # Try to add project root to path
+    project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+    if project_root not in sys.path:
+        sys.path.insert(0, project_root)
+        try:
+            from src.llm.parallel_verifier import ParallelVerifier, VerificationResult
+            from src.llm.router import LLMRouter, create_llm_router
+        except ImportError:
+            raise ImportError(f"Cannot import src modules: {e}. "
+                           f"Please run: cd /mnt/d/ARCHER_SWARM && python backend/main.py")
+    else:
+        raise ImportError(f"Cannot import src modules: {e}. "
+                           f"Please run: cd /mnt/d/ARCHER_SWARM && python backend/main.py")
+
+# Global router instance
+llm_router = None
+parallel_verifier = None
+
 # ---------------- Run with Uvicorn ----------------
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    import os
+    
+    # Use environment variable for backend port with fallback to 8002
+    # Default changed from 8000 to 8002 to avoid conflict with ChromaDB container (8001:8000)
+    backend_port = int(os.getenv("ARCHER_BACKEND_PORT", "8002"))
+    uvicorn.run(app, host="0.0.0.0", port=backend_port)

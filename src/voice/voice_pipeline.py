@@ -16,18 +16,45 @@ import time
 from enum import Enum
 from dotenv import load_dotenv
 
-from .wake_word import WakeWordDetector
-from .voice_auth import VoiceAuthenticator
+# Set up logger early
+logger = logging.getLogger(__name__)
+
+# Optional wake word import (only if advanced voice enabled)
+advanced_voice_enabled = os.getenv("ENABLE_ADVANCED_VOICE", "false").lower() == "true"
+if advanced_voice_enabled:
+    try:
+        from .wake_word import WakeWordDetector
+        logger.info("Wake word detector available")
+    except ImportError:
+        WakeWordDetector = None
+        logger.info("Wake word detector disabled")
+else:
+    WakeWordDetector = None
+    logger.info("Wake word detector disabled by configuration")
+
+# Optional voice auth import
+try:
+    from .voice_auth import VoiceAuthenticator
+    logger.info("Voice authentication available")
+except ImportError as e:
+    VoiceAuthenticator = None
+    logger.info(f"Voice authentication disabled: {e}")
+
 from .vad import VadGate
 from .stt import SpeechToText
 from .audio_buffer import AudioBuffer
 from .fillers import FillerPlayer
-from .tts import TTSManager as TTSEngine
 from src.llm.router import LLMRouter
 from src.events.bus import bus
 from src.performance_monitor import performance_monitor
 
-logger = logging.getLogger(__name__)
+# Optional imports after logger is defined
+try:
+    from .tts import TTSManager as TTSEngine
+    logger.info("TTS engine available")
+except ImportError as e:
+    TTSEngine = None
+    logger.warning(f"TTS engine disabled: {e}")
 
 
 class PipelineState(Enum):
@@ -61,11 +88,20 @@ class VoicePipeline:
         self.state_lock = threading.Lock()
 
         # Initialize components with detailed error handling
-        try:
-            logger.info("Loading Wake Word Detector...")
-            self.wake_word_detector = WakeWordDetector(self.config)
-            logger.info("✅ Wake Word Detector loaded")
+        # Wake word detector is optional
+        if WakeWordDetector is not None:
+            try:
+                logger.info("Loading Wake Word Detector...")
+                self.wake_word_detector = WakeWordDetector(self.config)
+                logger.info("✅ Wake Word Detector loaded")
+            except Exception as e:
+                logger.warning(f"⚠️ Wake Word Detector failed: {e}")
+                self.wake_word_detector = None
+        else:
+            logger.info("📵 Wake Word Detector disabled")
+            self.wake_word_detector = None
 
+        try:
             logger.info("Loading VAD...")
             self.vad = VadGate()
             logger.info("✅ VAD loaded")

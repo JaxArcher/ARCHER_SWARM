@@ -1,0 +1,257 @@
+CLI Dev Agent Prompt: ARCHER Architecture Documentation
+You are tasked with creating a comprehensive architecture document for the ARCHER project.
+
+## OBJECTIVE
+Generate a document that maps the complete structure of ARCHER, including only the code WE have written - not third-party packages, virtual environments, or installed dependencies.
+
+## SCOPE - INCLUDE ONLY:
+- Root-level Python files (.py)
+- Root-level config files (.env, .yaml, .yml, .json, .toml)
+- Root-level batch/shell scripts (.bat, .sh, .ps1)
+- Custom directories we created: backend/, gui/, core/, tools/, agents/, models/, etc.
+- Docker configuration files (Dockerfile*, docker-compose*.yml)
+- Requirements files (requirements*.txt)
+- Documentation we wrote (.md files in project root or docs/)
+
+## SCOPE - EXCLUDE:
+- Virtual environments (.venv/, venv/, env/, .venv_gui/, etc.)
+- __pycache__/ directories
+- node_modules/
+- .git/
+- Installed packages (site-packages/)
+- Model weight files (.onnx, .bin, .pt, .pth, .gguf, .safetensors)
+- Data directories (data/, logs/, checkpoints/, chroma_data/, ollama_data/)
+- IDE folders (.idea/, .vscode/)
+- Build artifacts (build/, dist/, *.egg-info/)
+- Any directory containing thousands of files from pip/npm installs
+
+## DELIVERABLES
+
+Create a document with the following sections:
+
+### 1. DIRECTORY TREE
+Show the folder structure with only our custom code, like:
+ARCHER_COMPLETE/
+├── main.py
+├── gui_main.py
+├── docker-compose.yml
+├── requirements.txt
+├── backend/
+│   ├── init.py
+│   ├── api_server.py
+│   └── ...
+├── gui/
+│   └── ...
+└── ...
+
+### 2. FILE MANIFEST
+For each Python file we created, list:
+- File path
+- One-line description of purpose
+- Key classes/functions defined
+
+Format:
+FILE: backend/main.py
+PURPOSE: FastAPI backend server for ARCHER GUI communication
+CLASSES: None
+FUNCTIONS: agent_invoke(), log_passive(), list_reminders()
+DEPENDENCIES: fastapi, pydantic, httpx
+
+### 3. CLASS DICTIONARY
+For each class we defined:
+- Class name
+- File location
+- Parent class (if any)
+- Purpose (one line)
+- Key methods
+
+### 4. MODULE DEPENDENCY MAP
+Show which of our files import which other of our files:
+gui_main.py
+└── imports: state_manager.py, memory_integration.py, gui/main_window.py
+main_window.py
+└── imports: tts_service.py, stt_service.py, webcam_widget.py, orb_widget.py
+
+### 5. EXTERNAL DEPENDENCIES
+List all third-party packages required (from requirements*.txt), grouped by purpose:
+- Core: fastapi, uvicorn, pydantic
+- LLM: langchain, openai, httpx
+- Voice: faster-whisper, sounddevice
+- GUI: PyQt6
+- etc.
+
+### 6. CONFIGURATION FILES
+List all config files and their purpose:
+- .env / _env - Environment variables
+- docker-compose.yml - Container orchestration
+- skills.yaml - Agent skill definitions
+- etc.
+
+## OUTPUT
+Save as: ARCHER_Architecture_Reference.md
+
+## INSTRUCTIONS
+1. First, identify which directories are ours vs installed packages
+2. Walk only our directories
+3. Parse each .py file to extract classes and functions
+4. Build the dependency map by analyzing imports
+5. Generate the markdown document
+
+Use these commands to help identify our code:
+- List root files: `dir /b` or `ls -la`
+- Check for venv: Look for `pyvenv.cfg` or `site-packages` subdirectory
+- Our code will NOT have thousands of files in subdirectories
+
+Project location: D:\AI\ARCHER_COMPLETE
+
+
+Additional Items to Include in the Report
+1. Current Import Errors / Broken Paths
+Please note any imports that reference modules that don't exist. For example, master_graph.py has:
+pythonfrom core.models.schemas import (...)  # Does this path exist?
+from core.mcp.quality_gate import (...)  # Does this path exist?
+from core.tools import get_all_tools  # Does this path exist?
+```
+
+**Add to prompt:**
+```
+### 7. IMPORT HEALTH CHECK
+For each Python file, verify that all imports resolve correctly.
+Flag any imports that reference non-existent modules or paths.
+Format:
+FILE: master_graph.py
+BROKEN IMPORTS:
+  - from core.models.schemas import (...) → Path does not exist
+  - from core.tools import get_all_tools → Path does not exist
+WORKING IMPORTS:
+  - from langgraph.graph import StateGraph → OK (external package)
+```
+
+---
+
+### 2. **Entry Points**
+Which files are meant to be executed directly vs imported as modules?
+
+**Add to prompt:**
+```
+### 8. ENTRY POINTS
+List all files that can be run directly (have `if __name__ == "__main__":` blocks):
+- gui_main.py → Launches GUI
+- main.py → Starts FastAPI backend
+- voice_launcher.py → Wake word listener
+- observer_daemon.py → Background observer
+- etc.
+
+Note the order/method they should be started.
+```
+
+---
+
+### 3. **Signal/Event Connections (PyQt)**
+How do the GUI components communicate?
+
+**Add to prompt:**
+```
+### 9. SIGNAL/SLOT CONNECTIONS (PyQt6)
+For GUI files, list the custom signals defined and where they connect:
+FILE: gui/main_window.py
+SIGNALS DEFINED:
+  - message_sent (str)
+  - response_received (dict)
+SIGNALS CONNECTED:
+  - console.submit_pressed → self.handle_submit
+  - worker.response_received → self.handle_response
+```
+
+---
+
+### 4. **API Endpoints**
+What HTTP endpoints does the backend expose?
+
+**Add to prompt:**
+```
+### 10. API ENDPOINTS
+List all FastAPI routes defined:
+FILE: main.py (or api_server.py)
+ENDPOINTS:
+  - POST /agent/invoke → agent_invoke() → Main conversation endpoint
+  - POST /agent/log_passive → log_passive() → Observer logging
+  - GET /agent/reminders → list_reminders() → Get active reminders
+  - POST /agent/reminders/{rid}/complete → complete_reminder()
+  - GET /health → health check
+```
+
+---
+
+### 5. **Environment Variables Used**
+What env vars does the code actually read?
+
+**Add to prompt:**
+```
+### 11. ENVIRONMENT VARIABLES
+Scan all Python files for os.getenv() or os.environ calls:
+VARIABLE: OLLAMA_URL
+  - Default: http://localhost:11434
+  - Used in: main.py, graph.py, master_graph.py
+
+VARIABLE: LMSTUDIO_URL
+  - Default: http://localhost:1234/v1
+  - Used in: main.py
+
+VARIABLE: FAST_WHISPER_MODEL
+  - Default: base.en
+  - Used in: stt_service.py
+  
+(etc.)
+```
+
+---
+
+### 6. **Pydantic Models / Schemas**
+What data structures are defined for API communication?
+
+**Add to prompt:**
+```
+### 12. DATA SCHEMAS (Pydantic Models)
+List all Pydantic BaseModel classes:
+FILE: schemas.py
+MODELS:
+  - ChatMessage(role: str, content: str)
+  - InvokeRequest(messages: List[ChatMessage])
+  - InvokeResponse(final_response: str, control_plan: Optional[ControlPlan])
+  - ControlAction(kind: str, params: dict, reason: str, risk: str)
+  - ControlPlan(requires_confirmation: bool, actions: List[ControlAction])
+  - etc.
+```
+
+---
+
+## Updated Prompt Addition
+
+Add this section to the original prompt:
+```
+## ADDITIONAL SECTIONS REQUIRED
+
+### 7. IMPORT HEALTH CHECK
+Verify all imports resolve. Flag broken imports with the expected path.
+
+### 8. ENTRY POINTS
+List files with `if __name__ == "__main__":` and their purpose.
+
+### 9. SIGNAL/SLOT CONNECTIONS (PyQt6)
+For GUI files, list custom pyqtSignal definitions and their connections.
+
+### 10. API ENDPOINTS
+List all FastAPI/Flask routes with method, path, handler function, and purpose.
+
+### 11. ENVIRONMENT VARIABLES
+List all os.getenv()/os.environ references with defaults and which files use them.
+
+### 12. DATA SCHEMAS
+List all Pydantic BaseModel classes with their fields.
+
+### 13. CURRENT STATE ASSESSMENT
+Note any files that appear:
+- Incomplete (stub functions, TODO comments, placeholder returns)
+- Duplicated (same functionality in multiple files)
+- Orphaned (defined but never imported anywhere)

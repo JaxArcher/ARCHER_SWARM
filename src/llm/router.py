@@ -732,3 +732,158 @@ if __name__ == "__main__":
         print("\nAll tests completed! ✅")
     
     asyncio.run(test_router())
+
+
+# ============================================================================
+# PARALLEL VERIFICATION SUPPORT (Added for DEV-LLM Integration)
+# ============================================================================
+
+from enum import Enum
+from typing import List, Dict, Tuple, Optional
+import asyncio
+from dataclasses import dataclass
+
+
+class VerificationStrategy(Enum):
+    """Verification strategies for different query types"""
+    NONE = "none"                    # No verification (commands, greetings)
+    PARALLEL_CPU = "parallel_cpu"   # Run GPU + CPU in parallel
+    DUAL_AGENT = "dual_agent"       # Two agents generate, third compares (coding)
+
+
+@dataclass
+class QueryCategory:
+    """Query categorization for routing and verification"""
+    category: str
+    verification: VerificationStrategy
+    gpu_model: str
+    cpu_model: Optional[str] = None
+
+
+# Query categorization rules
+CATEGORY_RULES = {
+    # No verification needed
+    "command": QueryCategory("command", VerificationStrategy.NONE, "llama3:8b"),
+    "greeting": QueryCategory("greeting", VerificationStrategy.NONE, "llama3:8b"),
+    "image_gen": QueryCategory("image_gen", VerificationStrategy.NONE, "flux-schnell"),
+    "mental_health": QueryCategory("mental_health", VerificationStrategy.NONE, "llama3:8b"),
+    
+    # Parallel GPU + CPU verification
+    "factual": QueryCategory("factual", VerificationStrategy.PARALLEL_CPU, "llama3:8b", "qwen2.5:3b"),
+    "conversation": QueryCategory("conversation", VerificationStrategy.PARALLEL_CPU, "llama3:8b", "deepseek-r1:1.5b"),
+    "reasoning": QueryCategory("reasoning", VerificationStrategy.PARALLEL_CPU, "deepseek-r1:8b", "qwen2.5:3b"),
+    
+    # Dual agent verification (coding)
+    "coding": QueryCategory("coding", VerificationStrategy.DUAL_AGENT, "qwen2.5-coder:7b", "deepseek-coder:6.7b"),
+}
+
+
+def categorize_query(query: str) -> QueryCategory:
+    """Categorize query to determine verification strategy"""
+    query_lower = query.lower()
+    
+    # Commands - no verification
+    if any(word in query_lower for word in ["open", "launch", "volume", "mute", "close", "play"]):
+        return CATEGORY_RULES["command"]
+    
+    # Greetings - no verification
+    if any(word in query_lower for word in ["hello", "hi", "hey", "thanks", "bye", "goodbye"]):
+        return CATEGORY_RULES["greeting"]
+    
+    # Image generation - no verification
+    if any(word in query_lower for word in ["generate image", "draw", "picture of", "create image"]):
+        return CATEGORY_RULES["image_gen"]
+    
+    # Mental health - no verification (don't interrupt empathy flow)
+    if any(word in query_lower for word in ["stressed", "anxious", "depressed", "feeling", "sad", "lonely", "overwhelmed"]):
+        return CATEGORY_RULES["mental_health"]
+    
+    # Coding - dual agent verification
+    if any(word in query_lower for word in ["code", "function", "debug", "script", "program", "error", "bug"]):
+        return CATEGORY_RULES["coding"]
+    
+    # Factual - parallel verification
+    if any(word in query_lower for word in ["when", "what year", "who is", "how many", "what is the", "where is"]):
+        return CATEGORY_RULES["factual"]
+    
+    # Reasoning - parallel verification
+    if any(word in query_lower for word in ["analyze", "calculate", "prove", "explain why", "reason"]):
+        return CATEGORY_RULES["reasoning"]
+    
+    # Default: conversation with parallel verification
+    return CATEGORY_RULES["conversation"]
+
+
+# Add parallel query method to LLMRouter class
+async def parallel_query(
+    self, 
+    messages: List[Dict[str, str]],
+    category: QueryCategory
+) -> Tuple[str, Optional[str], bool]:
+    """
+    Execute query on GPU, optionally verify on CPU in parallel.
+    
+    Returns: (gpu_response, cpu_response, needs_correction)
+    """
+    if category.verification == VerificationStrategy.NONE:
+        # No verification - just GPU
+        gpu_response = await self.assistant(messages, model=category.gpu_model)
+        return gpu_response['response'], None, False
+    
+    elif category.verification == VerificationStrategy.PARALLEL_CPU:
+        # Run both in parallel
+        gpu_task = asyncio.create_task(
+            self.assistant(messages, model=category.gpu_model)
+        )
+        cpu_task = asyncio.create_task(
+            self.triage(messages, model=category.cpu_model)
+        )
+        
+        # Wait for GPU first (it's faster)
+        gpu_result = await gpu_task
+        gpu_response = gpu_result['response']
+        
+        # Return GPU response immediately, CPU continues in background
+        # The caller will await cpu_task separately after TTS
+        return gpu_response, cpu_task, False
+    
+    elif category.verification == VerificationStrategy.DUAL_AGENT:
+        # Coding: two agents generate, compare
+        return await self._dual_agent_query(messages, category)
+    
+    return "", None, False
+
+
+async def _dual_agent_query(
+    self, 
+    messages: List[Dict[str, str]], 
+    category: QueryCategory
+) -> Tuple[str, Optional[str], bool]:
+    """Two coding agents generate solutions, then compare"""
+    # Run both coding models
+    agent1_task = asyncio.create_task(
+        self.assistant(messages, model=category.gpu_model)
+    )
+    agent2_task = asyncio.create_task(
+        self.assistant(messages, model=category.cpu_model)  # Could also use LM Studio
+    )
+    
+    response1, response2 = await asyncio.gather(agent1_task, agent2_task)
+    
+    # Compare responses using existing comparison module
+    from src.services.response_comparison import compare_responses
+    comparison = compare_responses(response1['response'], response2['response'])
+    
+    if comparison.get("contradictions"):
+        # Synthesize best parts or return with warning
+        return response1['response'], response2['response'], True
+    
+    return response1['response'], response2['response'], False
+
+
+# Add methods to LLMRouter class
+LLMRouter.categorize_query = categorize_query
+LLMRouter.parallel_query = parallel_query
+LLMRouter._dual_agent_query = _dual_agent_query
+LLMRouter.VerificationStrategy = VerificationStrategy
+LLMRouter.QueryCategory = QueryCategory

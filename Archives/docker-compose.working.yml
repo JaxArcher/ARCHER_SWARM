@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+   ollama:
+     image: ollama/ollama:latest
+     container_name: archer-ollama
+     ports:
+       - "11434:11434"
+     volumes:
+       - ./ollama_data:/root/.ollama
+     restart: unless-stopped
+
+   chroma:
+     image: chromadb/chroma:latest
+     container_name: archer-chroma
+     ports:
+       - "8002:8000"
+     volumes:
+       - ./chroma_data:/chroma/chroma
+     restart: unless-stopped
+     environment:
+       - IS_PERSISTENT=TRUE
+       - ANONYMIZED_TELEMETRY=FALSE
+
+   archer-backend:
+     image: archer_project-backend:latest
+     container_name: archer-backend
+     restart: unless-stopped
+     environment:
+       - NVIDIA_VISIBLE_DEVICES=all
+       - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+       - ENABLE_GUI=false
+       - ENABLE_VISION=false
+       - OLLAMA_HOST=ollama
+       - CHROMA_HOST=chroma
+       - PYTHONPATH=/archer
+     volumes:
+       - .:/archer
+     ports:
+       - "8000:8000"   # Backend API
+       - "5001:5001"   # Health check
+     depends_on:
+       - ollama
+       - chroma
+     deploy:
+       resources:
+         reservations:
+           devices:
+             - driver: nvidia
+               count: 1
+               capabilities: [gpu]
+
+   archer-gui:
+    build:
+      context: .
+      dockerfile: Dockerfile.working
+    container_name: archer-gui
+    restart: unless-stopped
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - ENABLE_GUI=true
+      - ENABLE_VISION=false
+      - DISPLAY=${DISPLAY:-:0}
+      - XVFB_WHD=1920x1080x24
+      - OLLAMA_HOST=ollama
+      - CHROMA_HOST=chroma
+      - BACKEND_HOST=archer-backend
+      - PYTHONPATH=/archer
+      - QT_X11_NO_MITSHM=1
+      - LIBGL_ALWAYS_INDIRECT=1
+    volumes:
+      - .:/archer
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /dev/dri:/dev/dri
+    ports:
+      - "7860:7860"   # Gradio GUI
+      - "5002:5001"   # Health check
+    depends_on:
+      - archer-backend
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7860"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

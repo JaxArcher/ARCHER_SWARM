@@ -834,7 +834,9 @@ if __name__ == "__main__":
     fl_manager = FederatedLearningManager("test_federated_config.json")
     
     # Enable federated learning
-    fl_manager.enable_federated_learning(True, "http://localhost:8000")
+    import os
+    backend_port = os.getenv("ARCHER_BACKEND_PORT", "8002")
+    fl_manager.enable_federated_learning(True, f"http://localhost:{backend_port}")
     
     # Initialize base model
     fl_manager.initialize_base_model()

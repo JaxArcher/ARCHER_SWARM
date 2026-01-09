@@ -271,9 +271,16 @@ class BackendWorker(QThread):
     response_received = pyqtSignal(str)
     status_updated = pyqtSignal(str, str)  # state, message
 
-    def __init__(self, backend_url="http://localhost:8000"):
+    def __init__(self, backend_url=None):
         super().__init__()
-        self.backend_url = backend_url
+        import os
+        # Use environment variable for backend URL with fallback to localhost:8002
+        # Default changed from 8000 to 8002 to avoid conflict with ChromaDB container (8001:8000)
+        default_port = os.getenv("ARCHER_BACKEND_PORT", "8002")
+        
+        # Handle Docker environment vs local development
+        backend_host = os.getenv("BACKEND_HOST", "localhost")
+        self.backend_url = backend_url or f"http://{backend_host}:{default_port}"
         self.running = True
 
     def run(self):
@@ -293,7 +300,7 @@ class BackendWorker(QThread):
 
             response = requests.post(
                 f"{self.backend_url}/agent/invoke",
-                json={"text": prompt, "user_id": "gui_user"},
+                json={"messages": [{"role": "user", "content": prompt}]},
                 timeout=30,
             )
 
@@ -509,8 +516,23 @@ class ARCHER_GUI(QMainWindow):
         self.console_widget.log(f"ARCHER: {response}", "SUCCESS")
         self.canvas_widget.display_content(response, "ARCHER Response")
 
-        # Reset orb state
-        self.orb_widget.set_state("idle")
+        # Speak the response using TTS
+        try:
+            from src.voice.tts import get_tts_manager
+            
+            # Update orb to show speaking state
+            self.orb_widget.set_state("speaking")
+            
+            tts = get_tts_manager()
+            success = tts.speak(response)
+            
+            if not success:
+                self.console_widget.log("TTS failed to speak response", "WARNING")
+        except Exception as e:
+            self.console_widget.log(f"TTS error: {e}", "ERROR")
+        finally:
+            # Reset orb state after speaking
+            self.orb_widget.set_state("idle")
 
     def on_status_updated(self, state, message):
         """Handle status updates."""
@@ -600,3 +622,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
