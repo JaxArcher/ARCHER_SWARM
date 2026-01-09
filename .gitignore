@@ -1,4 +1,4 @@
-# Large files and directories that should not be tracked
+openm# Large files and directories that should not be tracked
 cuda_12.2.0_535.54.03_linux.run
 pytorch/
 pytorch_build_env/
@@ -8,6 +8,7 @@ venv_f5tts/
 
 # Virtual environments
 .venv/
+.venv-linux/
 venv/
 
 # Python cache and build files

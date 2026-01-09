@@ -1,0 +1,18 @@
+# ARCHER PyQt GUI Requirements
+# Minimal dependencies for the desktop GUI application
+
+# Core GUI framework
+PyQt6==6.7.1
+
+# Async support
+pyqt6-qt6==6.7.1
+
+# Event bus and other shared dependencies
+pydantic==2.7.1
+python-dotenv==1.0.1
+
+# For any potential async operations
+asyncio
+
+# For system monitoring (if needed)
+psutil==6.0.0
